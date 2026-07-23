@@ -1,0 +1,30 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Environment files
+.env
+.env.local
+*.env
+
+# Prisma generated client
+generated/
+
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugin-dependencies
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
