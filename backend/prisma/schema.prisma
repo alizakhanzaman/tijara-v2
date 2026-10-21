@@ -1,0 +1,927 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  user_id           String            @id @default(uuid())
+  email             String            @unique
+  password_hash     String
+  full_name         String
+  role              UserRole
+  is_active         Boolean           @default(true)
+  created_at        DateTime          @default(now())
+  updated_at        DateTime          @updatedAt
+  admin             Admin?
+  knowledge_updates AiKnowledgeBase[]
+  auth_sessions     AuthSession[]
+  otp_verifications OtpVerification[]
+  retailer          Retailer?
+
+  @@map("users")
+}
+
+model Admin {
+  admin_id String @id @default(uuid())
+  user_id  String @unique
+  user     User   @relation(fields: [user_id], references: [user_id])
+
+  @@map("admins")
+}
+
+model Retailer {
+  retailer_id                String                     @id @default(uuid())
+  user_id                    String                     @unique
+  account_status             AccountStatus
+  approved_at                DateTime?
+  last_login_at              DateTime?
+  // Retailer-configurable agent timing settings (Module 5). Replace the previously
+  // hardcoded 30-minute constant. `session_expiry_minutes` drives BOTH the AgentSession
+  // inactivity window and the DraftOrder expiry (same window), read on the lazy
+  // per-message check. `cancellation_window_hours` allows a customer to cancel a
+  // CONFIRMED order within that many hours of placing it, even after the session
+  // closed COMPLETED. App-level Zod bounds keep them safe (5–120 min / 0–72 h).
+  session_expiry_minutes     Int                        @default(30)
+  cancellation_window_hours  Int                        @default(24)
+  // Retailer branding (Module 7) — applied automatically to generated marketing
+  // images. `brand_accent_color` is a #RRGGBB hex that overrides the StyleTemplate
+  // palette's accent/CTA colour where it makes sense; `brand_logo_url` is a stored
+  // (Cloudinary/local) logo overlaid in a consistent corner. Both null = fall back
+  // to the default StyleTemplate behaviour exactly as before (additive, not a
+  // replacement). Set from the "Brand Settings" screen.
+  brand_accent_color         String?
+  brand_logo_url             String?
+  agent_sessions             AgentSession[]
+  ai_agent_config            AiAgentConfig?
+  bundles                    Bundle[]
+  channel_connectors         ChannelConnector[]
+  conversation_logs          ConversationLog[]
+  customers                  Customer[]
+  draft_orders               DraftOrder[]
+  forecast_models            ForecastModel[]
+  forecast_results           ForecastResult[]
+  marketing_content          MarketingContent[]
+  marketing_requests         MarketingRequest[]
+  message_events             MessageEvent[]
+  notifications              Notification[]
+  orders                     Order[]
+  product_keyword_mappings   ProductKeywordMapping[]
+  product_performance        ProductPerformance[]
+  product_vector_index       ProductVectorIndex?
+  products                   Product[]
+  promotion_suggestions      PromotionSuggestion[]
+  restocking_recommendations RestockingRecommendation[]
+  profile                    RetailerProfile?
+  user                       User                       @relation(fields: [user_id], references: [user_id])
+  sales_analytics            SalesAnalytics[]
+  shop                       Shop?
+  stock_ledger_entries       StockLedger[]
+  vendor_analytics           VendorAnalytics[]
+  vendor_evaluation_config   VendorEvaluationConfig?
+  vendor_recommendations     VendorRecommendation[]
+  vendors                    Vendor[]
+
+  @@map("retailers")
+}
+
+model OtpVerification {
+  otp_id     String   @id @default(uuid())
+  user_id    String
+  otp_hash   String
+  expires_at DateTime
+  is_used    Boolean  @default(false)
+  created_at DateTime @default(now())
+  user       User     @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id], map: "otp_verifications_user_id_fkey")
+  @@map("otp_verifications")
+}
+
+model AuthSession {
+  session_id String   @id @default(uuid())
+  user_id    String
+  token_hash String
+  created_at DateTime @default(now())
+  expires_at DateTime
+  is_revoked Boolean  @default(false)
+  user       User     @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id], map: "auth_sessions_user_id_fkey")
+  @@map("auth_sessions")
+}
+
+model RetailerProfile {
+  profile_id      String   @id @default(uuid())
+  retailer_id     String   @unique
+  business_name   String
+  business_type   String
+  operating_hours String
+  city            String
+  phone_number    String
+  updated_at      DateTime @updatedAt
+  retailer        Retailer @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@map("retailer_profiles")
+}
+
+model AiKnowledgeBase {
+  knowledge_base_id String               @id @default(uuid())
+  updated_by        String
+  version           Int
+  updated_at        DateTime             @updatedAt
+  updater           User                 @relation(fields: [updated_by], references: [user_id])
+  entries           KnowledgeBaseEntry[]
+
+  @@index([updated_by], map: "ai_knowledge_base_updated_by_fkey")
+  @@map("ai_knowledge_base")
+}
+
+model KnowledgeBaseEntry {
+  entry_id          String          @id @default(uuid())
+  knowledge_base_id String
+  trigger_pattern   String
+  agent_response    String          @db.Text
+  agent_action      String
+  is_active         Boolean         @default(true)
+  knowledge_base    AiKnowledgeBase @relation(fields: [knowledge_base_id], references: [knowledge_base_id])
+
+  @@index([knowledge_base_id], map: "knowledge_base_entries_knowledge_base_id_fkey")
+  @@map("knowledge_base_entries")
+}
+
+model Shop {
+  shop_id     String   @id @default(uuid())
+  retailer_id String   @unique
+  shop_name   String
+  description String   @db.Text
+  logo_url    String?
+  created_at  DateTime @default(now())
+  retailer    Retailer @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@map("shops")
+}
+
+model Vendor {
+  vendor_id                  String                     @id @default(uuid())
+  retailer_id                String
+  vendor_name                String
+  contact_email              String
+  contact_phone              String
+  product_categories         String
+  composite_score            Decimal                    @db.Decimal(5, 2)
+  is_active                  Boolean                    @default(true)
+  created_at                 DateTime                   @default(now())
+  updated_at                 DateTime                   @updatedAt
+  restocking_recommendations RestockingRecommendation[]
+  vendor_analytics           VendorAnalytics[]
+  vendor_products            VendorProduct[]
+  overridden_recommendations VendorRecommendation[]     @relation("VendorRecommendationOverriddenVendor")
+  recommendations            VendorRecommendation[]     @relation("VendorRecommendationVendor")
+  retailer                   Retailer                   @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([retailer_id], map: "vendors_retailer_id_fkey")
+  @@map("vendors")
+}
+
+model VendorProduct {
+  vendor_product_id String   @id @default(uuid())
+  vendor_id         String
+  product_id        String
+  unit_price        Decimal  @db.Decimal(10, 2)
+  quality_rating    Decimal  @db.Decimal(3, 2)
+  delivery_days     Int
+  last_updated      DateTime @updatedAt
+  product           Product  @relation(fields: [product_id], references: [product_id])
+  vendor            Vendor   @relation(fields: [vendor_id], references: [vendor_id])
+
+  @@index([product_id], map: "vendor_products_product_id_fkey")
+  @@index([vendor_id], map: "vendor_products_vendor_id_fkey")
+  @@map("vendor_products")
+}
+
+model VendorEvaluationConfig {
+  config_id       String   @id @default(uuid())
+  retailer_id     String   @unique
+  cost_weight     Decimal  @db.Decimal(3, 2)
+  quality_weight  Decimal  @db.Decimal(3, 2)
+  delivery_weight Decimal  @db.Decimal(3, 2)
+  updated_at      DateTime @updatedAt
+  retailer        Retailer @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@map("vendor_evaluation_configs")
+}
+
+model VendorRecommendation {
+  recommendation_id    String   @id @default(uuid())
+  retailer_id          String
+  vendor_id            String
+  product_id           String
+  justification        String   @db.Text
+  generated_at         DateTime @default(now())
+  is_overridden        Boolean  @default(false)
+  overridden_vendor_id String?
+  overridden_vendor    Vendor?  @relation("VendorRecommendationOverriddenVendor", fields: [overridden_vendor_id], references: [vendor_id])
+  product              Product  @relation(fields: [product_id], references: [product_id])
+  retailer             Retailer @relation(fields: [retailer_id], references: [retailer_id])
+  vendor               Vendor   @relation("VendorRecommendationVendor", fields: [vendor_id], references: [vendor_id])
+
+  @@index([overridden_vendor_id], map: "vendor_recommendations_overridden_vendor_id_fkey")
+  @@index([product_id], map: "vendor_recommendations_product_id_fkey")
+  @@index([retailer_id], map: "vendor_recommendations_retailer_id_fkey")
+  @@index([vendor_id], map: "vendor_recommendations_vendor_id_fkey")
+  @@map("vendor_recommendations")
+}
+
+model Product {
+  product_id                 String                     @id @default(uuid())
+  retailer_id                String
+  product_name               String
+  category                   String
+  description                String                     @db.Text
+  sku                        String                     @unique
+  price                      Decimal                    @db.Decimal(10, 2)
+  stock_quantity             Int
+  low_stock_threshold        Int
+  // Applied-promotion discount (Module 8). When a retailer APPLIES a promotion
+  // suggestion, these are set on the real product so the discounted price is what
+  // every customer-facing read uses (listings, agent order replies, upsell). All
+  // three are set together or all null. `discount_expires_at` drives lazy auto-revert
+  // on read (no scheduler): once it passes, the fields are cleared and the price
+  // reverts to `price`. `discounted_price` = price × (1 − discount_percent/100),
+  // precomputed so reads never recompute. discount_percent is a whole-number percent.
+  discount_percent           Decimal?                   @db.Decimal(5, 2)
+  discounted_price           Decimal?                   @db.Decimal(10, 2)
+  discount_expires_at        DateTime?
+  // Generic unit/pack model (Module 5 unit-aware ordering). `unit` is the measure
+  // one stock item is denominated in (kg / g / L / ml / piece / pack / unit …) and
+  // `pack_size` is how many of that unit make one stock item (a 5kg bag → unit=kg,
+  // pack_size=5; a plain countable item → unit="unit", pack_size=1, the defaults,
+  // which preserve pre-existing count-based behavior). Used to reconcile a
+  // customer's requested amount+unit against what the shop actually stocks.
+  unit                       String                     @default("unit")
+  pack_size                  Decimal                    @default(1) @db.Decimal(10, 2)
+  // Product variants (Module 4). A product with variants (e.g. a T-Shirt in
+  // Color × Size) is modelled as a non-sellable PARENT grouping row
+  // (`is_variant_parent = true`, `variant_attributes` holding the axis
+  // definitions) plus one CHILD Product row per variant. A child sets
+  // `parent_product_id` and its own selected values in `variant_values`, and
+  // carries its OWN sku/price/stock/unit/pack_size — because a variant is a
+  // real Product, stock ledger, orders, forecasting, vendor offers, marketing
+  // and promotions all key on its product_id and work unchanged. A simple
+  // product leaves all three null (parent_product_id=null, is_variant_parent
+  // =false, variant_values=null) — fully backward compatible.
+  parent_product_id          String?
+  is_variant_parent          Boolean                    @default(false)
+  variant_attributes         Json? // parent only: [{ name: "Color", values: ["Blue","Red"] }, …]
+  variant_values             Json? // child only:  { "Color": "Blue", "Size": "M" }
+  parent                     Product?                   @relation("ProductVariants", fields: [parent_product_id], references: [product_id])
+  variants                   Product[]                  @relation("ProductVariants")
+  image_url                  String?
+  is_active                  Boolean                    @default(true)
+  created_at                 DateTime                   @default(now())
+  updated_at                 DateTime                   @updatedAt
+  bundle_items               BundleItem[]
+  forecast_model             ForecastModel?
+  forecast_results           ForecastResult[]
+  marketing_content          MarketingContent[]
+  marketing_requests         MarketingRequest[]
+  notifications              Notification[]
+  order_items                OrderItem[]
+  keyword_mapping            ProductKeywordMapping?
+  product_performance        ProductPerformance[]
+  retailer                   Retailer                   @relation(fields: [retailer_id], references: [retailer_id])
+  promotion_suggestions      PromotionSuggestion[]
+  restocking_recommendations RestockingRecommendation[]
+  stock_ledger_entries       StockLedger[]
+  vendor_products            VendorProduct[]
+  vendor_recommendations     VendorRecommendation[]
+
+  @@index([retailer_id], map: "products_retailer_id_fkey")
+  @@index([parent_product_id])
+  @@map("products")
+}
+
+model ProductKeywordMapping {
+  mapping_id      String   @id @default(uuid())
+  product_id      String   @unique
+  retailer_id     String
+  keywords        Json
+  language        String
+  generated_at    DateTime @default(now())
+  last_updated_at DateTime @updatedAt
+  product         Product  @relation(fields: [product_id], references: [product_id])
+  retailer        Retailer @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([retailer_id], map: "product_keyword_mappings_retailer_id_fkey")
+  @@map("product_keyword_mappings")
+}
+
+model ProductVectorIndex {
+  index_id        String    @id @default(uuid())
+  retailer_id     String    @unique
+  index_file_path String
+  last_synced_at  DateTime?
+  // Needs-rebuild flag: set true on any catalog change (create/update/delete);
+  // the next tier-2 match lazily rebuilds. Distinct from is_corrupted (file
+  // broken / unreadable), which is a different failure condition.
+  is_stale        Boolean   @default(false)
+  is_corrupted    Boolean   @default(false)
+  retailer        Retailer  @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@map("product_vector_indexes")
+}
+
+model StockLedger {
+  ledger_id        String          @id @default(uuid())
+  product_id       String
+  retailer_id      String
+  change_type      StockChangeType
+  quantity_changed Int
+  reference_id     String?
+  reference_type   ReferenceType
+  recorded_at      DateTime        @default(now())
+  product          Product         @relation(fields: [product_id], references: [product_id])
+  retailer         Retailer        @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([product_id], map: "stock_ledger_product_id_fkey")
+  @@index([retailer_id], map: "stock_ledger_retailer_id_fkey")
+  @@map("stock_ledger")
+}
+
+model Notification {
+  notification_id   String           @id @default(uuid())
+  retailer_id       String
+  product_id        String
+  notification_type NotificationType
+  message           String           @db.Text
+  is_read           Boolean          @default(false)
+  delivery_channel  String
+  created_at        DateTime         @default(now())
+  product           Product          @relation(fields: [product_id], references: [product_id])
+  retailer          Retailer         @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([product_id], map: "notifications_product_id_fkey")
+  @@index([retailer_id], map: "notifications_retailer_id_fkey")
+  @@map("notifications")
+}
+
+model Customer {
+  customer_id         String          @id @default(uuid())
+  retailer_id         String
+  platform_identifier String
+  platform            MessagePlatform
+  display_name        String
+  first_contact_at    DateTime        @default(now())
+  last_contact_at     DateTime        @updatedAt
+  agent_sessions      AgentSession[]
+  retailer            Retailer        @relation(fields: [retailer_id], references: [retailer_id])
+  draft_orders        DraftOrder[]
+  orders              Order[]
+
+  @@unique([retailer_id, platform_identifier, platform], map: "customers_retailer_platform_identifier_key")
+  @@index([retailer_id], map: "customers_retailer_id_fkey")
+  @@map("customers")
+}
+
+model AgentSession {
+  session_id        String             @id @default(uuid())
+  customer_id       String
+  retailer_id       String
+  session_status    AgentSessionStatus
+  context_prompt    String             @db.Text
+  started_at        DateTime           @default(now())
+  last_activity_at  DateTime           @default(now())
+  expires_at        DateTime
+  completed_at      DateTime?
+  // Module 5 — set the first time the agent greets the customer in this session
+  // (the 30-min conversation window). Null until greeted; used to greet ONCE per
+  // window and answer message content directly on subsequent turns.
+  greeted_at        DateTime?
+  // Dynamic working memory for Phase C/D (in-progress order state: matched
+  // products, quantities, pending draft ref, last intent). Null until then.
+  // Distinct from context_prompt, which is the static business-context prompt.
+  session_context   Json?
+  // Retailer-facing soft delete (Module 5 conversation history). Lets a retailer
+  // remove a chat from their Conversations list WITHOUT hard-deleting the graph
+  // that orders FK back to (ConversationLog/DraftOrder are required FKs, Order
+  // references session_id) — the same preserve-history/soft-delete convention as
+  // products/vendors/bundles/MarketingContent. A deleted session is hidden from
+  // the list AND is never resumed by the agent loop (a new session starts).
+  is_deleted        Boolean            @default(false)
+  customer          Customer           @relation(fields: [customer_id], references: [customer_id])
+  retailer          Retailer           @relation(fields: [retailer_id], references: [retailer_id])
+  conversation_logs ConversationLog[]
+  draft_orders      DraftOrder[]
+  orders            Order[]
+
+  @@index([customer_id], map: "agent_sessions_customer_id_fkey")
+  @@index([retailer_id], map: "agent_sessions_retailer_id_fkey")
+  @@map("agent_sessions")
+}
+
+model ConversationLog {
+  log_id            String         @id @default(uuid())
+  session_id        String
+  retailer_id       String
+  sender_type       SenderType
+  message_content   String         @db.Text
+  intent_classified String?
+  // Provenance of an AGENT reply: KB short-circuit vs AI service vs system.
+  source            MessageSource?
+  timestamp         DateTime       @default(now())
+  retailer          Retailer       @relation(fields: [retailer_id], references: [retailer_id])
+  session           AgentSession   @relation(fields: [session_id], references: [session_id])
+
+  @@index([retailer_id], map: "conversation_logs_retailer_id_fkey")
+  @@index([session_id], map: "conversation_logs_session_id_fkey")
+  @@map("conversation_logs")
+}
+
+model MessageEvent {
+  event_id            String          @id @default(uuid())
+  retailer_id         String
+  platform_identifier String
+  platform            MessagePlatform
+  raw_content         String          @db.Text
+  // Module 5 — image-order support. "text" (default) or "image". For an image the
+  // agent downloads the media (Gemini vision extracts product mentions), then runs
+  // the SAME intent→match→stock→draft pipeline as a text order. raw_content holds
+  // the caption (if any) for an image. WhatsApp images give a media_id (needs a
+  // Graph API lookup + the retailer's token); Instagram images give a direct URL.
+  message_type        String          @default("text")
+  media_id            String?
+  media_url           String?         @db.Text
+  media_mime          String?
+  received_at         DateTime        @default(now())
+  is_processed        Boolean         @default(false)
+  retailer            Retailer        @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([retailer_id], map: "message_events_retailer_id_fkey")
+  @@map("message_events")
+}
+
+model ChannelConnector {
+  connector_id      String          @id @default(uuid())
+  retailer_id       String
+  platform          MessagePlatform
+  api_credentials   String          @db.Text
+  // Meta's business identifier (WhatsApp phone_number_id / Instagram business
+  // account id) lifted out of api_credentials into an indexed column so inbound
+  // webhooks resolve the owning retailer with a single indexed lookup (not an
+  // in-memory scan) as connector counts grow with self-service onboarding. The
+  // (platform, external_id) unique constraint also stops two retailers from
+  // claiming the same number/account. Nullable for legacy rows / backfill.
+  external_id       String?
+  is_connected      Boolean         @default(false)
+  last_connected_at DateTime?
+  retailer          Retailer        @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@unique([platform, external_id], map: "channel_connectors_platform_external_id_key")
+  @@index([retailer_id], map: "channel_connectors_retailer_id_fkey")
+  @@map("channel_connectors")
+}
+
+model AiAgentConfig {
+  agent_config_id String   @id @default(uuid())
+  retailer_id     String   @unique
+  gemini_api_key  String   @db.Text
+  is_active       Boolean  @default(true)
+  retailer        Retailer @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@map("ai_agent_configs")
+}
+
+model DraftOrder {
+  draft_id      String       @id @default(uuid())
+  session_id    String
+  retailer_id   String
+  customer_id   String
+  draft_status  DraftStatus
+  draft_content Json
+  expires_at    DateTime
+  created_at    DateTime     @default(now())
+  customer      Customer     @relation(fields: [customer_id], references: [customer_id])
+  retailer      Retailer     @relation(fields: [retailer_id], references: [retailer_id])
+  session       AgentSession @relation(fields: [session_id], references: [session_id])
+  order         Order?
+
+  @@index([customer_id], map: "draft_orders_customer_id_fkey")
+  @@index([retailer_id], map: "draft_orders_retailer_id_fkey")
+  @@index([session_id], map: "draft_orders_session_id_fkey")
+  @@map("draft_orders")
+}
+
+model Order {
+  order_id       String          @id @default(uuid())
+  retailer_id    String
+  // customer/session/draft are NULL for MANUALLY-created orders (Module 4 FE-6,
+  // origin_channel = DIRECT) — a walk-in/phone sale the retailer logs directly is
+  // not tied to a messaging customer, agent session, or draft. They are always set
+  // for agent-created orders (Module 5 Phase D, via a confirmed DraftOrder).
+  customer_id    String?
+  session_id     String?
+  draft_id       String?         @unique
+  order_status   OrderStatus
+  origin_channel MessagePlatform
+  total_amount   Decimal         @db.Decimal(10, 2)
+  created_at     DateTime        @default(now())
+  updated_at     DateTime        @updatedAt
+  order_items    OrderItem[]
+  customer       Customer?       @relation(fields: [customer_id], references: [customer_id])
+  draft          DraftOrder?     @relation(fields: [draft_id], references: [draft_id])
+  retailer       Retailer        @relation(fields: [retailer_id], references: [retailer_id])
+  session        AgentSession?   @relation(fields: [session_id], references: [session_id])
+
+  @@index([customer_id], map: "orders_customer_id_fkey")
+  @@index([retailer_id], map: "orders_retailer_id_fkey")
+  @@index([session_id], map: "orders_session_id_fkey")
+  @@map("orders")
+}
+
+model OrderItem {
+  order_item_id String  @id @default(uuid())
+  order_id      String
+  product_id    String
+  quantity      Int
+  unit_price    Decimal @db.Decimal(10, 2)
+  line_total    Decimal @db.Decimal(10, 2)
+  order         Order   @relation(fields: [order_id], references: [order_id])
+  product       Product @relation(fields: [product_id], references: [product_id])
+
+  @@index([order_id], map: "order_items_order_id_fkey")
+  @@index([product_id], map: "order_items_product_id_fkey")
+  @@map("order_items")
+}
+
+model SalesAnalytics {
+  analytics_id  String   @id @default(uuid())
+  retailer_id   String
+  total_revenue Decimal  @db.Decimal(12, 2)
+  total_orders  Int
+  period_start  DateTime
+  period_end    DateTime
+  computed_at   DateTime @default(now())
+  retailer      Retailer @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([retailer_id], map: "sales_analytics_retailer_id_fkey")
+  @@map("sales_analytics")
+}
+
+model VendorAnalytics {
+  vendor_analytics_id String   @id @default(uuid())
+  retailer_id         String
+  vendor_id           String
+  avg_cost_score      Decimal  @db.Decimal(5, 2)
+  avg_quality_score   Decimal  @db.Decimal(5, 2)
+  avg_delivery_score  Decimal  @db.Decimal(5, 2)
+  composite_score     Decimal  @db.Decimal(5, 2)
+  reported_at         DateTime @default(now())
+  retailer            Retailer @relation(fields: [retailer_id], references: [retailer_id])
+  vendor              Vendor   @relation(fields: [vendor_id], references: [vendor_id])
+
+  @@index([retailer_id], map: "vendor_analytics_retailer_id_fkey")
+  @@index([vendor_id], map: "vendor_analytics_vendor_id_fkey")
+  @@map("vendor_analytics")
+}
+
+model ProductPerformance {
+  performance_id   String         @id @default(uuid())
+  retailer_id      String
+  product_id       String
+  total_units_sold Int
+  total_revenue    Decimal        @db.Decimal(12, 2)
+  performance_tag  PerformanceTag
+  period_start     DateTime
+  period_end       DateTime
+  product          Product        @relation(fields: [product_id], references: [product_id])
+  retailer         Retailer       @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([product_id], map: "product_performance_product_id_fkey")
+  @@index([retailer_id], map: "product_performance_retailer_id_fkey")
+  @@map("product_performance")
+}
+
+model MarketingRequest {
+  request_id              String               @id @default(uuid())
+  retailer_id             String
+  // Exactly one of product_id / bundle_id / promotion_id is set (enforced in app
+  // logic): product_id for single-product marketing (Module 7), bundle_id for a
+  // bundle-combo promo (Module 8 FE-1), promotion_id for an APPLIED-discount promo
+  // (Module 8 promotion marketing). All nullable so any target works.
+  product_id              String?
+  bundle_id               String?
+  promotion_id            String?
+  campaign_type           String
+  additional_instructions String?              @db.Text
+  requested_at            DateTime             @default(now())
+  status                  RequestStatus
+  content                 MarketingContent[]
+  product                 Product?             @relation(fields: [product_id], references: [product_id])
+  bundle                  Bundle?              @relation(fields: [bundle_id], references: [bundle_id])
+  promotion               PromotionSuggestion? @relation(fields: [promotion_id], references: [suggestion_id])
+  retailer                Retailer             @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([product_id], map: "marketing_requests_product_id_fkey")
+  @@index([bundle_id], map: "marketing_requests_bundle_id_fkey")
+  @@index([promotion_id], map: "marketing_requests_promotion_id_fkey")
+  @@index([retailer_id], map: "marketing_requests_retailer_id_fkey")
+  @@map("marketing_requests")
+}
+
+model MarketingContent {
+  content_id   String               @id @default(uuid())
+  request_id   String
+  retailer_id  String
+  // See MarketingRequest: exactly one of product_id / bundle_id / promotion_id is set.
+  product_id   String?
+  bundle_id    String?
+  promotion_id String?
+  content_type ContentType
+  caption_text String?              @db.Text
+  image_url    String?
+  variations   Json?
+  created_at   DateTime             @default(now())
+  is_deleted   Boolean              @default(false)
+  product      Product?             @relation(fields: [product_id], references: [product_id])
+  bundle       Bundle?              @relation(fields: [bundle_id], references: [bundle_id])
+  promotion    PromotionSuggestion? @relation(fields: [promotion_id], references: [suggestion_id])
+  request      MarketingRequest     @relation(fields: [request_id], references: [request_id])
+  retailer     Retailer             @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([product_id], map: "marketing_content_product_id_fkey")
+  @@index([bundle_id], map: "marketing_content_bundle_id_fkey")
+  @@index([promotion_id], map: "marketing_content_promotion_id_fkey")
+  @@index([request_id], map: "marketing_content_request_id_fkey")
+  @@index([retailer_id], map: "marketing_content_retailer_id_fkey")
+  @@map("marketing_content")
+}
+
+// Module 7 — shared, admin-seeded design-style reference library that drives
+// visual variation in marketing image generation. NOT retailer-owned (platform
+// data, like the global AiKnowledgeBase): the ai-service selects a few relevant
+// entries per request and uses their palette/typography/layout to build the
+// Gemini image prompt AND to pick a distinct stub SVG layout.
+model StyleTemplate {
+  style_id         String   @id @default(uuid())
+  name             String
+  style            String // festive / minimal / luxury / modern / bold / playful / elegant
+  category         String // clothing / food / electronics / general / beauty / home
+  event_season     String // eid / independence_day / new_year / ramadan / winter_sale / general
+  colors           Json // { brand, panel, accent, cta, ink }
+  typography_notes String   @db.Text
+  layout_notes     String   @db.Text
+  // Maps to a concrete stub SVG layout renderer (podium / split / minimal /
+  // poster / frame). Keeps the stub path in sync with the same style selection
+  // the real Gemini prompt uses.
+  layout_key       String
+  sample_image_url String?
+  is_active        Boolean  @default(true)
+  created_at       DateTime @default(now())
+
+  @@index([category])
+  @@index([event_season])
+  @@map("style_templates")
+}
+
+model Bundle {
+  bundle_id          String             @id @default(uuid())
+  retailer_id        String
+  bundle_name        String
+  bundle_price       Decimal            @db.Decimal(10, 2)
+  is_active          Boolean            @default(true)
+  created_at         DateTime           @default(now())
+  source             BundleSource
+  // Module 8: provenance for AI_GENERATED bundles — the Apriori metrics
+  // (support/confidence/lift), member ids, and the discount used to price it.
+  // Null for MANUAL bundles. Kept so the review UI can show WHY a bundle was
+  // suggested and the choice is auditable.
+  ai_metadata        Json?
+  bundle_items       BundleItem[]
+  // Module 8 — bundle-combo promotional content (Module 7 pipeline, bundle-scoped).
+  marketing_requests MarketingRequest[]
+  marketing_content  MarketingContent[]
+  retailer           Retailer           @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([retailer_id], map: "bundles_retailer_id_fkey")
+  @@map("bundles")
+}
+
+model BundleItem {
+  bundle_item_id String  @id @default(uuid())
+  bundle_id      String
+  product_id     String
+  quantity       Int
+  bundle         Bundle  @relation(fields: [bundle_id], references: [bundle_id])
+  product        Product @relation(fields: [product_id], references: [product_id])
+
+  @@index([bundle_id], map: "bundle_items_bundle_id_fkey")
+  @@index([product_id], map: "bundle_items_product_id_fkey")
+  @@map("bundle_items")
+}
+
+model PromotionSuggestion {
+  suggestion_id       String             @id @default(uuid())
+  retailer_id         String
+  product_id          String
+  suggestion_type     PromotionType
+  suggested_discount  Decimal            @db.Decimal(5, 2)
+  rationale           String             @db.Text
+  generated_at        DateTime           @default(now())
+  // Real lifecycle (Module 8, replaces the ambiguous is_acted_upon boolean):
+  //   PENDING   — generated, not yet acted on.
+  //   APPLIED   — retailer accepted; the discount is LIVE on the product until
+  //               discount_expires_at (applied_at + duration_days).
+  //   DISMISSED — retailer declined; nothing applied.
+  //   EXPIRED   — was applied, then the duration elapsed (lazy auto-revert) or the
+  //               retailer ended it early; the product price is back to normal.
+  status              PromotionStatus    @default(PENDING)
+  // Set while/when APPLIED (mirrors the product's discount for a cheap status-only
+  // lazy sweep + to show remaining time). discount_expires_at is duplicated here so
+  // the suggestion's status can auto-flip to EXPIRED without a Product join.
+  applied_at          DateTime?
+  duration_days       Int?
+  discount_expires_at DateTime?
+  ended_at            DateTime?
+  marketing_requests  MarketingRequest[]
+  marketing_content   MarketingContent[]
+  product             Product            @relation(fields: [product_id], references: [product_id])
+  retailer            Retailer           @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([product_id], map: "promotion_suggestions_product_id_fkey")
+  @@index([retailer_id], map: "promotion_suggestions_retailer_id_fkey")
+  @@map("promotion_suggestions")
+}
+
+model ForecastModel {
+  model_id         String           @id @default(uuid())
+  retailer_id      String
+  product_id       String           @unique
+  model_parameters Json
+  trained_at       DateTime         @default(now())
+  data_points_used Int
+  is_stale         Boolean          @default(false)
+  model_file_path  String
+  product          Product          @relation(fields: [product_id], references: [product_id])
+  retailer         Retailer         @relation(fields: [retailer_id], references: [retailer_id])
+  forecast_results ForecastResult[]
+
+  @@index([retailer_id], map: "forecast_models_retailer_id_fkey")
+  @@map("forecast_models")
+}
+
+model ForecastResult {
+  result_id        String        @id @default(uuid())
+  model_id         String
+  retailer_id      String
+  product_id       String
+  forecast_period  String
+  predicted_demand Decimal       @db.Decimal(10, 2)
+  generated_at     DateTime      @default(now())
+  model            ForecastModel @relation(fields: [model_id], references: [model_id])
+  product          Product       @relation(fields: [product_id], references: [product_id])
+  retailer         Retailer      @relation(fields: [retailer_id], references: [retailer_id])
+
+  @@index([model_id], map: "forecast_results_model_id_fkey")
+  @@index([product_id], map: "forecast_results_product_id_fkey")
+  @@index([retailer_id], map: "forecast_results_retailer_id_fkey")
+  @@map("forecast_results")
+}
+
+model RestockingRecommendation {
+  recommendation_id  String   @id @default(uuid())
+  retailer_id        String
+  product_id         String
+  vendor_id          String
+  suggested_quantity Int
+  suggested_timing   String
+  justification      String   @db.Text
+  generated_at       DateTime @default(now())
+  product            Product  @relation(fields: [product_id], references: [product_id])
+  retailer           Retailer @relation(fields: [retailer_id], references: [retailer_id])
+  vendor             Vendor   @relation(fields: [vendor_id], references: [vendor_id])
+
+  @@index([product_id], map: "restocking_recommendations_product_id_fkey")
+  @@index([retailer_id], map: "restocking_recommendations_retailer_id_fkey")
+  @@index([vendor_id], map: "restocking_recommendations_vendor_id_fkey")
+  @@map("restocking_recommendations")
+}
+
+enum UserRole {
+  ADMIN
+  RETAILER
+}
+
+enum AccountStatus {
+  PENDING
+  APPROVED
+  SUSPENDED
+  REJECTED
+}
+
+enum StockChangeType {
+  SALE
+  RESTOCK
+  ADJUSTMENT
+  RETURN
+}
+
+enum ReferenceType {
+  ORDER
+  MANUAL
+  VENDOR_DELIVERY
+}
+
+enum NotificationType {
+  LOW_STOCK
+  ORDER
+  SYSTEM
+  // Module 4 FE-10 — a customer tried to order an item the shop carries but that
+  // is out of / short on stock during automated (agent) ordering.
+  OUT_OF_STOCK
+  // Module 9 — proactive demand-forecast alert: a product's forecast indicates
+  // stock will run out within the near-term window (FORECAST_ALERT_WINDOW_DAYS),
+  // fired lazily on the forecast read/refresh path (no scheduler).
+  FORECAST_ALERT
+}
+
+enum MessagePlatform {
+  WHATSAPP
+  INSTAGRAM
+  // Module 4 FE-6 — a manually logged walk-in / phone sale (no messaging channel).
+  DIRECT
+}
+
+enum AgentSessionStatus {
+  ACTIVE
+  COMPLETED
+  EXPIRED
+  ABANDONED
+}
+
+enum SenderType {
+  CUSTOMER
+  AGENT
+  SYSTEM
+}
+
+enum MessageSource {
+  KNOWLEDGE_BASE
+  AI_AGENT
+  SYSTEM
+}
+
+enum DraftStatus {
+  PENDING
+  CONFIRMED
+  EXPIRED
+  CANCELLED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  COMPLETED
+  CANCELLED
+}
+
+enum PerformanceTag {
+  TOP_SELLER
+  UNDERPERFORMER
+  AVERAGE
+}
+
+enum RequestStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum ContentType {
+  IMAGE
+  CAPTION
+  BOTH
+}
+
+enum BundleSource {
+  AI_GENERATED
+  MANUAL
+}
+
+enum PromotionType {
+  DISCOUNT
+  BUNDLE
+  CLEARANCE
+}
+
+enum PromotionStatus {
+  PENDING
+  APPLIED
+  DISMISSED
+  EXPIRED
+}

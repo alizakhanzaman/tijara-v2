@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1000" height="1000" rx="32" fill="none" stroke="#f59e0b" stroke-width="4" opacity="0.6"/>
+  <rect x="0" y="150" width="1080" height="110" fill="#f59e0b"/>
+  <text x="540" y="223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="800" fill="#1f2937" letter-spacing="4">EID FESTIVE SALE</text>
+  <text text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="800" fill="#ffffff" y="492"><tspan x="540" dy="0">Basmati Rice 5kg</tspan></text>
+  <g transform="translate(540, 760)"><rect x="-180" y="-46" width="360" height="92" rx="46" fill="#f59e0b"/><text x="0" y="16" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#1f2937">Rs. 2,499</text></g>
+  <text x="540" y="900" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#ffffff" opacity="0.85">Grocery</text>
+  <text x="540" y="1000" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#ffffff" opacity="0.7">Powered by Tijara AI Marketing</text>
+</svg>

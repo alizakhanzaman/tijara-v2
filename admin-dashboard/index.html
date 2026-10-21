@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tijara Admin Console</title>
+  <style>
+    :root { --teal:#00695C; --teal-d:#004d40; --bg:#f4f7f6; --line:#d9e2e0; --muted:#5f6b68; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:#1a2320; }
+    button { font: inherit; cursor: pointer; border:none; border-radius:8px; padding:8px 14px; }
+    button:disabled { opacity:.5; cursor:default; }
+    input, select { font: inherit; padding:10px 12px; border:1px solid var(--line); border-radius:8px; width:100%; background:#fff; }
+    .btn-primary { background:var(--teal); color:#fff; }
+    .btn-primary:hover:not(:disabled){ background:var(--teal-d); }
+    .btn-ghost { background:#fff; border:1px solid var(--line); color:#1a2320; }
+    .btn-approve { background:#1b7f4b; color:#fff; }
+    .btn-reject  { background:#b23b3b; color:#fff; }
+    .btn-suspend { background:#b7791f; color:#fff; }
+
+    /* Login */
+    #login-view { min-height:100vh; display:grid; place-items:center; padding:24px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px; width:100%; max-width:400px; box-shadow:0 6px 24px rgba(0,0,0,.06); }
+    .brand { text-align:center; margin-bottom:18px; }
+    .brand .logo { font-size:30px; font-weight:700; color:var(--teal); }
+    .brand .sub { color:var(--muted); font-size:14px; }
+    .field { margin-bottom:12px; }
+    .field label { display:block; font-size:13px; color:var(--muted); margin-bottom:5px; }
+
+    /* Dashboard */
+    header.topbar { background:var(--teal); color:#fff; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+    header.topbar .title { font-weight:700; font-size:18px; }
+    header.topbar .who { font-size:13px; opacity:.9; margin-right:12px; }
+    main { max-width:1100px; margin:0 auto; padding:20px; }
+    .controls { display:flex; gap:10px; align-items:center; margin-bottom:14px; flex-wrap:wrap; }
+    .controls .grow { flex:1; }
+    .count { color:var(--muted); font-size:14px; }
+    table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:middle; }
+    th { background:#eef3f1; color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+    tr:last-child td { border-bottom:none; }
+    .muted { color:var(--muted); font-size:12px; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+    .b-PENDING { background:#fff3cd; color:#8a6d1b; }
+    .b-APPROVED { background:#d7f0e0; color:#1b7f4b; }
+    .b-REJECTED { background:#f6d9d9; color:#a12b2b; }
+    .b-SUSPENDED { background:#fde3c8; color:#8a5416; }
+    .actions { display:flex; gap:6px; }
+    .actions button { padding:6px 10px; font-size:13px; }
+    #message { margin-bottom:12px; }
+    .alert { padding:10px 14px; border-radius:8px; font-size:14px; }
+    .alert-error { background:#f6d9d9; color:#8a1f1f; }
+    .alert-ok { background:#d7f0e0; color:#155e37; }
+    .empty { text-align:center; color:var(--muted); padding:40px; }
+    [hidden] { display:none !important; }
+
+    /* Tabs */
+    nav.tabs { background:#fff; border-bottom:1px solid var(--line); padding:0 20px; display:flex; gap:4px; }
+    nav.tabs .tab { background:none; border:none; border-radius:0; padding:14px 16px; color:var(--muted); font-weight:600; border-bottom:3px solid transparent; }
+    nav.tabs .tab.active { color:var(--teal); border-bottom-color:var(--teal); }
+
+    /* Overview stats */
+    .stat-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:14px; margin-bottom:22px; }
+    .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+    .stat .val { font-size:28px; font-weight:700; color:var(--teal-d); line-height:1.1; }
+    .stat .lbl { color:var(--muted); font-size:13px; margin-top:6px; }
+    .stat .sub { color:var(--muted); font-size:12px; margin-top:8px; }
+    .stat-section-title { font-weight:700; font-size:15px; margin:4px 0 12px; color:#1a2320; }
+    .overview-head { display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+    .overview-head .grow { flex:1; }
+
+    /* Knowledge base */
+    .kb-meta { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .kb-meta .ver { display:inline-block; background:#eef3f1; color:var(--teal-d); font-weight:700; padding:2px 10px; border-radius:999px; margin-right:8px; }
+    .kb-new { margin-bottom:16px; }
+    .kb-new-title { font-weight:700; font-size:16px; margin-bottom:2px; }
+    .kb-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+    textarea { font: inherit; padding:10px 12px; border:1px solid var(--line); border-radius:8px; width:100%; resize:vertical; }
+    .entry { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+    .entry.inactive { opacity:.6; }
+    .entry .trig { font-weight:700; }
+    .entry .act { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; background:#eef3f1; color:var(--teal-d); padding:2px 8px; border-radius:6px; margin-left:8px; }
+    .entry .resp { color:#2a3532; margin:8px 0 0; }
+    .entry-head { display:flex; align-items:center; }
+    .entry-actions { display:flex; gap:6px; margin-top:12px; }
+    .entry-actions button { padding:6px 12px; font-size:13px; }
+
+    /* Modal */
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,.4); display:grid; place-items:center; padding:20px; z-index:10; }
+    .modal-card { background:#fff; border-radius:14px; padding:22px; width:100%; max-width:520px; }
+    .mlabel { display:block; font-size:13px; color:var(--muted); margin:10px 0 5px; }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login-view">
+    <form class="card" id="login-form">
+      <div class="brand">
+        <div class="logo">Tijara</div>
+        <div class="sub">Admin Console</div>
+      </div>
+      <div class="field">
+        <label for="email">Admin email</label>
+        <input id="email" type="email" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+      </div>
+      <div id="login-error" class="alert alert-error" hidden></div>
+      <button class="btn-primary" type="submit" id="login-btn" style="width:100%; margin-top:8px;">Log in</button>
+    </form>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard-view" hidden>
+    <header class="topbar">
+      <div class="title">Tijara Admin Console</div>
+      <div style="display:flex; align-items:center;">
+        <span class="who" id="who"></span>
+        <button class="btn-ghost" id="logout-btn">Log out</button>
+      </div>
+    </header>
+    <nav class="tabs">
+      <button class="tab active" data-tab="overview" id="tabbtn-overview">Overview</button>
+      <button class="tab" data-tab="retailers" id="tabbtn-retailers">Retailers</button>
+      <button class="tab" data-tab="kb" id="tabbtn-kb">Knowledge base</button>
+    </nav>
+    <main>
+      <!-- OVERVIEW TAB -->
+      <div id="tab-overview">
+        <div class="overview-head">
+          <div class="stat-section-title" style="margin:0;">Platform activity</div>
+          <span class="grow"></span>
+          <label class="muted" for="active-days">Active window</label>
+          <select id="active-days" style="width:auto;">
+            <option value="7">7 days</option>
+            <option value="30" selected>30 days</option>
+            <option value="90">90 days</option>
+          </select>
+          <button class="btn-ghost" id="stats-refresh">Refresh</button>
+        </div>
+        <div id="stats-message"></div>
+        <div id="stats-body"><div class="empty">Loading…</div></div>
+      </div>
+
+      <!-- RETAILERS TAB -->
+      <div id="tab-retailers">
+        <div class="controls">
+          <select id="status-filter" style="width:auto;">
+            <option value="PENDING" selected>Pending approval</option>
+            <option value="">All statuses</option>
+            <option value="APPROVED">Approved</option>
+            <option value="REJECTED">Rejected</option>
+            <option value="SUSPENDED">Suspended</option>
+          </select>
+          <button class="btn-ghost" id="refresh-btn">Refresh</button>
+          <span class="grow"></span>
+          <span class="count" id="count"></span>
+        </div>
+        <div id="message"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Business</th><th>Owner</th><th>Contact</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <!-- KNOWLEDGE BASE TAB -->
+      <div id="tab-kb" hidden>
+        <div class="kb-meta" id="kb-meta"></div>
+        <div class="card kb-new">
+          <div class="kb-new-title">Add a trigger</div>
+          <p class="muted" style="margin:0 0 10px;">The AI Agent checks these predefined triggers before falling back to the LLM.</p>
+          <div class="kb-grid">
+            <input id="kb-trigger" placeholder="Trigger pattern — e.g. track my order" />
+            <input id="kb-action" placeholder="Agent action — e.g. ORDER_STATUS" />
+          </div>
+          <textarea id="kb-response" rows="2" placeholder="Agent response — what the agent replies"></textarea>
+          <div style="text-align:right; margin-top:10px;">
+            <button class="btn-primary" id="kb-add">Add entry</button>
+          </div>
+        </div>
+        <div id="kb-message"></div>
+        <div id="kb-list"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- EDIT ENTRY MODAL -->
+  <div id="kb-modal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="kb-new-title">Edit entry</div>
+      <label class="mlabel">Trigger pattern</label>
+      <input id="edit-trigger" />
+      <label class="mlabel">Agent action</label>
+      <input id="edit-action" />
+      <label class="mlabel">Agent response</label>
+      <textarea id="edit-response" rows="3"></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button class="btn-ghost" id="edit-cancel">Cancel</button>
+        <button class="btn-primary" id="edit-save">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_KEY = 'tijara_admin_token';
+    const $ = (id) => document.getElementById(id);
+
+    // --- token helpers ---
+    const getToken = () => localStorage.getItem(TOKEN_KEY);
+    const setToken = (t) => localStorage.setItem(TOKEN_KEY, t);
+    const clearToken = () => localStorage.removeItem(TOKEN_KEY);
+
+    // Map backend status codes -> readable text (mirrors the mobile app's approach).
+    function messageFor(status, body) {
+      const server = body && (body.error && body.error !== 'ValidationError' ? body.error
+        : (body.details && body.details[0] && body.details[0].message) || body.message);
+      if (server) return server;
+      return ({400:'Please check the input.',401:'Session expired — please log in again.',
+        403:"You don't have permission for that.",404:'Not found.',409:'That action conflicts with the current status.'}[status])
+        || ('Something went wrong (code ' + status + ').');
+    }
+
+    async function api(path, options = {}) {
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+      const t = getToken();
+      if (t) headers['Authorization'] = 'Bearer ' + t;
+      let res;
+      try { res = await fetch(path, Object.assign({}, options, { headers })); }
+      catch (e) { throw new Error('Cannot reach the server. Is the backend running?'); }
+      const body = await res.json().catch(() => null);
+      if (!res.ok) {
+        if (res.status === 401) { clearToken(); showLogin(); }
+        const err = new Error(messageFor(res.status, body));
+        err.status = res.status;
+        throw err;
+      }
+      return body;
+    }
+
+    // --- views ---
+    function showLogin() {
+      $('dashboard-view').hidden = true;
+      $('login-view').hidden = false;
+    }
+    function showDashboard() {
+      $('login-view').hidden = true;
+      $('dashboard-view').hidden = false;
+      switchTab('overview');
+    }
+
+    // --- login ---
+    $('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('login-error').hidden = true;
+      $('login-btn').disabled = true;
+      try {
+        const data = await api('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email: $('email').value.trim(), password: $('password').value })
+        });
+        if (!data.user || data.user.role !== 'ADMIN') {
+          throw new Error('This account is not an administrator.');
+        }
+        setToken(data.token);
+        $('who').textContent = data.user.email;
+        $('password').value = '';
+        showDashboard();
+      } catch (err) {
+        $('login-error').textContent = err.message;
+        $('login-error').hidden = false;
+      } finally {
+        $('login-btn').disabled = false;
+      }
+    });
+
+    $('logout-btn').addEventListener('click', () => { clearToken(); showLogin(); });
+    $('refresh-btn').addEventListener('click', loadRetailers);
+    $('status-filter').addEventListener('change', loadRetailers);
+
+    function flash(text, ok) {
+      $('message').innerHTML = '<div class="alert ' + (ok ? 'alert-ok' : 'alert-error') + '">' + text + '</div>';
+      if (ok) setTimeout(() => { $('message').innerHTML = ''; }, 3500);
+    }
+
+    function actionButtons(r) {
+      const s = r.account_status;
+      const b = (cls, label, act) =>
+        '<button class="' + cls + '" onclick="doAction(\'' + r.retailer_id + '\',\'' + act + '\')">' + label + '</button>';
+      if (s === 'PENDING')  return b('btn-approve','Approve','approve') + b('btn-reject','Reject','reject');
+      if (s === 'APPROVED') return b('btn-suspend','Suspend','suspend');
+      return '<span class="muted">—</span>';
+    }
+
+    function esc(v) { return (v == null ? '' : String(v)).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+    async function loadRetailers() {
+      const status = $('status-filter').value;
+      $('rows').innerHTML = '<tr><td colspan="5" class="empty">Loading…</td></tr>';
+      try {
+        const q = status ? ('?account_status=' + status) : '';
+        const data = await api('/admin/retailers' + q);
+        const list = data.retailers || [];
+        $('count').textContent = list.length + ' retailer' + (list.length === 1 ? '' : 's');
+        if (list.length === 0) {
+          $('rows').innerHTML = '<tr><td colspan="5" class="empty">No retailers for this filter.</td></tr>';
+          return;
+        }
+        $('rows').innerHTML = list.map(r => {
+          const p = r.profile || {}, u = r.user || {};
+          return '<tr>' +
+            '<td><strong>' + esc(p.business_name) + '</strong><div class="muted">' + esc(p.city) + '</div></td>' +
+            '<td>' + esc(u.full_name) + '</td>' +
+            '<td>' + esc(u.email) + '<div class="muted">' + esc(p.phone_number) + '</div></td>' +
+            '<td><span class="badge b-' + esc(r.account_status) + '">' + esc(r.account_status) + '</span></td>' +
+            '<td><div class="actions">' + actionButtons(r) + '</div></td>' +
+          '</tr>';
+        }).join('');
+      } catch (err) {
+        $('rows').innerHTML = '<tr><td colspan="5" class="empty">' + esc(err.message) + '</td></tr>';
+      }
+    }
+
+    window.doAction = async function (id, action) {
+      try {
+        await api('/admin/retailers/' + id + '/' + action, { method: 'PATCH' });
+        flash('Retailer ' + action + 'd.', true);
+        loadRetailers();
+      } catch (err) {
+        flash(err.message, false);
+      }
+    };
+
+    // --- tabs ---
+    document.querySelectorAll('nav.tabs .tab').forEach(btn =>
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    function switchTab(tab) {
+      $('tabbtn-overview').classList.toggle('active', tab === 'overview');
+      $('tabbtn-retailers').classList.toggle('active', tab === 'retailers');
+      $('tabbtn-kb').classList.toggle('active', tab === 'kb');
+      $('tab-overview').hidden = tab !== 'overview';
+      $('tab-retailers').hidden = tab !== 'retailers';
+      $('tab-kb').hidden = tab !== 'kb';
+      if (tab === 'overview') loadStats();
+      else if (tab === 'kb') loadKb();
+      else loadRetailers();
+    }
+
+    // --- overview / platform stats (Module 1 FE-6) ---
+    $('stats-refresh').addEventListener('click', loadStats);
+    $('active-days').addEventListener('change', loadStats);
+
+    function statCard(val, lbl, sub) {
+      return '<div class="stat"><div class="val">' + esc(val) + '</div>' +
+        '<div class="lbl">' + esc(lbl) + '</div>' +
+        (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + '</div>';
+    }
+
+    async function loadStats() {
+      $('stats-message').innerHTML = '';
+      $('stats-body').innerHTML = '<div class="empty">Loading…</div>';
+      try {
+        const days = $('active-days').value;
+        const { stats } = await api('/admin/stats?active_days=' + days);
+        const r = stats.retailers, s = r.by_status || {};
+        const c = stats.catalog, o = stats.orders, a = stats.ai_activity;
+        $('stats-body').innerHTML =
+          '<div class="stat-section-title">Retailers</div>' +
+          '<div class="stat-grid">' +
+            statCard(r.total, 'Total retailers') +
+            statCard(r.active, 'Active retailers', 'APPROVED, logged in ≤ ' + r.active_days + ' days') +
+            statCard(s.PENDING || 0, 'Pending approval') +
+            statCard(s.APPROVED || 0, 'Approved') +
+            statCard(s.SUSPENDED || 0, 'Suspended') +
+            statCard(s.REJECTED || 0, 'Rejected') +
+          '</div>' +
+          '<div class="stat-section-title">Catalog</div>' +
+          '<div class="stat-grid">' +
+            statCard(c.active_products, 'Active products') +
+            statCard(c.active_vendors, 'Active vendors') +
+          '</div>' +
+          '<div class="stat-section-title">Orders &amp; AI activity</div>' +
+          '<div class="stat-grid">' +
+            statCard(o.total, 'Total orders') +
+            statCard(o.confirmed, 'Confirmed orders') +
+            statCard(o.in_active_window, 'Orders (≤ ' + r.active_days + ' days)') +
+            statCard(a.agent_sessions, 'Agent conversations') +
+            statCard(a.messages_received, 'Messages received') +
+          '</div>';
+      } catch (err) {
+        $('stats-body').innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
+      }
+    }
+
+    function flashKb(text, ok) {
+      $('kb-message').innerHTML = '<div class="alert ' + (ok ? 'alert-ok' : 'alert-error') + '">' + esc(text) + '</div>';
+      if (ok) setTimeout(() => { $('kb-message').innerHTML = ''; }, 3500);
+    }
+
+    // --- knowledge base ---
+    let kbEntries = [];
+
+    async function loadKb() {
+      $('kb-list').innerHTML = '<div class="empty">Loading…</div>';
+      try {
+        const data = await api('/admin/knowledge-base');
+        kbEntries = data.entries || [];
+        const kb = data.knowledge_base;
+        $('kb-meta').innerHTML = kb
+          ? '<span class="ver">v' + esc(kb.version) + '</span>' + kbEntries.length + ' entr' + (kbEntries.length === 1 ? 'y' : 'ies')
+            + (kb.updater ? ' · last updated by ' + esc(kb.updater.email) : '')
+          : 'No knowledge base yet — add the first trigger below.';
+        $('kb-list').innerHTML = kbEntries.length
+          ? kbEntries.map(renderEntry).join('')
+          : '<div class="empty">No entries yet.</div>';
+      } catch (err) {
+        $('kb-list').innerHTML = '<div class="empty">' + esc(err.message) + '</div>';
+      }
+    }
+
+    function renderEntry(e) {
+      const active = e.is_active;
+      return '<div class="entry' + (active ? '' : ' inactive') + '">' +
+        '<div class="entry-head">' +
+          '<span class="trig">' + esc(e.trigger_pattern) + '</span>' +
+          '<span class="act">' + esc(e.agent_action) + '</span>' +
+          '<span style="flex:1"></span>' +
+          '<span class="badge ' + (active ? 'b-APPROVED' : 'b-SUSPENDED') + '">' + (active ? 'Active' : 'Disabled') + '</span>' +
+        '</div>' +
+        '<p class="resp">' + esc(e.agent_response) + '</p>' +
+        '<div class="entry-actions">' +
+          '<button class="btn-ghost" onclick="editEntry(\'' + e.entry_id + '\')">Edit</button>' +
+          '<button class="' + (active ? 'btn-suspend' : 'btn-approve') + '" onclick="toggleEntry(\'' + e.entry_id + '\',' + (!active) + ')">' +
+            (active ? 'Disable' : 'Enable') + '</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    $('kb-add').addEventListener('click', async () => {
+      const trigger_pattern = $('kb-trigger').value.trim();
+      const agent_action = $('kb-action').value.trim();
+      const agent_response = $('kb-response').value.trim();
+      if (!trigger_pattern || !agent_action || !agent_response) { flashKb('All three fields are required.', false); return; }
+      $('kb-add').disabled = true;
+      try {
+        await api('/admin/knowledge-base', { method: 'POST', body: JSON.stringify({ trigger_pattern, agent_action, agent_response }) });
+        $('kb-trigger').value = ''; $('kb-action').value = ''; $('kb-response').value = '';
+        flashKb('Entry added.', true);
+        loadKb();
+      } catch (err) { flashKb(err.message, false); }
+      finally { $('kb-add').disabled = false; }
+    });
+
+    window.toggleEntry = async function (id, makeActive) {
+      try {
+        await api('/admin/knowledge-base/' + id, { method: 'PATCH', body: JSON.stringify({ is_active: makeActive }) });
+        flashKb(makeActive ? 'Entry enabled.' : 'Entry disabled.', true);
+        loadKb();
+      } catch (err) { flashKb(err.message, false); }
+    };
+
+    // edit modal
+    let editingId = null;
+    window.editEntry = function (id) {
+      const e = kbEntries.find(x => x.entry_id === id);
+      if (!e) return;
+      editingId = id;
+      $('edit-trigger').value = e.trigger_pattern;
+      $('edit-action').value = e.agent_action;
+      $('edit-response').value = e.agent_response;
+      $('kb-modal').hidden = false;
+    };
+    $('edit-cancel').addEventListener('click', () => { $('kb-modal').hidden = true; editingId = null; });
+    $('edit-save').addEventListener('click', async () => {
+      if (!editingId) return;
+      const body = {
+        trigger_pattern: $('edit-trigger').value.trim(),
+        agent_action: $('edit-action').value.trim(),
+        agent_response: $('edit-response').value.trim()
+      };
+      if (!body.trigger_pattern || !body.agent_action || !body.agent_response) { flashKb('All three fields are required.', false); return; }
+      $('edit-save').disabled = true;
+      try {
+        await api('/admin/knowledge-base/' + editingId, { method: 'PATCH', body: JSON.stringify(body) });
+        $('kb-modal').hidden = true; editingId = null;
+        flashKb('Entry updated.', true);
+        loadKb();
+      } catch (err) { flashKb(err.message, false); }
+      finally { $('edit-save').disabled = false; }
+    });
+
+    // --- boot ---
+    if (getToken()) showDashboard(); else showLogin();
+  </script>
+</body>
+</html>

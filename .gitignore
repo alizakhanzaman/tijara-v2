@@ -10,6 +10,9 @@ npm-debug.log
 # Prisma generated client
 generated/
 
+# Module 7 — generated marketing images (retailer uploads, not source)
+backend/uploads/
+
 # Flutter
 mobile/.dart_tool/
 mobile/build/

@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE `products` ADD COLUMN `pack_size` DECIMAL(10, 2) NOT NULL DEFAULT 1,
+    ADD COLUMN `unit` VARCHAR(191) NOT NULL DEFAULT 'unit';
+

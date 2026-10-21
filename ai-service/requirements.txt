@@ -1,0 +1,19 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+google-genai>=1.0
+python-dotenv>=1.0
+pydantic>=2.7
+# Module 5 Phase C — two-tier product matching (tier-2 semantic).
+# Multilingual embeddings (EN/Urdu/Roman-Urdu) + on-disk per-retailer FAISS index.
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+numpy>=1.26
+# Module 7 — deterministic promotional-image compositing (real product photo →
+# branded promo canvas). Used by IMAGE_GEN_MODE=composite (the default).
+Pillow>=10.0
+# Module 8 — Apriori association-rule mining for AI-suggested bundles.
+# mlxtend pulls in pandas/scipy/scikit-learn.
+mlxtend>=0.23
+# Module 9 — ARIMA demand forecasting (time-series modelling). Reuses the
+# pandas/scipy already pulled in by mlxtend.
+statsmodels>=0.14

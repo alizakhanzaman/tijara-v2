@@ -1,0 +1,31 @@
+1) go into the ai-service/ folder, and run: uvicorn main:app --reload --port 8000 
+ Leave this terminal running
+
+2) Open a second terminal, go into the backend/ folder, and run: npm run dev. 
+
+3) Plug your Android phone into your laptop with USB and enable USB debugging. Run: adb reverse tcp:4000 tcp:4000
+Go into the mobile/ folder and run: flutter run --dart-define=API_BASE_URL=http://localhost:4000 -d <your-device-id>
+
+or simply press Ctrl+shift+D
+
+4) Log in and test
+
+
+
+Notes: 
+- make sure the database is running
+
+- and if it's been a long app you last opened the app then go to https://developers.facebook.com/apps/2486282561851543/use_cases/customize/?business_id=1409255184597198&use_case_enum=INSTAGRAM_BUSINESS&selected_tab=API-Setup&product_route=instagram-business#auto_subscribe
+
+and update the callback url and verify token for both insta and whatsapp
+
+-you can have the callback url by running ngrok http 4000 in terminal
+
+-update gemini api key and make AI_STUB_MODE=false
+
+
+
+FOR ADMIN CONSOLE:
+-make sure backend is running
+-then http://localhost:4000/console
+email admin@tijara.com --password "StrongPass1" --full-name "Admin"
