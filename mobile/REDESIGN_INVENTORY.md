@@ -172,13 +172,13 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [ ] S: overall demand `LineChart` · per-variant breakdown bars · live promotions card (only when present)
 - [ ] S: skeleton · error + retry · pull-to-refresh
 
-### product_forecast_screen.dart (801)
-- [ ] S: auto-train when stale/never trained ("Updating forecast…" skeleton) · cached forecast shown instantly when fresh
-- [ ] A: AppBar Refresh (tooltip "Refresh (retrain now)") — force retrain
-- [ ] S: red stock-out risk banner (only when `stockout_risk.at_risk`)
-- [ ] S: headline total · history (solid) → forecast (dashed) `LineChart` + legend + `ChartReveal` · upcoming-period rows · "Last updated X ago" · model footnote
-- [ ] S: insufficient data → friendly empty state with N/10 records · no-forecast empty · error · pull-to-refresh
-- [ ] A: "Get restocking recommendation" (loading) → `/forecasting/recommendations`
+### product_forecast_screen.dart (801) → `screens/product_forecast/` (shell 215 + parts)
+- [x] S: auto-train when stale/never trained ("Updating forecast…" skeleton) · cached forecast when fresh — unchanged (`_load`/`_train` untouched)
+- [x] A: AppBar Refresh (tooltip "Refresh (retrain now)") — unchanged
+- [x] S: red stock-out risk banner (only when `at_risk`) → directly under the summary card (was the very top)
+- [x] S: headline total + "Last updated X ago" (+ stale pill) → one **summary card** · chart + legend + `ChartReveal` (history = brand, forecast = vermillion dashed) unchanged · upcoming periods → **CollapsibleSection "Upcoming periods"** (expanded) · model footnote → **CollapsibleSection "How this forecast works"** (collapsed)
+- [x] S: insufficient data N/10 empty state · no-forecast empty · error · pull-to-refresh — unchanged
+- [x] A: "Get restocking recommendation" → **sticky bottom bar** (only while a forecast is shown, as before)
 
 ### recommendations_screen.dart (Restocking)
 - [ ] A: FAB Generate / empty-state Generate → `ProductPickerSheet` → blocking progress dialog → recommend (generated:false → snack)
