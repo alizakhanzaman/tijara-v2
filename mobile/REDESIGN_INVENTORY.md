@@ -69,52 +69,55 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [ ] S: skeleton · empty (with "New product" / clear-filters action) · error · pull-to-refresh
 
 ### product_detail_screen.dart (1960 lines) — 5 modes: create-simple, create-with-variants, edit-simple, edit-variant-parent, edit-variant-child
+**Now** `screens/product_detail/` (shell 212 lines + parts). Edit = summary header + tabs; create = 5-step stepper. Logic/payload methods were moved verbatim (`save.dart`, `actions.dart`, `sheets.dart`, checked by whitespace-insensitive hash against the original).
+
 **Header / summary**
-- [ ] S: title = "New product" or the product name · skeleton · load error + retry
-- [ ] S (edit simple/child): stock card — "IN STOCK" number (danger colour when low) + "At/below low-stock threshold" text + Active/Deactivated pill
-- [ ] S (edit parent): parent summary card "Variant product · N variants"
-- [ ] S (child): "Variant of <parent>" banner + value chips + **Open** → `/products/<parentId>`
-- [ ] S: live discount banner (% off, discounted price, time remaining) when `discounted_price != null`
+- [x] S: title = "New product" / product name → app bar now shows an eyebrow (PRODUCT / VARIANT / VARIANT PRODUCT) above the name · skeleton · load error + retry
+- [x] S (edit simple/child): stock + low-stock + Active/Deactivated → **SummaryHeaderCard** facts (Price/Sale price, In stock / vermillion "Low stock" chip, Pack) + status pill; the big number + "At/below low-stock threshold" text → **Stock tab**
+- [x] S (edit parent): "Variant product · N variants" → header (Variants, Total stock facts, "Stock & price live on each variant")
+- [x] S (child): "Variant of <parent>" banner + value chips + **Open** → under the header
+- [x] S: live discount banner → under the header (and repeated on the Marketing tab)
 
-**Actions (edit simple/child — stock card chips)**
-- [ ] A: Adjust stock → `_AdjustStockSheet` (D) — change type selector, F: quantity (non-zero int, minus to remove), Apply adjustment, `AppHaptics.confirm()`, reload
-- [ ] A: History → `StockHistoryScreen` (pushed with `MaterialPageRoute`)
-- [ ] A: Marketing → `/marketing/new?productId=`
-- [ ] A: Forecast → `/forecasting/product/:id?name=`
-- [ ] A: Recommend vendor → blocking progress dialog → `vendorService.generateRecommendation` → `/vendors/recommendations` (generated:false → snack)
-- [ ] A: Deactivate (danger) / Reactivate
+**Actions (edit simple/child — were stock-card chips)**
+- [x] A: Adjust stock → **Stock tab**, primary button (same sheet, haptic, reload)
+- [x] A: History → **Stock tab** row "Stock history" (same `StockHistoryScreen` push)
+- [x] A: Marketing → **Marketing tab** "Marketing" button (`/marketing/new?productId=`)
+- [x] A: Forecast → **Stock tab** row "Forecast"
+- [x] A: Recommend vendor → **Stock tab** row "Recommend vendor" (same progress dialog → `/vendors/recommendations`)
+- [x] A: Deactivate / Reactivate → **Details tab**, bottom "Stop selling this product" card
 
-**Actions (edit parent — summary card)**
-- [ ] A: Overall analytics → `/analytics/product/:id?name=`
-- [ ] A: Marketing → `/marketing/new?productId=`
-- [ ] A: Deactivate / Reactivate
+**Actions (edit parent — were summary-card chips)**
+- [x] A: Overall analytics → header button
+- [x] A: Marketing → **Marketing tab**
+- [x] A: Deactivate / Reactivate → **Details tab** bottom card
 
 **Create-mode toggle + variant builder**
-- [ ] F: "This product has variants" SwitchListTile (default off)
-- [ ] A: Add attribute · F: attribute name · F: add value (chips, removable) · remove attribute
-- [ ] A: Generate variants (cartesian matrix; error snack "Add at least one attribute with a value first.")
-- [ ] F per variant: SKU (auto-suggested from base SKU) · Price · Stock; remove variant row
-- [ ] Validation: name/category/description required; ≥1 attribute with values; ≥1 variant; every variant needs SKU + price + stock
+- [x] F: "This product has variants" toggle → **Step 1 Basics**
+- [x] A: Add attribute / name / values chips / remove → **Step 3 Variants**
+- [x] A: Generate variants (same error snack) → **Step 3 Variants**
+- [x] F per variant SKU/Price/Stock + remove row → **Step 3 Variants**
+- [x] Validation: same rules now checked on Next per step (step 1 name/category/description; step 2 SKU/price/threshold or base SKU; step 3 attributes, matrix, per-variant SKU/price/stock) AND still by `_save()` in full
 
 **Parent edit — variants list**
-- [ ] A: tap a variant row → `/products/<variantId>`
-- [ ] A: Add variant → `_AddVariantSheet` (D): pick a value per axis ("Choose a value for X"), F: SKU, Price, Stock, Low-stock; backend 409/400 surfaced
+- [x] A: tap a variant row → `/products/<variantId>` → **Variants tab**
+- [x] A: Add variant → **Variants tab** sticky bar (same sheet, 409/400 surfaced)
 
 **Form fields**
-- [ ] F: Product name · Category · Description (3 lines) · SKU ("Base SKU…" in variant create) · Price (hidden for variant create/parent) · Low-stock threshold (hidden on parent; "per variant" label in variant create)
-- [ ] F: Unit · Pack size (hidden on parent)
-- [ ] F: Initial stock quantity (create simple only)
-- [ ] Validation (simple): name, category, description, SKU, price, threshold all required → snack
+- [x] F: name/category/description/SKU/price/threshold (same visibility + labels) → edit: **Details tab** "Product details"; create: **Steps 1–2**
+- [x] F: Unit · Pack size → edit: **Details tab** collapsible "Unit & packaging" (open when non-default); create: **Step 2**
+- [x] F: Initial stock quantity → **Step 3 Stock**
+- [x] Validation (simple): unchanged in `_save()` (+ per-step pre-check)
 
 **Photo**
-- [ ] A: Upload/Replace photo (image_picker); edit = upload immediately; create = held locally, uploaded right after create
-- [ ] A: Remove photo → D: "Remove photo?" confirm (edit = PATCH image_url null; create = drop the local pick)
+- [x] A: Upload/Replace (edit = immediate, create = deferred) → edit: **Details tab** top; create: **Step 4 Photo**; header shows a thumbnail
+- [x] A: Remove + "Remove photo?" confirm → same places
 
 **Keywords (edit only)**
-- [ ] S: keyword chips + language · A: Regenerate (loading)
+- [x] S: chips + language · A: Regenerate → **Details tab** collapsible "Search keywords & synonyms" (expanded)
 
 **Save**
-- [ ] A: "Create product" / "Create product + variants" / "Save changes" (loading) → success check (+ pop on create)
+- [x] A: Create product / Create product + variants → **Step 5 Review** sticky bar · Save changes → **Details tab** sticky bar (same loading + success check + pop on create)
+- [x] NEW (additive): Step 5 review summary with per-section Edit links; Android back steps backwards in the stepper; Marketing tab "Manage in Promotions" link when a discount is live; "add a photo" tip
 
 ### stock_history_screen.dart
 - [ ] S: ledger rows (type, signed qty, reference, date) · skeleton · empty · error · pull-to-refresh
