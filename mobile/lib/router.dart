@@ -33,7 +33,7 @@ import 'screens/promotions/promotions_screen.dart';
 import 'screens/recommendations_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/shop_screen.dart';
-import 'screens/vendor_detail_screen.dart';
+import 'screens/vendor_detail/vendor_detail_screen.dart';
 import 'screens/vendor_eval_config_screen.dart';
 import 'screens/vendor_performance_screen.dart';
 import 'screens/vendor_recommendations_screen.dart';

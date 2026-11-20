@@ -245,12 +245,13 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [ ] A: AppBar "Recalculate all scores" · FAB "New vendor" / empty "Add vendor" → `/vendors/new` · tap → `/vendors/:id` · inline Reactivate on deactivated rows
 - [ ] S: skeleton · empty · error · pull-to-refresh
 
-### vendor_detail_screen.dart (662)
-- [ ] F: vendor details form (name, contact, phone, email, address …) · A: Save/Create (success check; create pops)
-- [ ] S: score card (composite score + breakdown) · A: Recalculate
-- [ ] A: Deactivate / Reactivate
-- [ ] A: linked products header "+ Add" → `_AddProductSheet` (D: `ProductPickerSheet` excluding linked products, F: Unit price · Quality rating (0–5) · Delivery days → Link product)
-- [ ] S: linked product rows (price/quality/delivery stats) · skeleton · load error
+### vendor_detail_screen.dart (662) → `screens/vendor_detail/` (shell 183 + layout/sheets parts)
+- [x] F: vendor form (Vendor name, Contact email, Contact phone, Product categories) · A: Save/Create → create: single form + **sticky "Create vendor"**; edit: **Details tab** + **sticky "Save changes"** (same success check; create pops)
+- [x] S: score card (ScoreBadge + composite score + status) → **SummaryHeaderCard** (score, products count, status) · A: Recalculate → header button
+- [x] A: Deactivate / Reactivate → **Details tab** bottom "Stop using this vendor" card
+- [x] A: linked products "+ Add" → **Products tab** sticky **"Link product"** (same `_AddProductSheet`: picker excluding linked, Unit price · Quality rating (0–5) · Delivery days → Link product)
+- [x] S: linked product rows → **Products tab** · skeleton · load error
+- NEW (additive): app-bar eyebrow "VENDOR" + name
 
 ### vendor_eval_config_screen.dart
 - [ ] F: cost/quality/delivery weight sliders (must sum to 1.0 ±0.01) + numeric fields · stacked weight bar + legend
