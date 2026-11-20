@@ -322,16 +322,12 @@ class AppTheme {
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.resolveWith(
           (s) => IconThemeData(
-            color: s.contains(WidgetState.selected)
-                ? c.brand
-                : c.textSecondary,
+            color: s.contains(WidgetState.selected) ? c.brand : c.textSecondary,
           ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => AppTypography.labelSmall.copyWith(
-            color: s.contains(WidgetState.selected)
-                ? c.brand
-                : c.textSecondary,
+            color: s.contains(WidgetState.selected) ? c.brand : c.textSecondary,
             fontWeight: s.contains(WidgetState.selected)
                 ? FontWeight.w700
                 : FontWeight.w600,

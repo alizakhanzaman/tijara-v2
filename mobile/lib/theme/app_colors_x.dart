@@ -146,7 +146,8 @@ class AppColorsX extends ThemeExtension<AppColorsX> {
   static Color onColor(Color bg) {
     double ratio(Color a) {
       final la = a.computeLuminance(), lb = bg.computeLuminance();
-      return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
+      return (la > lb ? la + 0.05 : lb + 0.05) /
+          (la > lb ? lb + 0.05 : la + 0.05);
     }
 
     return ratio(AppColors.white) >= ratio(AppColors.neutral900)

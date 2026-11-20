@@ -5,11 +5,14 @@ import 'app_colors.dart';
 
 /// Tijara design system — typography.
 ///
-/// A deliberate two-face pairing:
-///  - **Sora** (geometric, confident) for display / headlines / titles and for
-///    numerals (KPIs, prices, stock counts) — it makes figures feel premium.
-///  - **Inter** (excellent tabular figures, legible at 13px) for body, labels
-///    and captions.
+/// "Modern Bazaar" pairing:
+///  - **Fraunces** (a warm, soft-serifed display face) for BRAND MOMENTS only:
+///    the wordmark, splash/auth headlines, screen hero titles and big figures
+///    (KPIs, prices ≥ 20px). Never for body text.
+///  - **Inter** (excellent tabular figures, legible at 13px) for everything
+///    people read: titles, body, labels, captions and small numbers.
+///  - **[eyebrow]** — small-caps, letter-spaced Inter labels ("TODAY'S SALES",
+///    "VIEW ALL") that structure sections without heavy headers.
 ///
 /// Fonts are provided via the `google_fonts` package (cached on device after
 /// first load). The scale below is tuned for small mobile sizes with generous
@@ -17,13 +20,13 @@ import 'app_colors.dart';
 class AppTypography {
   AppTypography._();
 
-  static TextStyle _sora({
+  static TextStyle _fraunces({
     required double size,
     required FontWeight weight,
     required double height,
     double spacing = 0,
     Color? color,
-  }) => GoogleFonts.sora(
+  }) => GoogleFonts.fraunces(
     fontSize: size,
     fontWeight: weight,
     height: height / size,
@@ -45,17 +48,17 @@ class AppTypography {
     color: color ?? AppColors.textPrimary,
   );
 
-  // Display / headings / titles — Sora.
+  // Display / headlines — Fraunces (brand moments, large sizes only).
   static TextStyle get displayLarge =>
-      _sora(size: 32, weight: FontWeight.w700, height: 40, spacing: -0.5);
+      _fraunces(size: 34, weight: FontWeight.w600, height: 40, spacing: -0.4);
   static TextStyle get displayMedium =>
-      _sora(size: 28, weight: FontWeight.w700, height: 36, spacing: -0.4);
+      _fraunces(size: 30, weight: FontWeight.w600, height: 36, spacing: -0.3);
   static TextStyle get headlineLarge =>
-      _sora(size: 24, weight: FontWeight.w600, height: 32, spacing: -0.3);
+      _fraunces(size: 26, weight: FontWeight.w600, height: 32, spacing: -0.2);
   static TextStyle get headlineMedium =>
-      _sora(size: 20, weight: FontWeight.w600, height: 28, spacing: -0.2);
+      _fraunces(size: 21, weight: FontWeight.w600, height: 28, spacing: -0.1);
   static TextStyle get titleLarge =>
-      _sora(size: 18, weight: FontWeight.w600, height: 26);
+      _inter(size: 18, weight: FontWeight.w700, height: 26, spacing: -0.1);
 
   // Titles / body / labels — Inter.
   static TextStyle get titleMedium =>
@@ -84,16 +87,47 @@ class AppTypography {
     color: AppColors.textSecondary,
   );
 
-  /// Large numeric figure (KPIs, prices) — Sora with tabular figures for clean
-  /// column alignment.
-  static TextStyle numeric(double size, {Color? color}) => GoogleFonts.sora(
-    fontSize: size,
-    fontWeight: FontWeight.w700,
-    height: 1.1,
-    letterSpacing: -0.5,
-    color: color ?? AppColors.textPrimary,
-    fontFeatures: const [FontFeature.tabularFigures()],
-  );
+  /// Numeric figure (KPIs, prices, stock counts). From 20px up it uses the
+  /// Fraunces display face (big brand figures); below that, Inter with tabular
+  /// figures so small numbers stay crisp and column-aligned.
+  static TextStyle numeric(double size, {Color? color}) => size >= 20
+      ? GoogleFonts.fraunces(
+          fontSize: size,
+          fontWeight: FontWeight.w600,
+          height: 1.1,
+          letterSpacing: -0.3,
+          color: color ?? AppColors.textPrimary,
+          fontFeatures: const [FontFeature.liningFigures()],
+        )
+      : GoogleFonts.inter(
+          fontSize: size,
+          fontWeight: FontWeight.w700,
+          height: 1.15,
+          color: color ?? AppColors.textPrimary,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        );
+
+  /// Display face at an arbitrary size for one-off brand moments (wordmark,
+  /// splash, welcome headline). Keep to ≥ 22px.
+  static TextStyle display(double size, {Color? color, FontWeight? weight}) =>
+      GoogleFonts.fraunces(
+        fontSize: size,
+        fontWeight: weight ?? FontWeight.w600,
+        height: 1.08,
+        letterSpacing: size >= 30 ? -0.4 : -0.2,
+        color: color ?? AppColors.textPrimary,
+      );
+
+  /// Small-caps, letter-spaced section label: "TODAY'S SALES", "VIEW ALL".
+  /// Pass the text already upper-cased.
+  static TextStyle eyebrow({Color? color, double size = 11}) =>
+      GoogleFonts.inter(
+        fontSize: size,
+        fontWeight: FontWeight.w700,
+        height: 1.3,
+        letterSpacing: size * 0.15,
+        color: color ?? AppColors.textSecondary,
+      );
 
   /// The Material [TextTheme] built from the scale above.
   static TextTheme get textTheme => TextTheme(

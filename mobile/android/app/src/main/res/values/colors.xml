@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand bottle green (deep shade) used behind the native splash. -->
+    <color name="tijara_splash">#00452F</color>
+</resources>
