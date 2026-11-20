@@ -83,7 +83,9 @@ class _VendorsListScreenState extends State<VendorsListScreen> {
                 ? const SizedBox(
                     height: 18,
                     width: 18,
-                    child: OnAppBar(child: CircularProgressIndicator(strokeWidth: 2)),
+                    child: OnAppBar(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
                   )
                 : const Icon(Icons.calculate_outlined),
           ),

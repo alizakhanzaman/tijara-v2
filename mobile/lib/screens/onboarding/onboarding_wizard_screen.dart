@@ -20,6 +20,7 @@ import '../../widgets/ui.dart';
 /// products). Every step is skippable so it never traps the user.
 part 'parts/chrome.dart';
 part 'parts/steps.dart';
+part 'parts/steps_more.dart';
 part 'parts/swatch.dart';
 
 class OnboardingWizardScreen extends StatefulWidget {

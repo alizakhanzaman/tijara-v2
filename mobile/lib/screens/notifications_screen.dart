@@ -74,22 +74,22 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         actions: [
           OnAppBar(
             child: Row(
-            children: [
-              Text(
-                'Unread only',
-                style: AppTypography.labelMedium.copyWith(
-                  color: AppTheme.appBarFg(c),
+              children: [
+                Text(
+                  'Unread only',
+                  style: AppTypography.labelMedium.copyWith(
+                    color: AppTheme.appBarFg(c),
+                  ),
                 ),
-              ),
-              Switch(
-                value: _unreadOnly,
-                onChanged: (v) {
-                  setState(() => _unreadOnly = v);
-                  _load();
-                },
-              ),
-              const SizedBox(width: AppSpacing.xs),
-            ],
+                Switch(
+                  value: _unreadOnly,
+                  onChanged: (v) {
+                    setState(() => _unreadOnly = v);
+                    _load();
+                  },
+                ),
+                const SizedBox(width: AppSpacing.xs),
+              ],
             ),
           ),
         ],

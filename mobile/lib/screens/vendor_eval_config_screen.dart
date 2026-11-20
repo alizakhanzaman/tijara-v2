@@ -121,6 +121,17 @@ class _VendorEvalConfigScreenState extends State<VendorEvalConfigScreen> {
     final sumOk = sum != null && (sum - 1).abs() <= 0.01;
     return Scaffold(
       appBar: AppBar(title: const Text('Evaluation weights')),
+      // Main action pinned at the bottom so it's never below the fold.
+      bottomNavigationBar: (_loading || _error != null)
+          ? null
+          : StickyActionBar(
+              primary: AppButton(
+                label: 'Save weights',
+                icon: Icons.check_rounded,
+                loading: _saving,
+                onPressed: (_saving || !_valid) ? null : _save,
+              ),
+            ),
       body: _loading
           ? const _EvalSkeleton()
           : _error != null
@@ -150,12 +161,7 @@ class _VendorEvalConfigScreenState extends State<VendorEvalConfigScreen> {
                 AppCard(
                   child: Column(
                     children: [
-                      _weightField(
-                        'Cost weight',
-                        _cost,
-                        _c,
-                        c.chartPrimary,
-                      ),
+                      _weightField('Cost weight', _cost, _c, c.chartPrimary),
                       const SizedBox(height: AppSpacing.md),
                       _weightField(
                         'Quality weight',
@@ -175,13 +181,6 @@ class _VendorEvalConfigScreenState extends State<VendorEvalConfigScreen> {
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 _sumCard(context, sum, sumOk),
-                const SizedBox(height: AppSpacing.lg),
-                AppButton(
-                  label: 'Save weights',
-                  icon: Icons.check_rounded,
-                  loading: _saving,
-                  onPressed: (_saving || !_valid) ? null : _save,
-                ),
                 const SizedBox(height: AppSpacing.lg),
               ],
             ),

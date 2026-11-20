@@ -22,9 +22,10 @@ class MoreScreen extends StatelessWidget {
         padding: AppSpacing.screen,
         children: [
           const SectionHeader(
-            'Insights & AI',
+            'Business',
             padding: EdgeInsets.only(bottom: AppSpacing.sm),
           ),
+          _hint(context, 'Your sales, stock outlook and suppliers'),
           Entrance(
             index: 0,
             child: _group(context, const [
@@ -35,35 +36,11 @@ class MoreScreen extends StatelessWidget {
                 'Sales KPIs & trends',
               ),
               _Dest(
-                '/marketing',
-                Icons.auto_awesome_rounded,
-                'AI Marketing',
-                'Captions & promo images',
-              ),
-              _Dest(
-                '/bundles',
-                Icons.widgets_rounded,
-                'Bundles',
-                'Manual & AI-suggested combos',
-              ),
-              _Dest(
-                '/promotions',
-                Icons.local_offer_rounded,
-                'Promotions',
-                'Discounts & clearance',
-              ),
-              _Dest(
                 '/forecasting/recommendations',
                 Icons.insights_rounded,
                 'Demand forecasting',
                 'Restocking recommendations',
               ),
-            ]),
-          ),
-          const SectionHeader('Suppliers'),
-          Entrance(
-            index: 1,
-            child: _group(context, const [
               _Dest(
                 '/vendors',
                 Icons.local_shipping_rounded,
@@ -84,7 +61,33 @@ class MoreScreen extends StatelessWidget {
               ),
             ]),
           ),
-          const SectionHeader('Account'),
+          const SectionHeader('Grow sales'),
+          _hint(context, 'Promote products and run offers'),
+          Entrance(
+            index: 1,
+            child: _group(context, const [
+              _Dest(
+                '/marketing',
+                Icons.auto_awesome_rounded,
+                'AI Marketing',
+                'Captions & promo images',
+              ),
+              _Dest(
+                '/bundles',
+                Icons.widgets_rounded,
+                'Bundles',
+                'Manual & AI-suggested combos',
+              ),
+              _Dest(
+                '/promotions',
+                Icons.local_offer_rounded,
+                'Promotions',
+                'Discounts & clearance',
+              ),
+            ]),
+          ),
+          const SectionHeader('Shop & account'),
+          _hint(context, 'Set up your shop, channels and preferences'),
           Entrance(
             index: 2,
             child: _group(context, const [
@@ -93,12 +96,6 @@ class MoreScreen extends StatelessWidget {
                 Icons.rocket_launch_rounded,
                 'Setup guide',
                 'Shop, brand, channels & first product',
-              ),
-              _Dest(
-                '/profile',
-                Icons.person_rounded,
-                'Retailer profile',
-                'Your details & appearance',
               ),
               _Dest(
                 '/shop',
@@ -130,6 +127,12 @@ class MoreScreen extends StatelessWidget {
                 'Notifications',
                 'Stock & order alerts',
               ),
+              _Dest(
+                '/profile',
+                Icons.person_rounded,
+                'Retailer profile',
+                'Your details & appearance',
+              ),
             ]),
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -154,6 +157,17 @@ class MoreScreen extends StatelessWidget {
       ),
     );
   }
+
+  /// One-line plain-language description under a section title.
+  Widget _hint(BuildContext context, String text) => Padding(
+    padding: const EdgeInsets.only(left: AppSpacing.xs, bottom: AppSpacing.sm),
+    child: Text(
+      text,
+      style: AppTypography.bodySmall.copyWith(
+        color: context.colors.textSecondary,
+      ),
+    ),
+  );
 
   Widget _group(BuildContext context, List<_Dest> dests) {
     final c = context.colors;

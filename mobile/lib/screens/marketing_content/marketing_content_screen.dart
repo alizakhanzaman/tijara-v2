@@ -301,7 +301,6 @@ class _MarketingContentScreenState extends State<MarketingContentScreen> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) => _layout(context);
 }

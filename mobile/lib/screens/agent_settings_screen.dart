@@ -86,6 +86,17 @@ class _AgentSettingsScreenState extends State<AgentSettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Agent settings')),
+      // Main action pinned at the bottom so it's never below the fold.
+      bottomNavigationBar: (_loading || _error != null)
+          ? null
+          : StickyActionBar(
+              primary: AppButton(
+                label: 'Save settings',
+                icon: Icons.check_rounded,
+                loading: _saving,
+                onPressed: _saving ? null : _save,
+              ),
+            ),
       body: _loading
           ? const _SettingsSkeleton()
           : _error != null
@@ -148,13 +159,6 @@ class _AgentSettingsScreenState extends State<AgentSettingsScreen> {
                       : (v) => setState(() => _cancelWindow = v.round()),
                 ),
 
-                const SizedBox(height: AppSpacing.lg),
-                AppButton(
-                  label: 'Save settings',
-                  icon: Icons.check_rounded,
-                  loading: _saving,
-                  onPressed: _saving ? null : _save,
-                ),
                 const SizedBox(height: AppSpacing.lg),
               ],
             ),

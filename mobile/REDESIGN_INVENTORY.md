@@ -9,36 +9,41 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 ## Shell & navigation
 
 ### app_shell.dart (bottom nav)
-- [ ] A: 5 tabs in this order: Home `/dashboard` · Catalog `/products` · Orders `/orders` · Chats `/conversations` · More `/more`
-- [ ] A: tapping the active tab returns that tab to its root (`goBranch(initialLocation: true)`)
-- [ ] S: `StatefulShellRoute.indexedStack` (instant switch, no crossfade); detail routes push over the bar
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] A: 5 tabs in this order: Home `/dashboard` · Catalog `/products` · Orders `/orders` · Chats `/conversations` · More `/more`
+- [x] A: tapping the active tab returns that tab to its root (`goBranch(initialLocation: true)`)
+- [x] S: `StatefulShellRoute.indexedStack` (instant switch, no crossfade); detail routes push over the bar
 
 ### more_screen.dart
-- [ ] R: Analytics `/analytics` · AI Marketing `/marketing` · Bundles `/bundles` · Promotions `/promotions` · Demand forecasting `/forecasting/recommendations`
-- [ ] R: Vendors `/vendors` · Vendor recommendations `/vendors/recommendations` · Evaluation weights `/vendor-eval-config`
-- [ ] R: Setup guide `/onboarding` · Retailer profile `/profile` · Shop setup `/shop` · Connect channels `/channels` · Agent settings `/agent-settings` · Brand settings `/brand-settings` · Notifications `/notifications`
-- [ ] A: Log out → `authController` logout → `/login`
-- [ ] S: staggered `Entrance` per group
+**Now** regrouped into **Business** (Analytics, Demand forecasting, Vendors, Vendor recommendations, Evaluation weights) · **Grow sales** (AI Marketing, Bundles, Promotions) · **Shop & account** (Setup guide, Shop setup, Connect channels, Agent settings, Brand settings, Notifications, Retailer profile), each with a one-line description. All 15 entries + Log out kept, same routes, icons and subtitles.
+- [x] R: Analytics `/analytics` · AI Marketing `/marketing` · Bundles `/bundles` · Promotions `/promotions` · Demand forecasting `/forecasting/recommendations`
+- [x] R: Vendors `/vendors` · Vendor recommendations `/vendors/recommendations` · Evaluation weights `/vendor-eval-config`
+- [x] R: Setup guide `/onboarding` · Retailer profile `/profile` · Shop setup `/shop` · Connect channels `/channels` · Agent settings `/agent-settings` · Brand settings `/brand-settings` · Notifications `/notifications`
+- [x] A: Log out → `authController` logout → `/login`
+- [x] S: staggered `Entrance` per group
 
 ---
 
 ## Auth
 
 ### login_screen.dart
-- [ ] F: Email (required) · Password (required, show/hide toggle)
-- [ ] A: Log in (loading state) → `/dashboard` · Shake on invalid input
-- [ ] R: Forgot password? `/forgot-password` · Create an account `/register`
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] F: Email (required) · Password (required, show/hide toggle)
+- [x] A: Log in (loading state) → `/dashboard` · Shake on invalid input
+- [x] R: Forgot password? `/forgot-password` · Create an account `/register`
 
 ### register_screen.dart
-- [ ] F: full name + business fields (each required) · email · password
-- [ ] A: Create account (loading)
-- [ ] D: "Registration submitted" (pending approval) → Back to login `/login`
-- [ ] R: "Already have an account? Log in" `/login`
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] F: full name + business fields (each required) · email · password
+- [x] A: Create account (loading)
+- [x] D: "Registration submitted" (pending approval) → Back to login `/login`
+- [x] R: "Already have an account? Log in" `/login`
 
 ### forgot_password_screen.dart
-- [ ] F: Email → A: Send code (step 1)
-- [ ] F: 6-digit code · new password → A: Reset password (step 2) → success check → `/login`
-- [ ] R: Back to login
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] F: Email → A: Send code (step 1)
+- [x] F: 6-digit code · new password → A: Reset password (step 2) → success check → `/login`
+- [x] R: Back to login
 
 ---
 
@@ -54,20 +59,22 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [x] A: Quick actions (legacy `Entrance`, kept for the A/B profiling): Analytics · AI Marketing `/marketing` · Promotions · Forecasting `/forecasting/recommendations`
 
 ### notifications_screen.dart
-- [ ] A: "Unread only" `Switch` filter in the AppBar
-- [ ] A: tap an unread row → mark read · swipe (Slidable, unread only) → Mark read
-- [ ] S: per-type icon/tone (LOW_STOCK, OUT_OF_STOCK `remove_shopping_cart`, FORECAST_ALERT `trending_down`, ORDER …) · skeleton · empty · error · pull-to-refresh
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] A: "Unread only" `Switch` filter in the AppBar
+- [x] A: tap an unread row → mark read · swipe (Slidable, unread only) → Mark read
+- [x] S: per-type icon/tone (LOW_STOCK, OUT_OF_STOCK `remove_shopping_cart`, FORECAST_ALERT `trending_down`, ORDER …) · skeleton · empty · error · pull-to-refresh
 
 ---
 
 ## Catalog tab
 
 ### products_list_screen.dart
-- [ ] F: search by name (debounced reload) · category filter pills ("All" + each category)
-- [ ] A: FAB "New product" → `/products/new` (reloads on return)
-- [ ] A: tap a row → `/products/:id` (reloads on return)
-- [ ] S: low-stock indicator · discount strikethrough + "🏷️ X% OFF" badge · variant parent shows "N options" + "N variants" badge instead of stock
-- [ ] S: skeleton · empty (with "New product" / clear-filters action) · error · pull-to-refresh
+**Now** `screens/products_list/` (shell + widgets part). Restyle only.
+- [x] F: search by name (debounced reload) · category filter pills ("All" + each category)
+- [x] A: FAB "New product" → `/products/new` (reloads on return)
+- [x] A: tap a row → `/products/:id` (reloads on return)
+- [x] S: low-stock indicator · discount strikethrough + "🏷️ X% OFF" badge · variant parent shows "N options" + "N variants" badge instead of stock
+- [x] S: skeleton · empty (with "New product" / clear-filters action) · error · pull-to-refresh
 
 ### product_detail_screen.dart (1960 lines) — 5 modes: create-simple, create-with-variants, edit-simple, edit-variant-parent, edit-variant-child
 **Now** `screens/product_detail/` (shell 212 lines + parts). Edit = summary header + tabs; create = 5-step stepper. Logic/payload methods were moved verbatim (`save.dart`, `actions.dart`, `sheets.dart`, checked by whitespace-insensitive hash against the original).
@@ -121,38 +128,44 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [x] NEW (additive): Step 5 review summary with per-section Edit links; Android back steps backwards in the stepper; Marketing tab "Manage in Promotions" link when a discount is live; "add a photo" tip
 
 ### stock_history_screen.dart
-- [ ] S: ledger rows (type, signed qty, reference, date) · skeleton · empty · error · pull-to-refresh
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] S: ledger rows (type, signed qty, reference, date) · skeleton · empty · error · pull-to-refresh
 
 ---
 
 ## Orders tab
 
 ### orders_list_screen.dart
-- [ ] A: AppBar "+" (tooltip "New manual order") → `/orders/manual` (reloads when it returns true)
-- [ ] A: tap an order → `/orders/:id` · tap a draft → `/orders/draft/:id`
-- [ ] S: status pills · platform icons (DIRECT = storefront) · skeleton · empty (action "New manual order") · error · pull-to-refresh
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] A: AppBar "+" (tooltip "New manual order") → `/orders/manual` (reloads when it returns true)
+- [x] A: tap an order → `/orders/:id` · tap a draft → `/orders/draft/:id`
+- [x] S: status pills · platform icons (DIRECT = storefront) · skeleton · empty (action "New manual order") · error · pull-to-refresh
 
 ### order_detail_screen.dart
-- [ ] S: order/draft header (status, total, platform, "Walk-in / manual" label) · line items · skeleton · error + retry
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] S: order/draft header (status, total, platform, "Walk-in / manual" label) · line items · skeleton · error + retry
 
 ### manual_order_screen.dart
-- [ ] A: Add (AppBar) / empty-state "Add product" → `ProductPickerSheet` (in-stock only, excludes products already added)
-- [ ] A: per-line `QtyStepper` (capped at stock) · remove line
-- [ ] S: running total · empty "Build a walk-in sale"
-- [ ] A: "Create order · N items" → `showOrderCelebration` (Lottie, haptic success) → pop(true)
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] A: Add (AppBar) / empty-state "Add product" → `ProductPickerSheet` (in-stock only, excludes products already added)
+- [x] A: per-line `QtyStepper` (capped at stock) · remove line
+- [x] S: running total · empty "Build a walk-in sale"
+- [x] A: "Create order · N items" → `showOrderCelebration` (Lottie, haptic success) → pop(true)
 
 ---
 
 ## Chats tab
 
 ### conversations_list_screen.dart
-- [ ] A: tap → `/conversations/:id` (awaits, reloads on return)
-- [ ] A: swipe Delete → shared `confirmDeleteConversationDialog` → DELETE
-- [ ] S: skeleton · empty · error · pull-to-refresh
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] A: tap → `/conversations/:id` (awaits, reloads on return)
+- [x] A: swipe Delete → shared `confirmDeleteConversationDialog` → DELETE
+- [x] S: skeleton · empty · error · pull-to-refresh
 
 ### conversation_detail_screen.dart
-- [ ] A: AppBar trash (tooltip "Delete conversation") → `confirmDeleteConversationDialog` → success toast → pop(true)
-- [ ] S: chat bubbles with side-slide entrance · source labels · empty "No messages" · error + retry
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] A: AppBar trash (tooltip "Delete conversation") → `confirmDeleteConversationDialog` → success toast → pop(true)
+- [x] S: chat bubbles with side-slide entrance · source labels · empty "No messages" · error + retry
 
 ---
 
@@ -166,7 +179,8 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [x] S: skeleton · error + Retry · pull-to-refresh
 
 ### vendor_performance_screen.dart
-- [ ] S: vendors ranked by score with cost/quality/delivery breakdown · skeleton · empty · error · pull-to-refresh
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] S: vendors ranked by score with cost/quality/delivery breakdown · skeleton · empty · error · pull-to-refresh
 
 ### product_rollup_screen.dart (570)
 **Now** `screens/product_rollup/` (shell 129 + chart/sections/widgets parts). Layout unchanged; chart palette.
@@ -184,24 +198,27 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [x] A: "Get restocking recommendation" → **sticky bottom bar** (only while a forecast is shown, as before)
 
 ### recommendations_screen.dart (Restocking)
-- [ ] A: FAB Generate / empty-state Generate → `ProductPickerSheet` → blocking progress dialog → recommend (generated:false → snack)
-- [ ] S: cards: reorder qty, timing, AI justification, preferred vendor
-- [ ] A: "View forecast" per card → `/forecasting/product/:id?name=`
-- [ ] S: skeleton · empty · error · pull-to-refresh
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] A: FAB Generate / empty-state Generate → `ProductPickerSheet` → blocking progress dialog → recommend (generated:false → snack)
+- [x] S: cards: reorder qty, timing, AI justification, preferred vendor
+- [x] A: "View forecast" per card → `/forecasting/product/:id?name=`
+- [x] S: skeleton · empty · error · pull-to-refresh
 
 ---
 
 ## Marketing
 
 ### marketing_history_screen.dart
-- [ ] A: FAB Generate / empty "Generate content" → `/marketing/new` (reloads if something was generated)
-- [ ] A: tap a row → `/marketing/content/:id` (reloads if deleted)
-- [ ] S: thumbnails, status badges, bundle/promo name when `product_id` is null · skeleton · empty · error · pull-to-refresh
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] A: FAB Generate / empty "Generate content" → `/marketing/new` (reloads if something was generated)
+- [x] A: tap a row → `/marketing/content/:id` (reloads if deleted)
+- [x] S: thumbnails, status badges, bundle/promo name when `product_id` is null · skeleton · empty · error · pull-to-refresh
 
 ### marketing_hub_screen.dart
-- [ ] F: product picker (preselected from `?productId=`) · campaign preset chips + "Custom campaign type" field · Caption/Image/Both segmented · 1–5 variations slider · creative-direction field
-- [ ] A: Generate content → loading overlay → `pushReplacement('/marketing/content/:id')`
-- [ ] S: no products → empty "Add a product first" → `/products` · skeleton · error
+**Now** `screens/marketing_hub/` (shell + widgets part). Restyle only.
+- [x] F: product picker (preselected from `?productId=`) · campaign preset chips + "Custom campaign type" field · Caption/Image/Both segmented · 1–5 variations slider · creative-direction field
+- [x] A: Generate content → loading overlay → `pushReplacement('/marketing/content/:id')`
+- [x] S: no products → empty "Add a product first" → `/products` · skeleton · error
 
 ### marketing_content_screen.dart (658) → `screens/marketing_content/` (shell 305 + cards/layout/share parts)
 - [x] S: header (name, campaign, status) → **SummaryHeaderCard** (campaign + image/caption counts)
@@ -246,8 +263,9 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 ## Vendors
 
 ### vendors_list_screen.dart
-- [ ] A: AppBar "Recalculate all scores" · FAB "New vendor" / empty "Add vendor" → `/vendors/new` · tap → `/vendors/:id` · inline Reactivate on deactivated rows
-- [ ] S: skeleton · empty · error · pull-to-refresh
+Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
+- [x] A: AppBar "Recalculate all scores" · FAB "New vendor" / empty "Add vendor" → `/vendors/new` · tap → `/vendors/:id` · inline Reactivate on deactivated rows
+- [x] S: skeleton · empty · error · pull-to-refresh
 
 ### vendor_detail_screen.dart (662) → `screens/vendor_detail/` (shell 183 + layout/sheets parts)
 - [x] F: vendor form (Vendor name, Contact email, Contact phone, Product categories) · A: Save/Create → create: single form + **sticky "Create vendor"**; edit: **Details tab** + **sticky "Save changes"** (same success check; create pops)
@@ -258,45 +276,52 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - NEW (additive): app-bar eyebrow "VENDOR" + name
 
 ### vendor_eval_config_screen.dart
-- [ ] F: cost/quality/delivery weight sliders (must sum to 1.0 ±0.01) + numeric fields · stacked weight bar + legend
-- [ ] A: Save weights · S: skeleton · error
-- [ ] Note: uses hardcoded `AppColors.brand500/accent400/info` → switch to `context.colors`
+Save weights → **sticky bottom bar** (still disabled until the weights sum to 1.0). Weight bar + legend use the chart tokens (no hardcoded colours).
+- [x] F: cost/quality/delivery weight sliders (must sum to 1.0 ±0.01) + numeric fields · stacked weight bar + legend
+- [x] A: Save weights · S: skeleton · error
+- [x] Note: uses hardcoded `AppColors.brand500/accent400/info` → switch to `context.colors`
 
 ### vendor_recommendations_screen.dart
-- [ ] A: FAB Generate → product picker → progress dialog → generate (generated:false → snack)
-- [ ] S: cards with `WhyBanner` "Why this vendor?" (justification) · AI pick struck through when overridden
-- [ ] A: Override → vendor picker sheet (AI pick tagged) → override
-- [ ] S: skeleton · empty · error · pull-to-refresh
+**Now** `screens/vendor_recommendations/` (shell + rec_card/vendor_picker_sheet parts). Restyle only.
+- [x] A: FAB Generate → product picker → progress dialog → generate (generated:false → snack)
+- [x] S: cards with `WhyBanner` "Why this vendor?" (justification) · AI pick struck through when overridden
+- [x] A: Override → vendor picker sheet (AI pick tagged) → override
+- [x] S: skeleton · empty · error · pull-to-refresh
 
 ---
 
 ## Account & settings
 
 ### profile_screen.dart
-- [ ] F: Your name · business fields (business name, type, hours, city, phone) · A: Save changes (success check)
-- [ ] F: Appearance System/Light/Dark `SegmentedButton` (`themeController`, persisted)
-- [ ] A: danger zone "Delete account" → D: confirm → DELETE → logout → `/login`
-- [ ] S: skeleton · error
+Save changes → **sticky bottom bar**. Everything else unchanged.
+- [x] F: Your name · business fields (business name, type, hours, city, phone) · A: Save changes (success check)
+- [x] F: Appearance System/Light/Dark `SegmentedButton` (`themeController`, persisted)
+- [x] A: danger zone "Delete account" → D: confirm → DELETE → logout → `/login`
+- [x] S: skeleton · error
 
 ### shop_screen.dart
-- [ ] F: Shop name · Description (+ other shop fields) · A: Save/Create (create uploads the held logo afterwards)
-- [ ] A: Upload/Replace logo · Remove → D: "Remove logo?"
-- [ ] S: "Set up your storefront" create header · skeleton · error
+**Now** `screens/shop/` (shell + sections/skeleton parts). Save/Create shop → **sticky bottom bar**.
+- [x] F: Shop name · Description (+ other shop fields) · A: Save/Create (create uploads the held logo afterwards)
+- [x] A: Upload/Replace logo · Remove → D: "Remove logo?"
+- [x] S: "Set up your storefront" create header · skeleton · error
 
 ### connect_channels_screen.dart
-- [ ] S: WhatsApp Business + Instagram cards with status / `last_connected_at`
-- [ ] A: Connect form (platform-specific fields + "where to find this in Meta" help) → submit, Meta validation error shown inline
-- [ ] A: Disconnect → D: "Disconnect X?"
-- [ ] S: skeleton · error · pull-to-refresh
+**Now** `screens/connect_channels/` (shell + channel_card/connect_form parts). Restyle only.
+- [x] S: WhatsApp Business + Instagram cards with status / `last_connected_at`
+- [x] A: Connect form (platform-specific fields + "where to find this in Meta" help) → submit, Meta validation error shown inline
+- [x] A: Disconnect → D: "Disconnect X?"
+- [x] S: skeleton · error · pull-to-refresh
 
 ### agent_settings_screen.dart
-- [ ] F: session expiry slider (5–120 min) · cancellation window slider (0–72 h) · A: Save settings (success check) · skeleton · error
+Save settings → **sticky bottom bar**.
+- [x] F: session expiry slider (5–120 min) · cancellation window slider (0–72 h) · A: Save settings (success check) · skeleton · error
 
 ### brand_settings_screen.dart (the RETAILER's brand — must not change behaviour)
-- [ ] F: accent swatches · "Auto/Default" chip · custom hex field · scope hint · A: Save accent colour
-- [ ] A: Upload logo · Remove logo
-- [ ] S: skeleton · error
-- [ ] Note: swatch check icon uses `Colors.white` → switch to a contrast-picked colour
+**Now** `screens/brand_settings/` (shell + widgets part). Layout unchanged (colour save and logo upload are separate actions, so no single sticky bar). Swatch check icon is contrast-picked for any colour.
+- [x] F: accent swatches · "Auto/Default" chip · custom hex field · scope hint · A: Save accent colour
+- [x] A: Upload logo · Remove logo
+- [x] S: skeleton · error
+- [x] Note: swatch check icon uses `Colors.white` → switch to a contrast-picked colour
 
 ### onboarding_wizard_screen.dart (897) → `screens/onboarding/` (shell 306 + chrome/steps/swatch parts)
 - [x] S: 6-page `PageView` (unchanged) · progress bar → `StepProgress` "Step N of 4 · title" (active segment vermillion; empty on Welcome, full on Done) · AppBar Exit (via `OnAppBar`)
@@ -311,11 +336,12 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 ---
 
 ## Cross-cutting (must survive)
-- [ ] Skeleton / empty / error states on every list & detail screen
-- [ ] `AppRefresh` pull-to-refresh wherever it exists today
-- [ ] Slidable swipe actions (conversations delete with confirm; notifications mark read)
-- [ ] Haptics: success (celebration), confirm (stock adjust, promo apply), revert (promo end)
-- [ ] Motion: `Entrance`/`EntranceFx`/`ChartReveal`/`AnimatedCounter`/`showSuccessCheck`/`showOrderCelebration`, all gated on reduce-motion
-- [ ] Route transitions: slide-only drillDown/modal, no page-wide fade
-- [ ] Decimal fields parsed with `num.tryParse('${x}')`
-- [ ] `WhyBanner` only when a reason exists
+Verified by counting each pattern in `lib/screens` on `main` vs this branch: AppRefresh 21/21, Slidable 2/2, Entrance 23/23, EntranceFx 1/1, ChartReveal 2/2, AnimatedCounter 6/6, showSuccessCheck 18/18, showOrderCelebration 1/1, AppHaptics 3/3, SkeletonList 13/13, Skeleton 92/92, ErrorStateView 29/29, EmptyState 17/17, WhyBanner 4/4, confirmDeleteConversationDialog 3/3, showDialog 14/14, showModalBottomSheet 14/14, service calls 117/117, context.push 35/35, context.go 13/13, context.pop 6/6, FadeTransition 0/0. (showErrorSnack 103→102: the duplicated "Enter a campaign type" check now lives once in the shared `MarketingOptionsSheet`.)
+- [x] Skeleton / empty / error states on every list & detail screen
+- [x] `AppRefresh` pull-to-refresh wherever it exists today
+- [x] Slidable swipe actions (conversations delete with confirm; notifications mark read)
+- [x] Haptics: success (celebration), confirm (stock adjust, promo apply), revert (promo end)
+- [x] Motion: `Entrance`/`EntranceFx`/`ChartReveal`/`AnimatedCounter`/`showSuccessCheck`/`showOrderCelebration`, all gated on reduce-motion
+- [x] Route transitions: slide-only drillDown/modal, no page-wide fade
+- [x] Decimal fields parsed with `num.tryParse('${x}')`
+- [x] `WhyBanner` only when a reason exists

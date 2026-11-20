@@ -169,6 +169,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Retailer profile')),
+      // Main action pinned at the bottom so it's never below the fold.
+      bottomNavigationBar: (_loading || _error != null)
+          ? null
+          : StickyActionBar(
+              primary: AppButton(
+                label: 'Save changes',
+                icon: Icons.check_rounded,
+                loading: _saving,
+                onPressed: _saving ? null : _save,
+              ),
+            ),
       body: _loading
           ? const _ProfileSkeleton()
           : _error != null
@@ -198,13 +209,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                         ),
                       ],
-                      const SizedBox(height: AppSpacing.lg),
-                      AppButton(
-                        label: 'Save changes',
-                        icon: Icons.check_rounded,
-                        loading: _saving,
-                        onPressed: _saving ? null : _save,
-                      ),
                     ],
                   ),
                 ),
