@@ -1,0 +1,528 @@
+<title>Tijara Identity Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,0..100&family=DM+Serif+Display&family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500&display=swap">
+<style>
+/* Layout: a design board on a bone "ledger" page — labelled sections stacked, phone frames in a wrapping row. */
+:root {
+  --green: #006A4E;      /* bottle green — brand, 30% */
+  --green-deep: #00452F; /* hero shade / dark nav */
+  --green-tint: #E8F3EE; /* soft input + tile fill */
+  --bone: #F5F0E6;       /* 60% ground */
+  --bone-card: #FBF8F2;
+  --bone-line: #E2D9C8;
+  --ink: #1C2420;
+  --ink-2: #5C625B;
+  --verm: #C2371F;       /* 10% — hints only */
+  --verm-tint: #FDECE8;
+  --display: "Fraunces", "DM Serif Display", Georgia, serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --jaali: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='none' stroke='%23F5F0E6' stroke-opacity='.09' stroke-width='1.2'><rect x='14' y='14' width='16' height='16'/><rect x='14' y='14' width='16' height='16' transform='rotate(45 22 22)'/><path d='M22 0v10.7M22 33.3V44M0 22h10.7M33.3 22H44'/><circle cx='22' cy='22' r='3'/></g></svg>");
+  color-scheme: light;
+}
+body { background: var(--bone) var(--grain); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; display: grid; gap: 56px; }
+header.board { display: grid; gap: 8px; }
+.eyebrow { font: 600 11px/1.2 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--green); }
+h1 { font: 600 clamp(34px, 5vw, 52px)/1.05 var(--display); font-variation-settings: "SOFT" 60, "opsz" 120; margin: 0; text-wrap: balance; }
+h2 { font: 600 28px/1.15 var(--display); font-variation-settings: "SOFT" 50, "opsz" 72; margin: 0; text-wrap: balance; }
+.lede { max-width: 64ch; color: var(--ink-2); margin: 0; }
+section { display: grid; gap: 20px; }
+.sec-head { display: grid; gap: 6px; border-top: 1px solid var(--bone-line); padding-top: 22px; }
+
+/* ---------- Logo concepts ---------- */
+.concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.concept { background: var(--bone-card); border: 1px solid var(--bone-line); border-radius: 22px; padding: 20px; display: grid; gap: 16px; min-width: 0; }
+.concept h3 { margin: 0; font: 600 17px/1.3 var(--body); display: flex; gap: 10px; align-items: baseline; }
+.concept h3 span { font: 600 11px var(--body); letter-spacing: .14em; color: var(--green); }
+.concept p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { border-radius: 16px; display: grid; place-items: center; padding: 18px 10px; gap: 8px; min-height: 150px; }
+.tile.on-bone { background: var(--bone); border: 1px solid var(--bone-line); color: var(--green); }
+.tile.on-green { background: var(--green) var(--jaali); color: var(--bone); }
+.lockup { display: grid; justify-items: center; gap: 2px; }
+.lockup svg { width: 64px; height: 64px; }
+.word { font: 600 30px/1 var(--display); font-variation-settings: "SOFT" 100, "opsz" 96; letter-spacing: .01em; }
+.urdu { font: 500 15px/2 var(--urdu); opacity: .85; }
+.sizes { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.icon48 { width: 48px; height: 48px; border-radius: 12px; background: var(--green) var(--jaali); background-size: 26px; display: grid; place-items: center; color: var(--bone); box-shadow: 0 6px 14px -8px rgba(0,69,47,.55); }
+.icon48 svg { width: 32px; height: 32px; }
+.at24 { color: var(--green); display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+.at24 svg { width: 24px; height: 24px; color: var(--green); }
+.mono svg { color: var(--ink); }
+.sizes small { color: var(--ink-2); font-size: 12px; }
+.pick { font: 600 12px var(--body); color: var(--verm); letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- Type ---------- */
+.types { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.type { background: var(--bone-card); border: 1px solid var(--bone-line); border-radius: 22px; padding: 22px; display: grid; gap: 10px; min-width: 0; }
+.type .name { font: 600 11px var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
+.type .big { font-size: 46px; line-height: 1; color: var(--green); }
+.type .head { font-size: 26px; line-height: 1.15; }
+.type .num { font-size: 34px; line-height: 1.1; color: var(--ink); }
+.type .body { font: 400 14px/1.55 var(--body); color: var(--ink-2); }
+.f-fraunces { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-variation-settings: "SOFT" 100, "opsz" 96; }
+.f-dm { font-family: "DM Serif Display", Georgia, serif; }
+.f-play { font-family: "Playfair Display", Georgia, serif; font-weight: 600; }
+.type.rec { border: 2px solid var(--green); }
+.labels { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: var(--bone-card); border: 1px solid var(--bone-line); border-radius: 18px; padding: 16px 20px; }
+.smallcaps { font: 600 11px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.smallcaps.link { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Motifs ---------- */
+.motifs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+.motif { background: var(--bone-card); border: 1px solid var(--bone-line); border-radius: 18px; padding: 14px; display: grid; gap: 8px; justify-items: center; text-align: center; font-size: 13px; color: var(--ink-2); }
+.motif .art { width: 100%; height: 96px; display: grid; place-items: center; border-radius: 12px; }
+.motif .art svg { height: 78px; width: auto; max-width: 100%; color: var(--green); }
+.motif b { color: var(--ink); font-weight: 600; }
+.swatch-jaali { background: var(--green) var(--jaali); }
+.swatch-grain { background: var(--bone) var(--grain); border: 1px solid var(--bone-line); }
+
+/* ---------- Phones ---------- */
+.phones { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+.phone-col { display: grid; gap: 10px; justify-items: center; }
+.phone-col figcaption { font: 600 11px var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.phone { width: 270px; height: 572px; border-radius: 40px; background: #12100D; padding: 9px; box-shadow: 0 30px 50px -28px rgba(40,32,20,.55); }
+.screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; position: relative; background: var(--bone) var(--grain); display: flex; flex-direction: column; font-size: 11px; }
+.status { height: 26px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; font: 600 10px var(--body); flex: none; }
+.hero { background: var(--green) var(--jaali); background-size: 34px; color: var(--bone); position: relative; }
+.hero-shade { background-color: var(--green); background-image: var(--jaali), radial-gradient(120% 80% at 80% 0%, rgba(255,255,255,.07), transparent 60%); }
+.awning { display: block; width: 100%; height: 12px; color: var(--green); }
+.circle { position: absolute; border-radius: 50%; background: rgba(245,240,230,.08); }
+
+/* splash */
+.splash { background: var(--green-deep) var(--jaali); background-size: 40px; color: var(--bone); justify-content: space-between; }
+.splash .center { display: grid; justify-items: center; gap: 4px; margin-top: 120px; }
+.splash .center svg { width: 78px; height: 78px; }
+.splash .word { font-size: 46px; letter-spacing: .04em; }
+.splash .foot { padding: 0 34px 46px; display: grid; gap: 14px; }
+.splash .tag { font: 600 10px/1.7 var(--body); letter-spacing: .2em; }
+.bar { height: 3px; background: rgba(245,240,230,.2); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 62%; background: var(--bone); border-radius: 3px; animation: load 2.4s ease-in-out infinite alternate; }
+@keyframes load { from { width: 18%; } to { width: 88%; } }
+@media (prefers-reduced-motion: reduce) { .bar i { animation: none; } }
+
+/* welcome */
+.welcome .hero { flex: 1 1 auto; display: grid; place-items: center; padding-top: 6px; }
+.welcome .hero svg.shop { width: 196px; color: var(--bone); }
+.welcome .copy { padding: 14px 24px 26px; display: grid; gap: 8px; }
+.welcome h4 { font: 600 30px/1.05 var(--display); font-variation-settings: "SOFT" 100, "opsz" 96; margin: 0; color: var(--ink); }
+.welcome .ru { color: var(--ink-2); font-size: 12px; font-style: italic; }
+.pill { height: 42px; border-radius: 999px; background: var(--green); color: var(--bone); display: grid; place-items: center; font: 600 13px var(--body); box-shadow: 0 10px 18px -12px rgba(0,69,47,.8); }
+.textlink { text-align: center; color: var(--green); font: 600 12px var(--body); }
+
+/* login */
+.login .hero { height: 168px; flex: none; display: grid; place-items: center; }
+.login .hero svg.art { width: 120px; color: var(--bone); margin-top: 8px; }
+.back { position: absolute; left: 14px; top: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(245,240,230,.16); display: grid; place-items: center; }
+.back svg { width: 14px; color: var(--bone); }
+.sheet { padding: 6px 22px 18px; display: grid; gap: 10px; flex: 1; align-content: start; }
+.h-row { display: flex; align-items: center; justify-content: space-between; }
+.sheet h4 { font: 600 26px/1.05 var(--display); font-variation-settings: "SOFT" 100, "opsz" 96; margin: 0; color: var(--green); }
+.sheet .sub { color: var(--ink-2); margin-top: -6px; }
+.sprig { width: 40px; color: var(--green); }
+.input { height: 38px; border-radius: 999px; background: var(--green-tint); display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--ink); font-size: 11.5px; }
+.input svg { width: 14px; color: var(--green); flex: none; }
+.input .grow { flex: 1; min-width: 0; }
+.input .ok { color: var(--green); }
+.row-between { display: flex; justify-content: space-between; color: var(--ink-2); font-size: 10.5px; }
+.row-between b { color: var(--green); font-weight: 600; }
+.bottomlink { text-align: center; color: var(--ink-2); font-size: 11px; margin-top: auto; }
+.bottomlink b { color: var(--green); }
+
+/* dashboard */
+.dash .hero { padding: 6px 18px 12px; display: grid; gap: 10px; flex: none; }
+.dash .top { display: flex; align-items: center; justify-content: space-between; }
+.dash .brand { display: flex; align-items: center; gap: 6px; font: 600 17px var(--display); font-variation-settings: "SOFT" 100; }
+.dash .brand svg { width: 22px; height: 22px; }
+.bell { width: 28px; height: 28px; border-radius: 50%; background: rgba(245,240,230,.14); display: grid; place-items: center; position: relative; }
+.bell svg { width: 14px; color: var(--bone); }
+.bell i { position: absolute; top: 3px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--verm); border: 1.5px solid var(--green); }
+.greet { font: 500 19px/1.2 var(--display); font-variation-settings: "SOFT" 100, "opsz" 48; }
+.greet small { display: block; font: 400 11px var(--body); opacity: .8; margin-top: 2px; }
+.dash .body { padding: 10px 16px 0; display: grid; gap: 11px; overflow: hidden; flex: 1; align-content: start; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kpi { background: var(--bone-card); border-radius: 16px; padding: 10px 12px; box-shadow: 0 8px 18px -14px rgba(90,70,30,.45); display: grid; gap: 2px; }
+.kpi .l { font: 600 8.5px var(--body); letter-spacing: .14em; color: var(--ink-2); }
+.kpi .v { font: 600 22px/1.1 var(--display); font-variation-settings: "SOFT" 100, "opsz" 72; color: var(--ink); }
+.kpi.wide { grid-column: span 2; display: flex; justify-content: space-between; align-items: center; }
+.kpi.alert { background: var(--verm-tint); }
+.kpi.alert .v, .kpi.alert .l { color: var(--verm); }
+.kpi .trend { font: 600 10px var(--body); color: var(--green); }
+.secrow { display: flex; justify-content: space-between; align-items: center; }
+.qa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.qa div { display: grid; justify-items: center; gap: 4px; font: 500 9.5px var(--body); color: var(--ink); text-align: center; }
+.qa span { width: 46px; height: 46px; border-radius: 50%; background: var(--green-tint); display: grid; place-items: center; }
+.qa span svg { width: 22px; color: var(--green); }
+.insight { background: var(--green) var(--jaali); background-size: 30px; color: var(--bone); border-radius: 18px; padding: 11px 12px; display: flex; gap: 10px; align-items: center; }
+.insight svg { width: 34px; flex: none; color: var(--bone); }
+.insight b { display: block; font: 600 8.5px var(--body); letter-spacing: .14em; margin-bottom: 2px; opacity: .85; }
+.nav { margin-top: auto; background: var(--green-deep); color: var(--bone); display: flex; justify-content: space-around; padding: 8px 6px 14px; flex: none; }
+.nav div { display: grid; justify-items: center; gap: 2px; font: 500 8.5px var(--body); opacity: .72; }
+.nav div.on { opacity: 1; }
+.nav div.on span { background: rgba(245,240,230,.16); }
+.nav span { width: 40px; height: 22px; border-radius: 999px; display: grid; place-items: center; }
+.nav svg { width: 15px; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.note { background: var(--bone-card); border: 1px solid var(--bone-line); border-radius: 16px; padding: 14px 16px; font-size: 14px; color: var(--ink-2); }
+.note b { color: var(--ink); display: block; margin-bottom: 2px; }
+footer { color: var(--ink-2); font-size: 13px; border-top: 1px solid var(--bone-line); padding-top: 18px; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Concept 1: Tarazu-T (currentColor body; accent overridable via --acc) -->
+    <symbol id="logo1" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <circle cx="32" cy="8" r="3.5"/><rect x="7" y="12" width="50" height="6" rx="3"/>
+        <rect x="28.5" y="15" width="7" height="36" rx="2"/><rect x="19" y="49" width="26" height="6" rx="3"/>
+        <path d="M4 34 H20 A8 8 0 0 1 4 34 Z"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 18 L6 34 M12 18 L18 34 M52 18 L46 31 M52 18 L58 31"/></g>
+      <path style="fill: var(--acc, currentColor)" d="M48 31 H56 A4 4 0 0 1 60 35 V38 A4 4 0 0 1 56 42 H51 L46.5 46 L47.5 42 A4 4 0 0 1 44 38 V35 A4 4 0 0 1 48 31 Z"/>
+    </symbol>
+    <!-- Concept 2: Bazaar bag -->
+    <mask id="bagcut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M13 31 q4.75 5.5 9.5 0 q4.75 5.5 9.5 0 q4.75 5.5 9.5 0 q4.75 5.5 9.5 0" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="25.5" y="38.5" width="13" height="13" fill="#000"/>
+      <rect x="25.5" y="38.5" width="13" height="13" fill="#000" transform="rotate(45 32 45)"/>
+    </mask>
+    <symbol id="logo2" viewBox="0 0 64 64">
+      <path d="M24 24 V19 A8 8 0 0 1 40 19 V24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M10 24 H54 L50.6 55 Q50.2 59 46.2 59 H17.8 Q13.8 59 13.4 55 Z" fill="currentColor" mask="url(#bagcut)"/>
+      <circle cx="32" cy="45" r="2.4" style="fill: var(--acc, currentColor)"/>
+    </symbol>
+    <!-- Concept 3: Awning monogram -->
+    <symbol id="logo3" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <rect x="8" y="8" width="48" height="7" rx="2.5"/>
+        <path d="M8 13 H56 V15 A6 6 0 0 1 44 15 A6 6 0 0 1 32 15 A6 6 0 0 1 20 15 A6 6 0 0 1 8 15 Z"/>
+        <rect x="21" y="37" width="22" height="6" rx="3"/>
+      </g>
+      <path d="M32 32 V46 A7 7 0 0 0 39 53 H44" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <path d="M32 24 L40.5 33.5 H23.5 Z" style="fill: var(--acc, currentColor); stroke: var(--acc, currentColor)" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Line-art set (single 2.2 stroke, currentColor; vermillion only via .spark) -->
+    <symbol id="art-shop" viewBox="0 0 200 170">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="64" y="14" width="72" height="20" rx="5"/>
+        <path d="M100 34 V44"/>
+        <path d="M22 46 H178 V58 A9.75 9.75 0 0 1 158.5 58 A9.75 9.75 0 0 1 139 58 A9.75 9.75 0 0 1 119.5 58 A9.75 9.75 0 0 1 100 58 A9.75 9.75 0 0 1 80.5 58 A9.75 9.75 0 0 1 61 58 A9.75 9.75 0 0 1 41.5 58 A9.75 9.75 0 0 1 22 58 Z"/>
+        <path d="M41.5 46 V58 M80.5 46 V58 M119.5 46 V58 M158.5 46 V58" opacity=".6"/>
+        <path d="M30 68 V156 H170 V68"/>
+        <rect x="86" y="98" width="30" height="58" rx="2"/><circle cx="110" cy="128" r="1.6"/>
+        <rect x="40" y="88" width="36" height="34" rx="3"/><path d="M40 105 H76 M48 88 V122"/>
+        <rect x="126" y="88" width="34" height="34" rx="3"/>
+        <circle cx="136" cy="101" r="4"/><circle cx="150" cy="101" r="4"/><path d="M130 114 H156"/>
+        <path d="M18 156 H182"/>
+        <path d="M88 24 H112 M100 18 V24 M91 24 L88 29 H94 Z M109 24 L106 29 H112 Z" stroke-width="1.6"/>
+      </g>
+      <path class="spark" d="M150 10 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#C2371F"/>
+    </symbol>
+    <symbol id="art-bag" viewBox="0 0 120 110">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 38 H72 L68 98 H22 Z"/><path d="M33 38 V30 A12 12 0 0 1 57 30 V38"/>
+        <rect x="64" y="58" width="42" height="40" rx="3"/><path d="M64 70 H106 M85 58 V70"/>
+        <path d="M37 64 l8 8 8 -8 -8 -8 z M37 64 h16 M45 56 v16" stroke-width="1.6"/>
+      </g>
+      <path d="M98 30 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8 z" fill="#C2371F"/>
+    </symbol>
+    <symbol id="art-ai" viewBox="0 0 64 56">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 8 H46 A6 6 0 0 1 52 14 V32 A6 6 0 0 1 46 38 H26 L16 47 V38 H10 A6 6 0 0 1 4 32 V14 A6 6 0 0 1 10 8 Z"/>
+        <path d="M14 20 H38 M14 28 H30"/>
+      </g>
+      <path d="M54 2 l2.2 5.3 5.3 2.2 -5.3 2.2 -2.2 5.3 -2.2 -5.3 -5.3 -2.2 5.3 -2.2 z" fill="#F08A72"/>
+    </symbol>
+    <symbol id="art-chart" viewBox="0 0 80 64">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 6 V56 H74"/><rect x="16" y="38" width="9" height="18" rx="2"/><rect x="31" y="30" width="9" height="26" rx="2"/><rect x="46" y="22" width="9" height="34" rx="2"/>
+        <path d="M14 30 L30 20 L44 24 L66 8 M58 8 H66 V16"/>
+      </g>
+    </symbol>
+    <symbol id="art-parcel" viewBox="0 0 80 64">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 6 L70 18 V46 L40 58 L10 46 V18 Z"/><path d="M10 18 L40 30 L70 18 M40 30 V58 M25 12 L55 24 V34"/>
+      </g>
+    </symbol>
+    <symbol id="art-crate" viewBox="0 0 80 64">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="28" width="64" height="30" rx="3"/><path d="M8 38 H72 M8 48 H72 M22 28 V58 M58 28 V58"/>
+        <circle cx="26" cy="20" r="8"/><circle cx="42" cy="17" r="9"/><circle cx="57" cy="21" r="7"/><path d="M42 8 q2 -4 6 -4"/>
+      </g>
+    </symbol>
+    <symbol id="art-sprig" viewBox="0 0 48 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 34 L24 16 M24 16 L42 16 M24 16 L24 6"/>
+        <path d="M11 29 l-4 -2 4 -2 2 4 z M17 23 l-4 -2 4 -2 2 4 z" stroke-width="1.4"/>
+        <path d="M38 16 L34 26 H42 Z M30 16 L26 24 H34 Z" stroke-width="1.4"/>
+      </g>
+      <circle cx="24" cy="5" r="2" fill="#C2371F"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7 L12 13 L20 7"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10 V7 a4 4 0 0 1 8 0 V10"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 s3.5 -6 10 -6 10 6 10 6 -3.5 6 -10 6 -10 -6 -10 -6 z"/><circle cx="12" cy="12" r="2.6"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16 V11 a6 6 0 0 1 12 0 V16 L20 18 H4 Z"/><path d="M10 21 h4"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 L12 4 L20 11 V20 H4 Z"/><path d="M10 20 V14 H14 V20"/></g></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="5" rx="1.5"/><path d="M5 10 V19 H19 V10 M10 14 H14"/></g></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 H18 V21 L15 19 L12 21 L9 19 L6 21 Z"/><path d="M9 8 H15 M9 12 H15"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 H20 V16 H10 L6 20 V16 H4 Z"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5 V19 M5 12 H19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <!-- awning scallop edge: green scallops hanging onto bone -->
+    <symbol id="edge" viewBox="0 0 270 12" preserveAspectRatio="none">
+      <path fill="currentColor" d="M0 0 H270 V2 A11.25 11.25 0 0 1 247.5 2 A11.25 11.25 0 0 1 225 2 A11.25 11.25 0 0 1 202.5 2 A11.25 11.25 0 0 1 180 2 A11.25 11.25 0 0 1 157.5 2 A11.25 11.25 0 0 1 135 2 A11.25 11.25 0 0 1 112.5 2 A11.25 11.25 0 0 1 90 2 A11.25 11.25 0 0 1 67.5 2 A11.25 11.25 0 0 1 45 2 A11.25 11.25 0 0 1 22.5 2 A11.25 11.25 0 0 1 0 2 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="wrap">
+  <header class="board">
+    <span class="eyebrow">Tijara · brand identity · step 1 for review</span>
+    <h1>Modern Bazaar</h1>
+    <p class="lede">A premium, modern take on the shopkeeper's own world: the tarazu scale for fair trade, jaali lattice as texture, the shop awning as our edge, and a ledger-paper bone ground. Pick a logo, confirm the display face, and react to the four screens at the bottom.</p>
+  </header>
+
+  <!-- 1. LOGOS -->
+  <section aria-labelledby="logos">
+    <div class="sec-head">
+      <span class="eyebrow">1 · Logo concepts</span>
+      <h2 id="logos">Three marks to choose from</h2>
+      <p class="lede">Each one works in a single colour. The only vermillion is one small accent, and it turns bone-tinted on green. Shown on bone, on bottle green, as a 48px launcher icon and at 24px.</p>
+    </div>
+    <div class="concepts">
+      <article class="concept">
+        <h3><span>A</span>Tarazu-T</h3>
+        <p>The crossbar of a "T" is the beam of a balance scale. One pan is the classic bowl, the other a chat bubble: fair trade + the AI agent in one shape.</p>
+        <div class="tiles">
+          <div class="tile on-bone"><div class="lockup"><svg style="--acc:#C2371F"><use href="#logo1"/></svg><span class="word">tijara</span><span class="urdu" lang="ur">تجارہ</span></div></div>
+          <div class="tile on-green"><div class="lockup"><svg style="--acc:#F08A72"><use href="#logo1"/></svg><span class="word">tijara</span><span class="urdu" lang="ur">تجارہ</span></div></div>
+        </div>
+        <div class="sizes">
+          <div class="icon48"><svg><use href="#logo1"/></svg></div>
+          <div class="at24"><svg style="--acc:#C2371F"><use href="#logo1"/></svg>24px</div>
+          <div class="at24 mono"><svg><use href="#logo1"/></svg>one colour</div>
+        </div>
+        <span class="pick">My pick: the most "Tijara" of the three</span>
+      </article>
+
+      <article class="concept">
+        <h3><span>B</span>Bazaar bag</h3>
+        <p>A shopping bag with an awning band across the top and an eight-point jaali star cut out of the body. Reads instantly as "shop", with a local pattern inside.</p>
+        <div class="tiles">
+          <div class="tile on-bone"><div class="lockup"><svg style="--acc:#C2371F"><use href="#logo2"/></svg><span class="word">tijara</span><span class="urdu" lang="ur">تجارہ</span></div></div>
+          <div class="tile on-green"><div class="lockup"><svg style="--acc:#F08A72"><use href="#logo2"/></svg><span class="word">tijara</span><span class="urdu" lang="ur">تجارہ</span></div></div>
+        </div>
+        <div class="sizes">
+          <div class="icon48"><svg><use href="#logo2"/></svg></div>
+          <div class="at24"><svg style="--acc:#C2371F"><use href="#logo2"/></svg>24px</div>
+          <div class="at24 mono"><svg><use href="#logo2"/></svg>one colour</div>
+        </div>
+      </article>
+
+      <article class="concept">
+        <h3><span>C</span>Awning monogram</h3>
+        <p>A scalloped shop awning over a lowercase "t" whose stem rises into a growth arrow. The shopfront and "your business grows" in one mark.</p>
+        <div class="tiles">
+          <div class="tile on-bone"><div class="lockup"><svg style="--acc:#C2371F"><use href="#logo3"/></svg><span class="word">tijara</span><span class="urdu" lang="ur">تجارہ</span></div></div>
+          <div class="tile on-green"><div class="lockup"><svg style="--acc:#F08A72"><use href="#logo3"/></svg><span class="word">tijara</span><span class="urdu" lang="ur">تجارہ</span></div></div>
+        </div>
+        <div class="sizes">
+          <div class="icon48"><svg><use href="#logo3"/></svg></div>
+          <div class="at24"><svg style="--acc:#C2371F"><use href="#logo3"/></svg>24px</div>
+          <div class="at24 mono"><svg><use href="#logo3"/></svg>one colour</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. TYPE -->
+  <section aria-labelledby="type">
+    <div class="sec-head">
+      <span class="eyebrow">2 · Display typeface</span>
+      <h2 id="type">One characterful face for brand moments</h2>
+      <p class="lede">Used only at large sizes: wordmark, splash, auth headlines, screen hero titles and big KPI numbers. Inter stays for everything people read.</p>
+    </div>
+    <div class="types">
+      <div class="type rec">
+        <div class="name"><span>Fraunces</span><span style="color:var(--green)">Recommended</span></div>
+        <div class="big f-fraunces">tijara</div>
+        <div class="head f-fraunces">Your shop, smarter.</div>
+        <div class="num f-fraunces">Rs 48,250</div>
+        <div class="body">Soft, warm curves (its "soft" axis rounds the serifs), sturdy figures for KPIs, and it stays elegant without feeling like a luxury brand. Free on Google Fonts.</div>
+      </div>
+      <div class="type">
+        <div class="name"><span>DM Serif Display</span></div>
+        <div class="big f-dm">tijara</div>
+        <div class="head f-dm">Your shop, smarter.</div>
+        <div class="num f-dm">Rs 48,250</div>
+        <div class="body">Punchy high contrast. Great for headlines, but a single weight, so less range for numbers and the wordmark.</div>
+      </div>
+      <div class="type">
+        <div class="name"><span>Playfair Display</span></div>
+        <div class="big f-play">tijara</div>
+        <div class="head f-play">Your shop, smarter.</div>
+        <div class="num f-play">Rs 48,250</div>
+        <div class="body">Closest to MOYA's elegance, but very thin hairlines that get weak on mid-range phone screens and at small sizes.</div>
+      </div>
+    </div>
+    <div class="labels" aria-label="Small-caps section labels">
+      <span class="smallcaps">Today's sales</span>
+      <span class="smallcaps">Quick actions</span>
+      <span class="smallcaps link">View all</span>
+      <span class="smallcaps">Today's AI insight</span>
+      <span style="font:400 14px var(--body);color:var(--ink-2)">Small-caps tracked labels (Inter 600, 0.16em) give sections structure without heavy headers.</span>
+    </div>
+  </section>
+
+  <!-- 3. MOTIFS -->
+  <section aria-labelledby="motifs">
+    <div class="sec-head">
+      <span class="eyebrow">3 · Motifs &amp; line art</span>
+      <h2 id="motifs">A small visual language, used everywhere</h2>
+      <p class="lede">One stroke weight, bottle green on bone, vermillion only for tiny sparks. These become the BrandDecor widgets and the empty-state art.</p>
+    </div>
+    <div class="motifs">
+      <div class="motif"><div class="art swatch-jaali"></div><b>Jaali texture</b>eight-point lattice, 4–8% on green heroes</div>
+      <div class="motif"><div class="art" style="background:var(--bone-card)"><svg viewBox="0 0 270 40" style="height:40px;width:100%"><rect width="270" height="22" fill="#006A4E"/><use href="#edge" y="22" width="270" height="12" style="color:#006A4E"/></svg></div><b>Awning edge</b>bottom edge of every hero</div>
+      <div class="motif"><div class="art swatch-grain"></div><b>Ledger grain</b>barely-there paper texture on bone</div>
+      <div class="motif"><div class="art"><svg viewBox="0 0 200 170"><use href="#art-shop"/></svg></div><b>Shopfront</b>welcome hero</div>
+      <div class="motif"><div class="art"><svg viewBox="0 0 120 110"><use href="#art-bag"/></svg></div><b>Bag + parcel</b>auth hero, orders</div>
+      <div class="motif"><div class="art"><svg viewBox="0 0 64 56"><use href="#art-ai"/></svg></div><b>AI chat sparkle</b>agent, insights</div>
+      <div class="motif"><div class="art"><svg viewBox="0 0 80 64"><use href="#art-chart"/></svg></div><b>Rising chart</b>analytics, forecast</div>
+      <div class="motif"><div class="art"><svg viewBox="0 0 80 64"><use href="#art-crate"/></svg></div><b>Crate of goods</b>no-photo product, empty catalogue</div>
+      <div class="motif"><div class="art"><svg viewBox="0 0 80 64"><use href="#art-parcel"/></svg></div><b>Parcel</b>orders, delivery</div>
+    </div>
+  </section>
+
+  <!-- 4. PHONES -->
+  <section aria-labelledby="screens">
+    <div class="sec-head">
+      <span class="eyebrow">4 · Style board</span>
+      <h2 id="screens">Splash, welcome, login and home, with the new identity</h2>
+      <p class="lede">Mockups using concept A and Fraunces. Example names and figures only. Every real field, button and route stays as it is today.</p>
+    </div>
+    <div class="phones">
+      <!-- SPLASH -->
+      <figure class="phone-col" style="margin:0">
+        <div class="phone"><div class="screen splash">
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="center">
+            <svg style="--acc:#F08A72"><use href="#logo1"/></svg>
+            <span class="word">tijara</span>
+            <span class="urdu" lang="ur">تجارہ</span>
+          </div>
+          <div class="foot">
+            <div class="tag">YOUR SHOP, SMARTER.<br>APNI DUKAAN, AI KE SAATH.</div>
+            <div class="bar"><i></i></div>
+          </div>
+        </div></div>
+        <figcaption>Splash</figcaption>
+      </figure>
+
+      <!-- WELCOME -->
+      <figure class="phone-col" style="margin:0">
+        <div class="phone"><div class="screen welcome">
+          <div class="hero hero-shade" style="flex:1 1 auto;display:flex;flex-direction:column">
+            <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+            <span class="circle" style="width:80px;height:80px;left:-24px;top:70px"></span>
+            <span class="circle" style="width:44px;height:44px;right:22px;top:46px"></span>
+            <div style="flex:1;display:grid;place-items:center"><svg class="shop" viewBox="0 0 200 170"><use href="#art-shop"/></svg></div>
+          </div>
+          <svg class="awning" viewBox="0 0 270 12" preserveAspectRatio="none"><use href="#edge"/></svg>
+          <div class="copy">
+            <span class="smallcaps" style="color:var(--green)">Welcome to tijara</span>
+            <h4>Your shop, smarter.</h4>
+            <span class="ru">Apni dukaan, AI ke saath</span>
+            <div class="pill" style="margin-top:10px">Sign in</div>
+            <div class="textlink">Create an account</div>
+          </div>
+        </div></div>
+        <figcaption>Welcome (new)</figcaption>
+      </figure>
+
+      <!-- LOGIN -->
+      <figure class="phone-col" style="margin:0">
+        <div class="phone"><div class="screen login">
+          <div class="hero hero-shade" style="display:flex;flex-direction:column">
+            <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+            <span class="back" style="top:32px"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg></span>
+            <span class="circle" style="width:56px;height:56px;right:-14px;top:64px"></span>
+            <div style="flex:1;display:grid;place-items:center"><svg class="art" viewBox="0 0 120 110"><use href="#art-bag"/></svg></div>
+          </div>
+          <svg class="awning" viewBox="0 0 270 12" preserveAspectRatio="none"><use href="#edge"/></svg>
+          <div class="sheet">
+            <div class="h-row"><h4>Welcome back</h4><svg class="sprig" viewBox="0 0 48 40"><use href="#art-sprig"/></svg></div>
+            <span class="sub">Log in to run your shop</span>
+            <div class="input"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg><span class="grow">ahmed@kiryana.pk</span><svg class="ok" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+            <div class="input"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg><span class="grow">••••••••</span><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></div>
+            <div class="row-between"><span></span><b>Forgot password?</b></div>
+            <div class="pill">Log in</div>
+            <div class="bottomlink" style="margin-top:14px">New to tijara? <b>Create an account</b></div>
+          </div>
+        </div></div>
+        <figcaption>Login</figcaption>
+      </figure>
+
+      <!-- DASHBOARD -->
+      <figure class="phone-col" style="margin:0">
+        <div class="phone"><div class="screen dash">
+          <div class="hero hero-shade">
+            <div class="status" style="padding:0 2px"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="top">
+              <span class="brand"><svg style="--acc:#F08A72"><use href="#logo1"/></svg>tijara</span>
+              <span class="bell"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg><i></i></span>
+            </div>
+            <div class="greet">Assalam-o-Alaikum, Ahmed<small>Ahmed General Store · Monday</small></div>
+          </div>
+          <svg class="awning" viewBox="0 0 270 12" preserveAspectRatio="none"><use href="#edge"/></svg>
+          <div class="body">
+            <div class="kpis">
+              <div class="kpi wide"><div><div class="l">TODAY'S SALES</div><div class="v">Rs 48,250</div></div><span class="trend">▲ 12% vs last Mon</span></div>
+              <div class="kpi"><div class="l">ORDERS</div><div class="v">23</div></div>
+              <div class="kpi alert"><div class="l">LOW STOCK</div><div class="v">4 items</div></div>
+            </div>
+            <div class="secrow"><span class="smallcaps">Quick actions</span><span class="smallcaps link">View all</span></div>
+            <div class="qa">
+              <div><span><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>New order</div>
+              <div><span><svg viewBox="0 0 80 64"><use href="#art-crate"/></svg></span>Products</div>
+              <div><span><svg viewBox="0 0 64 56"><use href="#art-ai"/></svg></span>Marketing</div>
+              <div><span><svg viewBox="0 0 80 64"><use href="#art-chart"/></svg></span>Forecast</div>
+            </div>
+            <div class="insight"><svg viewBox="0 0 64 56"><use href="#art-ai"/></svg><div><b>TODAY'S AI INSIGHT</b>Sugar 1kg may run out in 3 days. Reorder 40 bags.</div></div>
+          </div>
+          <div class="nav">
+            <div class="on"><span><svg viewBox="0 0 24 24"><use href="#i-home"/></svg></span>Home</div>
+            <div><span><svg viewBox="0 0 24 24"><use href="#i-box"/></svg></span>Catalog</div>
+            <div><span><svg viewBox="0 0 24 24"><use href="#i-receipt"/></svg></span>Orders</div>
+            <div><span><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span>Chats</div>
+            <div><span><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg></span>More</div>
+          </div>
+        </div></div>
+        <figcaption>Home</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="decide">
+    <div class="sec-head">
+      <span class="eyebrow">5 · What I need from you</span>
+      <h2 id="decide">Three decisions before I build</h2>
+    </div>
+    <div class="notes">
+      <div class="note"><b>Logo: A, B or C?</b>A (Tarazu-T) is my pick: it is the only one that says fair trade + AI, and it stays readable at 24px.</div>
+      <div class="note"><b>Display face: Fraunces?</b>Recommended for its warm soft serifs and solid numbers. DM Serif or Playfair are the alternatives shown.</div>
+      <div class="note"><b>Urdu spelling</b>Shown as "تجارہ" as you wrote it. The common spelling of the word is "تجارت" (tijarat). Which one should sit under the wordmark?</div>
+      <div class="note"><b>"Today's AI insight" card</b>On the real dashboard it will only show an existing signal (the top restocking recommendation or forecast alert). Nothing is invented, and it hides when there is none.</div>
+    </div>
+  </section>
+
+  <footer>Tijara identity board, step 1. Source files: mobile/design-refs/ (NOTES.md, logo-concepts/*.svg, style-board.html).</footer>
+</main>

@@ -1,0 +1,11 @@
+<!-- Concept 3 — Awning monogram: a scalloped shop awning over a lowercase "t" whose stem
+     rises into a growth arrow (vermillion arrowhead = the one accent). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <g fill="#006A4E">
+    <rect x="8" y="8" width="48" height="7" rx="2.5"/>
+    <path d="M8 13 H56 V15 A6 6 0 0 1 44 15 A6 6 0 0 1 32 15 A6 6 0 0 1 20 15 A6 6 0 0 1 8 15 Z"/>
+    <rect x="21" y="37" width="22" height="6" rx="3"/>
+  </g>
+  <path d="M32 32 V46 A7 7 0 0 0 39 53 H44" fill="none" stroke="#006A4E" stroke-width="7" stroke-linecap="round"/>
+  <path d="M32 24 L40.5 33.5 H23.5 Z" fill="#C2371F" stroke="#C2371F" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

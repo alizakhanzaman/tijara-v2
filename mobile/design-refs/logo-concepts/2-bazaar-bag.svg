@@ -1,0 +1,15 @@
+<!-- Concept 2 — Bazaar bag: a shopping bag with an awning-scallop band across the top and an
+     eight-point jaali star cut out of the body as negative space (vermillion dot = the one accent). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
+  <defs>
+    <mask id="bag-cut">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M13 31 q4.75 5.5 9.5 0 q4.75 5.5 9.5 0 q4.75 5.5 9.5 0 q4.75 5.5 9.5 0" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="25.5" y="38.5" width="13" height="13" fill="#000"/>
+      <rect x="25.5" y="38.5" width="13" height="13" fill="#000" transform="rotate(45 32 45)"/>
+    </mask>
+  </defs>
+  <path d="M24 24 V19 A8 8 0 0 1 40 19 V24" fill="none" stroke="#006A4E" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M10 24 H54 L50.6 55 Q50.2 59 46.2 59 H17.8 Q13.8 59 13.4 55 Z" fill="#006A4E" mask="url(#bag-cut)"/>
+  <circle cx="32" cy="45" r="2.4" fill="#C2371F"/>
+</svg>
