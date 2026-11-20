@@ -91,7 +91,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
       Map<String, dynamic>? insight;
       try {
         final recs = await forecastingService.listRecommendations();
-        if (recs.isNotEmpty) insight = recs.first;
+        // Only something actually worth acting on: a positive reorder
+        // quantity (a "reorder 0" recommendation means stock is fine).
+        for (final r in recs) {
+          final q = num.tryParse('${r['suggested_quantity'] ?? ''}') ?? 0;
+          if (q > 0) {
+            insight = r;
+            break;
+          }
+        }
       } catch (_) {}
       setState(() {
         _insight = insight;
@@ -131,7 +139,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
       child: Scaffold(
         body: AppRefresh(
           onRefresh: _load,

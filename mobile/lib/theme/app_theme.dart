@@ -120,10 +120,12 @@ class AppTheme {
       labelSmall: base.labelSmall?.copyWith(color: c.textSecondary),
     );
 
-    OutlineInputBorder pill(Color color, [double width = 1]) =>
-        OutlineInputBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(26)),
-          borderSide: BorderSide(color: color, width: width),
+    UnderlineInputBorder pill(Color color, [double width = 1]) =>
+        UnderlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(24)),
+          borderSide: width == 0
+              ? BorderSide.none
+              : BorderSide(color: color, width: width),
         );
 
     return ThemeData(
@@ -147,9 +149,9 @@ class AppTheme {
         scrolledUnderElevation: 0.6,
         shadowColor: c.shadow.withValues(alpha: 0.2),
         centerTitle: false,
-        systemOverlayStyle: c.isDark
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
+        systemOverlayStyle:
+            (c.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+                .copyWith(statusBarColor: Colors.transparent),
         titleTextStyle: AppTypography.headlineMedium.copyWith(
           color: appBarFg(c),
         ),
@@ -189,7 +191,7 @@ class AppTheme {
         isDense: false,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.xl,
-          vertical: AppSpacing.lg,
+          vertical: AppSpacing.md,
         ),
         hintStyle: text.bodyMedium?.copyWith(color: c.textTertiary),
         labelStyle: text.bodyMedium?.copyWith(color: c.textSecondary),
@@ -199,12 +201,15 @@ class AppTheme {
         ),
         prefixIconColor: c.brand,
         suffixIconColor: c.textSecondary,
-        border: pill(Colors.transparent),
-        enabledBorder: pill(Colors.transparent),
-        disabledBorder: pill(Colors.transparent),
-        focusedBorder: pill(c.brand, 1.6),
-        errorBorder: pill(c.danger),
-        focusedErrorBorder: pill(c.danger, 1.6),
+        // Filled "underline" borders keep the floating label INSIDE the
+        // tinted pill; the resting line is invisible, focus/error draw a
+        // brand/danger line along the rounded bottom edge.
+        border: pill(Colors.transparent, 0),
+        enabledBorder: pill(Colors.transparent, 0),
+        disabledBorder: pill(Colors.transparent, 0),
+        focusedBorder: pill(c.brand, 2),
+        errorBorder: pill(c.danger, 1.4),
+        focusedErrorBorder: pill(c.danger, 2),
         errorStyle: text.bodySmall?.copyWith(color: c.danger),
       ),
 

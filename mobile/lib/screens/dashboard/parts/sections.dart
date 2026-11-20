@@ -310,7 +310,7 @@ extension _DashboardSections on _DashboardScreenState {
     final c = context.colors;
     const bone = Color(0xFFF5F0E6);
     final product = (r['product'] as Map?)?['product_name']?.toString();
-    final qty = (r['suggested_quantity'] as num?)?.toInt() ?? 0;
+    final qty = (num.tryParse('${r['suggested_quantity'] ?? ''}') ?? 0).round();
     final timing = r['suggested_timing']?.toString() ?? '';
     final why = r['justification']?.toString() ?? '';
     final headline = product == null

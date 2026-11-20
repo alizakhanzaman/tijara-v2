@@ -53,7 +53,9 @@ class AuthScaffold extends StatelessWidget {
     final heroHeight = (mq.size.height * 0.32).clamp(200.0, 290.0);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
       child: Scaffold(
         body: PaperGrain(
           child: SingleChildScrollView(

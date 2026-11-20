@@ -23,7 +23,9 @@ class WelcomeScreen extends StatelessWidget {
     final hero = brandHeroColor(c);
     final mq = MediaQuery.of(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
       child: Scaffold(
         body: PaperGrain(
           child: LayoutBuilder(
