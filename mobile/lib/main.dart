@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'locator.dart';
 import 'router.dart';
@@ -7,6 +10,15 @@ import 'widgets/brand.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // Fraunces + Inter ship in assets/fonts/, so never fetch fonts over the
+  // network (shopkeepers on weak or no data still get the right type).
+  GoogleFonts.config.allowRuntimeFetching = false;
+  LicenseRegistry.addLicense(() async* {
+    for (final f in const ['Fraunces', 'Inter']) {
+      final text = await rootBundle.loadString('assets/fonts/OFL-$f.txt');
+      yield LicenseEntryWithLineBreaks([f], text);
+    }
+  });
   setupLocator();
   runApp(const TijaraBoot());
 }
