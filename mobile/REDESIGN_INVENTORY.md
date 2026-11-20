@@ -25,25 +25,32 @@ Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions 
 ---
 
 ## Auth
+**Brand pass (Modern Bazaar):** all three screens now sit on the shared `AuthScaffold` (green jaali hero + line art + awning edge → bone sheet with a Fraunces heading + sprig). Only `build()` changed; `_submit` / `_requestCode` / `_resetPassword`, validators, messages and navigation are unchanged.
+
+### splash (NEW, presentational)
+- [x] `TijaraBoot` shows `BrandSplash` (deep green, jaali, logo lockup rising in, small-caps tagline, thin bone progress bar) ONLY while the same startup work runs (`authController.bootstrap()` then `themeController.load()`), then swaps to the router. No added delay. Native splash (Android pre-12, 12+, iOS) is the same green + mark.
+
+### welcome_screen.dart (NEW, presentational, route `/welcome`)
+- [x] Logged-out users land here (redirect target changed from `/login` to `/welcome`; `/welcome` added to the public routes; no existing path changed)
+- [x] A: **Sign in** → `/login` · **Create an account** → `/register`
 
 ### login_screen.dart
-Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
-- [x] F: Email (required) · Password (required, show/hide toggle)
-- [x] A: Log in (loading state) → `/dashboard` · Shake on invalid input
+- [x] F: Email (required) · Password (required, show/hide toggle). Email now shows a green tick once it looks valid (visual only, validator unchanged)
+- [x] A: Log in (loading) → `/dashboard` · Shake on invalid input
 - [x] R: Forgot password? `/forgot-password` · Create an account `/register`
+- NEW: hero back chip → `/welcome`
 
 ### register_screen.dart
-Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
-- [x] F: full name + business fields (each required) · email · password
+- [x] F: same 8 fields, same validators, under small-caps **ACCOUNT** / **BUSINESS DETAILS** labels (were section headers + cards); email tick
 - [x] A: Create account (loading)
-- [x] D: "Registration submitted" (pending approval) → Back to login `/login`
+- [x] D: "Registration submitted" → Back to login `/login`
 - [x] R: "Already have an account? Log in" `/login`
+- Was an app-bar screen; now a back chip → `/welcome`
 
 ### forgot_password_screen.dart
-Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
 - [x] F: Email → A: Send code (step 1)
-- [x] F: 6-digit code · new password → A: Reset password (step 2) → success check → `/login`
-- [x] R: Back to login
+- [x] F: 6-digit code · new password → A: Reset password (step 2) → success check → `/login` · "Code expired? Request a new one"
+- [x] R: Back to login (footer) + back chip → `/login`
 
 ---
 

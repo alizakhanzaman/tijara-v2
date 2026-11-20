@@ -8,6 +8,7 @@ import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
 import '../widgets/helpers.dart';
 import '../widgets/motion.dart';
+import '../widgets/brand.dart';
 import '../widgets/ui.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -140,8 +141,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
         decoration: InputDecoration(
           labelText: _labels[key],
           prefixIcon: Icon(_icons[key]),
-          suffixIcon: key == 'password'
+          suffixIcon: key == 'email'
+              ? EmailValidTick(controller: _fields['email']!)
+              : key == 'password'
               ? IconButton(
+                  tooltip: _obscure ? 'Show password' : 'Hide password',
                   icon: Icon(
                     _obscure
                         ? Icons.visibility_outlined
@@ -161,77 +165,49 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Create account')),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.sm,
-              AppSpacing.lg,
-              AppSpacing.xl,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: Form(
-                key: _formKey,
-                child: Shake(
-                  trigger: _shake,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        'Set up your retailer account',
-                        style: AppTypography.headlineMedium.copyWith(
-                          color: c.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        'New accounts are reviewed by an administrator before '
-                        'first sign-in.',
-                        style: AppTypography.bodyMedium.copyWith(
-                          color: c.textSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      const SectionHeader(
-                        'Account',
-                        padding: EdgeInsets.only(bottom: AppSpacing.md),
-                      ),
-                      AppCard(
-                        child: Column(
-                          children: [for (final k in _accountKeys) _field(k)],
-                        ),
-                      ),
-                      const SectionHeader('Business details'),
-                      AppCard(
-                        child: Column(
-                          children: [for (final k in _businessKeys) _field(k)],
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.lg),
-                      AppButton(
-                        label: 'Create account',
-                        loading: _busy,
-                        onPressed: _busy ? null : _submit,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      Center(
-                        child: TextButton(
-                          onPressed: _busy ? null : () => context.go('/login'),
-                          child: const Text('Already have an account? Log in'),
-                        ),
-                      ),
-                    ],
-                  ),
+    Widget label(String text) => Padding(
+      padding: const EdgeInsets.only(
+        left: AppSpacing.xs,
+        bottom: AppSpacing.md,
+        top: AppSpacing.sm,
+      ),
+      child: Text(text, style: AppTypography.eyebrow(color: c.textSecondary)),
+    );
+    return AuthScaffold(
+      title: 'Create your shop account',
+      subtitle:
+          'New accounts are reviewed by an administrator before first sign-in.',
+      art: BrandArtKind.shopfront,
+      onBack: _busy ? null : () => context.go('/welcome'),
+      footer: Center(
+        child: TextButton(
+          onPressed: _busy ? null : () => context.go('/login'),
+          child: const Text('Already have an account? Log in'),
+        ),
+      ),
+      children: [
+        Form(
+          key: _formKey,
+          child: Shake(
+            trigger: _shake,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                label('ACCOUNT'),
+                for (final k in _accountKeys) _field(k),
+                label('BUSINESS DETAILS'),
+                for (final k in _businessKeys) _field(k),
+                const SizedBox(height: AppSpacing.sm),
+                AppButton(
+                  label: 'Create account',
+                  loading: _busy,
+                  onPressed: _busy ? null : _submit,
                 ),
-              ),
+              ],
             ),
           ),
         ),
-      ),
+      ],
     );
   }
 }

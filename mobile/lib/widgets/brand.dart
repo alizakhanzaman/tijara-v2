@@ -2,5 +2,7 @@
 /// reusable motif widgets. Import from screens: `import '../widgets/brand.dart';`
 library;
 
+export 'brand/auth_scaffold.dart';
 export 'brand/brand_decor.dart';
+export 'brand/brand_splash.dart';
 export 'brand/tijara_mark.dart';

@@ -38,8 +38,9 @@ import 'screens/vendor_eval_config_screen.dart';
 import 'screens/vendor_performance_screen.dart';
 import 'screens/vendor_recommendations/vendor_recommendations_screen.dart';
 import 'screens/vendors_list_screen.dart';
+import 'screens/welcome_screen.dart';
 
-const _publicRoutes = {'/login', '/register', '/forgot-password'};
+const _publicRoutes = {'/welcome', '/login', '/register', '/forgot-password'};
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -60,13 +61,19 @@ GoRouter buildRouter() {
     redirect: (context, state) {
       final loggedIn = authController.isLoggedIn;
       final onPublic = _publicRoutes.contains(state.matchedLocation);
-      if (!loggedIn && !onPublic) return '/login';
+      // Logged-out users land on the Welcome screen, which links to the
+      // existing /login and /register.
+      if (!loggedIn && !onPublic) return '/welcome';
       if (loggedIn && onPublic) return '/dashboard';
       return null;
     },
     routes: [
       // ---- Public (top-level, over everything). Crossfade — a directional
       // slide would be wrong for auth/root swaps. ----
+      GoRoute(
+        path: '/welcome',
+        pageBuilder: (_, s) => AppTransitions.fade(s, const WelcomeScreen()),
+      ),
       GoRoute(
         path: '/login',
         pageBuilder: (_, s) => AppTransitions.fade(s, const LoginScreen()),

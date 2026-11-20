@@ -113,9 +113,9 @@ class AppTheme {
       labelSmall: base.labelSmall?.copyWith(color: c.textSecondary),
     );
 
-    OutlineInputBorder border(Color color, [double width = 1]) =>
+    OutlineInputBorder pill(Color color, [double width = 1]) =>
         OutlineInputBorder(
-          borderRadius: AppRadius.mdAll,
+          borderRadius: const BorderRadius.all(Radius.circular(26)),
           borderSide: BorderSide(color: color, width: width),
         );
 
@@ -165,24 +165,31 @@ class AppTheme {
 
       dividerTheme: DividerThemeData(color: c.divider, thickness: 1, space: 1),
 
+      // Soft tinted pill inputs (plant reference): a green-tinted fill with no
+      // resting outline, a brand ring on focus. Radius 26 makes single-line
+      // fields true pills while multi-line fields stay softly rounded.
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: c.surface,
-        isDense: true,
+        fillColor: c.isDark ? c.surfaceMuted : c.brandSurface,
+        isDense: false,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.md,
+          horizontal: AppSpacing.xl,
+          vertical: AppSpacing.lg,
         ),
         hintStyle: text.bodyMedium?.copyWith(color: c.textTertiary),
         labelStyle: text.bodyMedium?.copyWith(color: c.textSecondary),
-        floatingLabelStyle: text.bodySmall?.copyWith(color: c.brand),
-        prefixIconColor: c.textSecondary,
+        floatingLabelStyle: text.bodySmall?.copyWith(
+          color: c.brand,
+          fontWeight: FontWeight.w600,
+        ),
+        prefixIconColor: c.brand,
         suffixIconColor: c.textSecondary,
-        border: border(c.border),
-        enabledBorder: border(c.border),
-        focusedBorder: border(c.brand, 1.6),
-        errorBorder: border(c.danger),
-        focusedErrorBorder: border(c.danger, 1.6),
+        border: pill(Colors.transparent),
+        enabledBorder: pill(Colors.transparent),
+        disabledBorder: pill(Colors.transparent),
+        focusedBorder: pill(c.brand, 1.6),
+        errorBorder: pill(c.danger),
+        focusedErrorBorder: pill(c.danger, 1.6),
         errorStyle: text.bodySmall?.copyWith(color: c.danger),
       ),
 
@@ -195,7 +202,7 @@ class AppTheme {
           minimumSize: const Size(0, 52),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
           textStyle: AppTypography.labelLarge,
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
+          shape: const StadiumBorder(),
           elevation: 0,
         ),
       ),
@@ -206,8 +213,8 @@ class AppTheme {
           minimumSize: const Size(0, 52),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
           textStyle: AppTypography.labelLarge,
-          side: BorderSide(color: c.border),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
+          side: BorderSide(color: c.borderStrong),
+          shape: const StadiumBorder(),
         ),
       ),
 

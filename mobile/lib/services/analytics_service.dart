@@ -49,7 +49,10 @@ class AnalyticsService {
     String? to,
   }) async {
     final q = _range(from, to)..['granularity'] = granularity;
-    final res = await _api.get('/analytics/product-rollup/$productId', query: q);
+    final res = await _api.get(
+      '/analytics/product-rollup/$productId',
+      query: q,
+    );
     return Map<String, dynamic>.from(res.data as Map);
   }
 }
