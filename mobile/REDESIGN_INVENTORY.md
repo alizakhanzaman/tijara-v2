@@ -45,12 +45,13 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 ## Home tab
 
 ### dashboard_screen.dart
-- [ ] S: greeting with the retailer's name · skeleton · error + retry · pull-to-refresh (`AppRefresh`)
-- [ ] A: AppBar notifications bell + unread badge → `/notifications` (reloads on return)
-- [ ] A: "Finish setting up your shop" card (shown when there's no shop OR the catalog is empty) → `/onboarding`; Dismiss (X)
-- [ ] A: KPI cards (`EntranceFx` + `AnimatedCounter`): Products → `/products` · Low stock → `/products` · Unread alerts → `/notifications` · Revenue → `/analytics`
-- [ ] S: Low-stock `InfoBanner` (when lowStock > 0) with a View button → `/products`
-- [ ] A: Quick actions (legacy `Entrance`, kept for the A/B profiling): Analytics · AI Marketing `/marketing` · Promotions · Forecasting `/forecasting/recommendations`
+**Now** `screens/dashboard/` (shell + sections/widgets parts). Order kept: greeting → setup card (dismissible nudge, kept near the top) → KPIs → low-stock banner → quick actions. Notification badge is vermillion (badge theme).
+- [x] S: greeting with the retailer's name · skeleton · error + retry · pull-to-refresh (`AppRefresh`)
+- [x] A: AppBar notifications bell + unread badge → `/notifications` (reloads on return)
+- [x] A: "Finish setting up your shop" card (shown when there's no shop OR the catalog is empty) → `/onboarding`; Dismiss (X)
+- [x] A: KPI cards (`EntranceFx` + `AnimatedCounter`): Products → `/products` · Low stock → `/products` · Unread alerts → `/notifications` · Revenue → `/analytics`
+- [x] S: Low-stock `InfoBanner` (when lowStock > 0) with a View button → `/products`
+- [x] A: Quick actions (legacy `Entrance`, kept for the A/B profiling): Analytics · AI Marketing `/marketing` · Promotions · Forecasting `/forecasting/recommendations`
 
 ### notifications_screen.dart
 - [ ] A: "Unread only" `Switch` filter in the AppBar
@@ -158,19 +159,21 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 ## Analytics & forecasting
 
 ### analytics_screen.dart (559)
-- [ ] F: date range presets (This week / This month / All time) · Day/Week `SegmentedButton`
-- [ ] S: 4 KPIs (Revenue, Orders, Avg order, Items sold) with count-up · sales-trend `LineChart` with `ChartReveal`
-- [ ] A: Vendor performance card → `/analytics/vendors`
-- [ ] S: skeleton · error + Retry · pull-to-refresh
+**Now** `screens/analytics/` (shell + controls/chart/widgets parts). Layout unchanged (already summary-first); chart series/grid from the chart palette.
+- [x] F: date range presets (This week / This month / All time) · Day/Week `SegmentedButton`
+- [x] S: 4 KPIs (Revenue, Orders, Avg order, Items sold) with count-up · sales-trend `LineChart` with `ChartReveal`
+- [x] A: Vendor performance card → `/analytics/vendors`
+- [x] S: skeleton · error + Retry · pull-to-refresh
 
 ### vendor_performance_screen.dart
 - [ ] S: vendors ranked by score with cost/quality/delivery breakdown · skeleton · empty · error · pull-to-refresh
 
 ### product_rollup_screen.dart (570)
-- [ ] S: header (parent name) · 4 total tiles (Units sold, Revenue, Orders, In stock + low-stock/discount counts)
-- [ ] F: Daily/Weekly `SegmentedButton` → reload
-- [ ] S: overall demand `LineChart` · per-variant breakdown bars · live promotions card (only when present)
-- [ ] S: skeleton · error + retry · pull-to-refresh
+**Now** `screens/product_rollup/` (shell 129 + chart/sections/widgets parts). Layout unchanged; chart palette.
+- [x] S: header (parent name) · 4 total tiles (Units sold, Revenue, Orders, In stock + low-stock/discount counts)
+- [x] F: Daily/Weekly `SegmentedButton` → reload
+- [x] S: overall demand `LineChart` · per-variant breakdown bars · live promotions card (only when present)
+- [x] S: skeleton · error + retry · pull-to-refresh
 
 ### product_forecast_screen.dart (801) → `screens/product_forecast/` (shell 215 + parts)
 - [x] S: auto-train when stale/never trained ("Updating forecast…" skeleton) · cached forecast when fresh — unchanged (`_load`/`_train` untouched)
@@ -212,10 +215,11 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 ## Bundles & promotions
 
 ### bundles_list_screen.dart (559)
-- [ ] A: tabs **Bundles** / **AI Suggestions**; `/bundles/suggestions` opens on the Suggestions tab
-- [ ] A: FAB "New bundle" (Bundles tab only) → `/bundles/new` · tap a bundle → `/bundles/:id` (reloads on return)
-- [ ] S: source badge, item summary, `WhyBanner` only for AI bundles that have metadata (`bundleWhy`) · skeleton · empty · error · pull-to-refresh
-- [ ] A (Suggestions): Generate suggestions (`sufficient_data:false` → "not enough history" empty) · Approve (success check, refreshes Bundles tab via GlobalKey) · Reject → D: "Reject suggestion?" confirm
+**Now** `screens/bundles_list/` (shell + active_tab / suggestions_tab parts; `sourceBadge`/`bundleItemsSummary`/`bundleWhy` still exported from the shell). Tab bar sits on a bone strip under the green app bar.
+- [x] A: tabs **Bundles** / **AI Suggestions**; `/bundles/suggestions` opens on the Suggestions tab
+- [x] A: FAB "New bundle" (Bundles tab only) → `/bundles/new` · tap a bundle → `/bundles/:id` (reloads on return)
+- [x] S: source badge, item summary, `WhyBanner` only for AI bundles that have metadata (`bundleWhy`) · skeleton · empty · error · pull-to-refresh
+- [x] A (Suggestions): Generate suggestions (`sufficient_data:false` → "not enough history" empty) · Approve (success check, refreshes Bundles tab via GlobalKey) · Reject → D: "Reject suggestion?" confirm
 
 ### bundle_detail_screen.dart (827) → `screens/bundle_detail/` (shell 305 + parts)
 - [x] F: Bundle name · Bundle price (same helper text) → "Name & price" card · `InfoBanner` (no products) unchanged

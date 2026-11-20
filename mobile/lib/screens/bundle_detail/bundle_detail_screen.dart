@@ -9,7 +9,7 @@ import '../../theme/app_typography.dart';
 import '../../widgets/helpers.dart';
 import '../../widgets/motion.dart';
 import '../../widgets/ui.dart';
-import '../bundles_list_screen.dart' show sourceBadge;
+import '../bundles_list/bundles_list_screen.dart' show sourceBadge;
 
 part 'parts/layout.dart';
 part 'parts/sections.dart';
