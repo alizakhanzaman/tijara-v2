@@ -217,23 +217,25 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [ ] S: source badge, item summary, `WhyBanner` only for AI bundles that have metadata (`bundleWhy`) · skeleton · empty · error · pull-to-refresh
 - [ ] A (Suggestions): Generate suggestions (`sufficient_data:false` → "not enough history" empty) · Approve (success check, refreshes Bundles tab via GlobalKey) · Reject → D: "Reject suggestion?" confirm
 
-### bundle_detail_screen.dart (827)
-- [ ] F: Bundle name · Bundle price (create/edit) · `InfoBanner` hint
-- [ ] A: Add item → `_AddBundleItemSheet` (D: product dropdown excluding already-added items + qty stepper → "Add to bundle")
-- [ ] A: remove item (tooltip "Remove"; hidden on the last item)
-- [ ] A: Save / Create (success check; create pops)
-- [ ] A: Marketing (edit of an active saved bundle only) → `_BundlePromoSheet` (campaign chips + custom, Caption/Image/Both, creative direction, Generate) → `_promoOverlay` loading → `/marketing/content/:id`
-- [ ] A: Deactivate / Reactivate · status row
-- [ ] S: skeleton · load error + retry
+### bundle_detail_screen.dart (827) → `screens/bundle_detail/` (shell 305 + parts)
+- [x] F: Bundle name · Bundle price (same helper text) → "Name & price" card · `InfoBanner` (no products) unchanged
+- [x] A: Add item → "Products in bundle" header **Add** + a full-width **Add product** button (same `_AddBundleItemSheet`)
+- [x] A: remove item (tooltip "Remove"; hidden on the last item) — unchanged
+- [x] A: Save / Create → **sticky bottom bar** (same success check; create pops)
+- [x] A: Marketing (saved bundle) → **sticky bar secondary** → shared `MarketingOptionsSheet` (same presets "Sale / Discount, Combo deal, Festive / Eid, General, Custom…", Caption/Image/Both, creative direction + hint, Generate) → same overlay → `/marketing/content/:id`; the explainer line sits under the form
+- [x] A: Deactivate / Reactivate → bottom "Stop offering this bundle" card · status + source badge → **SummaryHeaderCard** (price, products, customer saving %)
+- [x] S: skeleton · load error + retry
+- NEW (additive): app-bar eyebrow "BUNDLE" + name; summary header with saving %
 
-### promotions_screen.dart (1171)
-- [ ] A: AppBar wand (tooltip "Generate suggestions") → generate (`sufficient_data:false` → empty-state message)
-- [ ] A: FAB "New promotion" → `_ManualPromoSheet` (D): product picker · discount presets + Custom… "Discount % (1–99)" · duration presets + Custom… "Days (1–365)" · live price/end-date preview · Start promotion → success check → Active tab
-- [ ] F: Pending / Active / Handled `SegmentedButton`
-- [ ] A (PENDING): Apply → `_ApplyPromoSheet` (D: 3/7/14/30 + Custom… days, live preview) → `AppHaptics.confirm()` + success check · Dismiss
-- [ ] A (APPLIED): strikethrough price + "X% OFF" + time remaining · Marketing → `_PromoContentSheet` → progress dialog → `/marketing/content/:id` · End → D: "End discount?" → `AppHaptics.revert()`
-- [ ] A (DISMISSED/EXPIRED): Reopen
-- [ ] S: status pill · `WhyBanner` (rationale, only when present) · skeleton · empty per tab · error · pull-to-refresh
+### promotions_screen.dart (1171) → `screens/promotions/` (shell 375 + parts)
+- [x] A: AppBar wand (tooltip "Generate suggestions") — unchanged (spinner via `OnAppBar`)
+- [x] A: FAB "New promotion" → now the screen's one **vermillion** action → `_ManualPromoSheet` (same fields/presets/preview); **Start promotion now pinned** under the scrolling form
+- [x] F: Pending / Active / Handled — unchanged
+- [x] A (PENDING): Apply → `_ApplyPromoSheet` (unchanged) · Dismiss
+- [x] A (APPLIED): price/badge/time · Marketing → shared `MarketingOptionsSheet` (same presets "Sale / Discount, Clearance, Festive / Eid, General, Custom…") → progress → `/marketing/content/:id` · End + confirm + revert haptic
+- [x] A (DISMISSED/EXPIRED): Reopen
+- [x] S: status pill · `WhyBanner` (only when present) · skeleton · empty per tab · error · pull-to-refresh
+- NEW (additive): Pending empty state gets a **Find slow movers** button (same `_generate` as the wand)
 
 ---
 

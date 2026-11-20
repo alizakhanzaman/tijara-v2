@@ -20,3 +20,4 @@ export 'ui/step_progress.dart';
 export 'ui/sticky_action_bar.dart';
 export 'ui/summary_header_card.dart';
 export 'ui/tabbed_detail_scaffold.dart';
+export 'ui/marketing_options_sheet.dart';
