@@ -293,15 +293,15 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [ ] S: skeleton · error
 - [ ] Note: swatch check icon uses `Colors.white` → switch to a contrast-picked colour
 
-### onboarding_wizard_screen.dart (897)
-- [ ] S: 6-page `PageView` + 4-segment progress bar · AppBar Exit
-- [ ] A: Welcome → Get started
-- [ ] Shop step: F: Shop name · Short description · logo picker → Save & continue (create/update + logo upload)
-- [ ] Brand step: accent swatches (`_WizardSwatch`) → Save & continue
-- [ ] Channels step: status rows · Open channel setup → `/channels` (refreshes status on return) · Continue
-- [ ] Product step: F: Product name · Category · SKU · Price · Opening stock → Add product
-- [ ] Done step: completed summary + `InfoBanner` → Go to dashboard
-- [ ] A: Back · Skip on every skippable step · prefill from existing shop/branding
+### onboarding_wizard_screen.dart (897) → `screens/onboarding/` (shell 306 + chrome/steps/swatch parts)
+- [x] S: 6-page `PageView` (unchanged) · progress bar → `StepProgress` "Step N of 4 · title" (active segment vermillion; empty on Welcome, full on Done) · AppBar Exit (via `OnAppBar`)
+- [x] A: Welcome → Get started
+- [x] Shop step: same fields + logo picker → Save & continue
+- [x] Brand step: same swatches → Save & continue (the retailer's own colour — behaviour unchanged; check icon now contrast-picked)
+- [x] Channels step: Open channel setup → `/channels` (refresh on return) · Continue
+- [x] Product step: same 5 fields → Add product
+- [x] Done step: summary + `InfoBanner` → Go to dashboard
+- [x] A: Back · Skip on every content step → now a row **under** the full-width primary button (was squeezed beside it) · prefill unchanged
 
 ---
 

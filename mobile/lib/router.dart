@@ -21,7 +21,7 @@ import 'screens/marketing_history_screen.dart';
 import 'screens/marketing_hub_screen.dart';
 import 'screens/more_screen.dart';
 import 'screens/notifications_screen.dart';
-import 'screens/onboarding_wizard_screen.dart';
+import 'screens/onboarding/onboarding_wizard_screen.dart';
 import 'screens/order_detail_screen.dart';
 import 'screens/orders_list_screen.dart';
 import 'screens/product_detail/product_detail_screen.dart';
