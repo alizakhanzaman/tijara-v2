@@ -200,12 +200,12 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 - [ ] A: Generate content → loading overlay → `pushReplacement('/marketing/content/:id')`
 - [ ] S: no products → empty "Add a product first" → `/products` · skeleton · error
 
-### marketing_content_screen.dart (658)
-- [ ] S: header (product/bundle/promo name, campaign, status)
-- [ ] A: AppBar Delete → D: "Delete content?" → pop(true)
-- [ ] A per image: Download (saves to gallery via `gal`, shows "Saving…") · Instagram Story (native ADD_TO_STORY → `share_plus` fallback) · WhatsApp Status (image + caption share)
-- [ ] A per caption: Edit → D: edit dialog → save (success check) · Copy · Share
-- [ ] S: legacy SVG branch (`MarketingImage`) · error + retry
+### marketing_content_screen.dart (658) → `screens/marketing_content/` (shell 305 + cards/layout/share parts)
+- [x] S: header (name, campaign, status) → **SummaryHeaderCard** (campaign + image/caption counts)
+- [x] A: AppBar Delete → "Delete content?" → pop(true) — unchanged
+- [x] A per image: Download ("Saving…") · Instagram Story · WhatsApp Status — unchanged; when captions also exist → **Images (n)** tab
+- [x] A per caption: Edit (dialog, success check) · Copy · Share — unchanged; buttons now wrap under "Variation N" (no overflow at 1.3× text); when images also exist → **Captions (n)** tab
+- [x] S: only one kind → single list as before · legacy SVG via `MarketingImage` · error + retry
 
 ---
 

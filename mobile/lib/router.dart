@@ -16,7 +16,7 @@ import 'screens/dashboard_screen.dart';
 import 'screens/forgot_password_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/manual_order_screen.dart';
-import 'screens/marketing_content_screen.dart';
+import 'screens/marketing_content/marketing_content_screen.dart';
 import 'screens/marketing_history_screen.dart';
 import 'screens/marketing_hub_screen.dart';
 import 'screens/more_screen.dart';
