@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-
 /// Tijara design system — spacing, radius, elevation and motion tokens.
 ///
 /// Spacing is an 8pt scale (with a 4pt half-step for tight cases). Reference

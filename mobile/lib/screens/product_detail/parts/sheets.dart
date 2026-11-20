@@ -124,7 +124,7 @@ class _AdjustStockSheetState extends State<_AdjustStockSheet> {
           const SizedBox(height: AppSpacing.lg),
           Text(
             'REASON',
-            style: AppTypography.labelSmall.copyWith(color: c.textTertiary),
+            style: AppTypography.eyebrow(color: c.textSecondary),
           ),
           const SizedBox(height: AppSpacing.sm),
           Wrap(

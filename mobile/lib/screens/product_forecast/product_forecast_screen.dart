@@ -8,6 +8,7 @@ import '../../theme/app_dimens.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/helpers.dart';
 import '../../widgets/motion.dart';
+import '../../widgets/brand.dart';
 import '../../widgets/ui.dart';
 
 part 'parts/chart.dart';
@@ -156,10 +157,9 @@ class _ProductForecastScreenState extends State<ProductForecastScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          widget.productName == null
-              ? 'Forecast'
-              : 'Forecast · ${widget.productName}',
+        title: ContextTitle(
+          eyebrow: 'Forecast',
+          title: widget.productName ?? 'Demand forecast',
         ),
         actions: [
           IconButton(

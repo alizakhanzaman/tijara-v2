@@ -77,27 +77,8 @@ extension _ProductEditView on _ProductDetailScreenState {
   }
 
   /// "PRODUCT" eyebrow over the name, so a detail screen always shows context.
-  Widget _contextTitle(String eyebrow, String name) {
-    final fg = AppTheme.appBarFg(context.colors);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          eyebrow.toUpperCase(),
-          style: AppTypography.labelSmall.copyWith(
-            color: fg.withValues(alpha: 0.8),
-          ),
-        ),
-        Text(
-          name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.titleMedium.copyWith(color: fg),
-        ),
-      ],
-    );
-  }
+  Widget _contextTitle(String eyebrow, String name) =>
+      ContextTitle(eyebrow: eyebrow, title: name);
 
   // ── Header ──────────────────────────────────────────────────────────────
 

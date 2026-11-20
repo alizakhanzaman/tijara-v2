@@ -6,6 +6,7 @@ import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
 import '../widgets/helpers.dart';
 import '../widgets/motion.dart';
+import '../widgets/brand.dart';
 import '../widgets/ui.dart';
 
 /// The shared "delete conversation?" confirmation dialog. Used by BOTH the
@@ -118,7 +119,7 @@ class _ConversationDetailScreenState extends State<ConversationDetailScreen> {
         : '${_session!['customer_name'] ?? _session!['platform_identifier'] ?? 'Conversation'}';
     return Scaffold(
       appBar: AppBar(
-        title: Text(title, overflow: TextOverflow.ellipsis),
+        title: ContextTitle(eyebrow: 'Conversation', title: title),
         actions: [
           if (_session != null)
             Center(

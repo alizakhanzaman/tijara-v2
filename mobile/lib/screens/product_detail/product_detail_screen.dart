@@ -12,8 +12,8 @@ import '../../theme/app_dimens.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/helpers.dart';
 import '../../widgets/motion.dart';
+import '../../widgets/brand.dart';
 import '../../widgets/ui.dart';
-import '../../theme/app_theme.dart';
 import '../stock_history_screen.dart';
 
 part 'parts/actions.dart';

@@ -143,10 +143,12 @@ class _OrderRow extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(
-                      money(item['total_amount']),
-                      style: AppTypography.titleMedium.copyWith(
-                        color: c.textPrimary,
+                    Flexible(
+                      child: Text(
+                        money(item['total_amount']),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.numeric(20, color: c.textPrimary),
                       ),
                     ),
                     if (isDraft) ...[

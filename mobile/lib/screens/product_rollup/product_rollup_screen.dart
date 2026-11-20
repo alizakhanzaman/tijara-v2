@@ -7,6 +7,7 @@ import '../../theme/app_dimens.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/helpers.dart';
 import '../../widgets/motion.dart';
+import '../../widgets/brand.dart';
 import '../../widgets/ui.dart';
 
 /// Module 4 × 6 — parent-level VARIANT ROLL-UP. An additive aggregate view over a
@@ -90,7 +91,9 @@ class _ProductRollupScreenState extends State<ProductRollupScreen> {
         widget.productName ??
         'Product';
     return Scaffold(
-      appBar: AppBar(title: Text(name)),
+      appBar: AppBar(
+        title: ContextTitle(eyebrow: 'All variants', title: name),
+      ),
       body: _loading
           ? const _RollupSkeleton()
           : _error != null

@@ -3,11 +3,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../locator.dart';
 import '../../theme/app_colors_x.dart';
-import '../../theme/app_theme.dart';
 import '../../theme/app_dimens.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/helpers.dart';
 import '../../widgets/motion.dart';
+import '../../widgets/brand.dart';
 import '../../widgets/ui.dart';
 import '../vendors_list_screen.dart' show ScoreBadge;
 

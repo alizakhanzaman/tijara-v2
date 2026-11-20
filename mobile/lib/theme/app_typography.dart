@@ -58,7 +58,7 @@ class AppTypography {
   static TextStyle get headlineMedium =>
       _fraunces(size: 21, weight: FontWeight.w600, height: 28, spacing: -0.1);
   static TextStyle get titleLarge =>
-      _inter(size: 18, weight: FontWeight.w700, height: 26, spacing: -0.1);
+      _fraunces(size: 20, weight: FontWeight.w600, height: 26, spacing: -0.1);
 
   // Titles / body / labels — Inter.
   static TextStyle get titleMedium =>

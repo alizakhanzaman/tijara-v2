@@ -5,6 +5,7 @@ import '../theme/app_colors_x.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
 import '../widgets/motion.dart';
+import '../widgets/brand.dart';
 import '../widgets/ui.dart';
 
 class StockHistoryScreen extends StatefulWidget {
@@ -62,7 +63,10 @@ class _StockHistoryScreenState extends State<StockHistoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Stock history', overflow: TextOverflow.ellipsis),
+        title: ContextTitle(
+          eyebrow: 'Stock history',
+          title: widget.productName.isEmpty ? 'Product' : widget.productName,
+        ),
       ),
       body: _loading
           ? const SkeletonList(itemCount: 8)

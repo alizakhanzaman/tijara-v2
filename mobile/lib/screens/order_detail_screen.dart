@@ -6,6 +6,7 @@ import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
 import '../widgets/helpers.dart';
 import '../widgets/motion.dart';
+import '../widgets/brand.dart';
 import '../widgets/ui.dart';
 
 /// Module 5 — order/draft detail: line items, status, origin platform.
@@ -56,7 +57,13 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
     final d = _data;
     final items = (d?['items'] as List?) ?? const [];
     return Scaffold(
-      appBar: AppBar(title: Text(widget.isDraft ? 'Draft order' : 'Order')),
+      appBar: AppBar(
+        title: ContextTitle(
+          eyebrow: widget.isDraft ? 'Draft order' : 'Order',
+          title:
+              '#${widget.id.length > 8 ? widget.id.substring(0, 8).toUpperCase() : widget.id.toUpperCase()}',
+        ),
+      ),
       body: _loading
           ? const _OrderSkeleton()
           : _error != null
@@ -144,10 +151,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(
-            'TOTAL',
-            style: AppTypography.labelSmall.copyWith(color: c.textTertiary),
-          ),
+          Text('TOTAL', style: AppTypography.eyebrow(color: c.textSecondary)),
           const SizedBox(height: 2),
           AnimatedCounter(
             value: num.tryParse('${d?['total_amount'] ?? ''}') ?? 0,
@@ -187,7 +191,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           ),
           Text(
             money(it['line_total']),
-            style: AppTypography.titleSmall.copyWith(color: c.textPrimary),
+            style: AppTypography.numeric(20, color: c.textPrimary),
           ),
         ],
       ),
@@ -210,7 +214,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             width: 90,
             child: Text(
               k,
-              style: AppTypography.bodySmall.copyWith(color: c.textTertiary),
+              style: AppTypography.eyebrow(color: c.textSecondary, size: 10),
             ),
           ),
           Expanded(

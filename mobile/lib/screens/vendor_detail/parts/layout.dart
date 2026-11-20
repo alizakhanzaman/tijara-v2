@@ -47,28 +47,10 @@ extension _VendorLayout on _VendorDetailScreenState {
   );
 
   Widget _editView() {
-    final fg = AppTheme.appBarFg(context.colors);
     final name = _name.text.trim().isEmpty ? 'Vendor' : _name.text.trim();
     return TabbedDetailScaffold(
       appBar: AppBar(
-        title: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'VENDOR',
-              style: AppTypography.labelSmall.copyWith(
-                color: fg.withValues(alpha: 0.8),
-              ),
-            ),
-            Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.titleMedium.copyWith(color: fg),
-            ),
-          ],
-        ),
+        title: ContextTitle(eyebrow: 'Vendor', title: name),
       ),
       header: _header(name),
       tabs: [

@@ -4,26 +4,8 @@ part of '../bundle_detail_screen.dart';
 extension _BundleLayout on _BundleDetailScreenState {
   Widget _appBarTitle() {
     if (_isCreate) return const Text('New bundle');
-    final fg = AppTheme.appBarFg(context.colors);
     final name = _name.text.trim().isEmpty ? 'Bundle' : _name.text.trim();
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'BUNDLE',
-          style: AppTypography.labelSmall.copyWith(
-            color: fg.withValues(alpha: 0.8),
-          ),
-        ),
-        Text(
-          name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.titleMedium.copyWith(color: fg),
-        ),
-      ],
-    );
+    return ContextTitle(eyebrow: 'Bundle', title: name);
   }
 
   /// Save / Create pinned at the bottom; Marketing beside it on a saved bundle.

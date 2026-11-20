@@ -13,7 +13,7 @@ extension _ProductEditTabs on _ProductDetailScreenState {
           children: [
             Text(
               'IN STOCK',
-              style: AppTypography.labelSmall.copyWith(color: c.textTertiary),
+              style: AppTypography.eyebrow(color: c.textSecondary),
             ),
             const SizedBox(height: 2),
             Text(
