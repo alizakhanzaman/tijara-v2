@@ -16,7 +16,7 @@ class AppCard extends StatelessWidget {
     this.onTap,
     this.color,
     this.borderColor,
-    this.radius = AppRadius.lg,
+    this.radius = 20,
     this.elevated = true,
     this.accentEdge,
   });

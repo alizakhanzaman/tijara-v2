@@ -32,21 +32,27 @@ class SectionHeader extends StatelessWidget {
       padding: padding,
       child: Row(
         children: [
+          // Small-caps tracked label (MOYA): structure without heavy headers.
           Expanded(
             child: Text(
               title.toUpperCase(),
-              style: AppTypography.labelMedium.copyWith(
-                color: c.textTertiary,
-                letterSpacing: 0.8,
-              ),
+              style: AppTypography.eyebrow(color: c.textSecondary),
             ),
           ),
           if (actionLabel != null && onAction != null)
-            GestureDetector(
-              onTap: onAction,
+            TextButton(
+              onPressed: onAction,
+              style: TextButton.styleFrom(
+                minimumSize: const Size(48, 36),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                tapTargetSize: MaterialTapTargetSize.padded,
+              ),
               child: Text(
-                actionLabel!,
-                style: AppTypography.labelMedium.copyWith(color: c.brand),
+                actionLabel!.toUpperCase(),
+                style: AppTypography.eyebrow(color: c.brand).copyWith(
+                  decoration: TextDecoration.underline,
+                  decorationColor: c.brand,
+                ),
               ),
             ),
         ],

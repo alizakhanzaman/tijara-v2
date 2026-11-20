@@ -79,6 +79,7 @@ Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions 
 ## Catalog tab
 
 ### products_list_screen.dart
+**Brand pass:** product cards = 84px soft image well (photo, or crate/bag line-art placeholder for no-photo products), name, SKU, price in Fraunces (discounted price + strikethrough original), stock pill (vermillion "Low stock · N" chip when low, "N variants" on a parent), and a round green action button that opens the product (same as tapping the card). Branded title + pill search.
 **Now** `screens/products_list/` (shell + widgets part). Restyle only.
 - [x] F: search by name (debounced reload) · category filter pills ("All" + each category)
 - [x] A: FAB "New product" → `/products/new` (reloads on return)
@@ -344,6 +345,13 @@ Save settings → **sticky bottom bar**.
 - [x] A: Back · Skip on every content step → now a row **under** the full-width primary button (was squeezed beside it) · prefill unchanged
 
 ---
+
+## Brand pass (step 5) — shared changes
+- **Empty states:** every `EmptyState` now shows a brand line-art illustration (crate, parcel, AI chat, chart, ledger, bag, shopfront: picked from the icon each screen already passes) on a soft circle, a Fraunces title, the same message and the same next-step button (now pill-shaped). No call site changed.
+- **Section headers:** `SectionHeader` is now a small-caps tracked label; its action renders as an underlined "VIEW ALL"-style link with a ≥48dp target (same callbacks).
+- **Cards:** radius 20, warm umber shadows (never grey/black). **Inputs/buttons:** tinted pills (label inside the pill).
+- **Celebration:** the order-confirmed card is bottle green with jaali, the animation on a bone disc, the message in Fraunces and the Tarazu-T mark (same trigger, timing, haptic and reduce-motion fallback).
+- **Charts:** 3px round-capped lines on the chart palette; roll-up variant bars are rounded pills.
 
 ## Cross-cutting (must survive)
 Verified by counting each pattern in `lib/screens` on `main` vs this branch: AppRefresh 21/21, Slidable 2/2, Entrance 23/23, EntranceFx 1/1, ChartReveal 2/2, AnimatedCounter 6/6, showSuccessCheck 18/18, showOrderCelebration 1/1, AppHaptics 3/3, SkeletonList 13/13, Skeleton 92/92, ErrorStateView 29/29, EmptyState 17/17, WhyBanner 4/4, confirmDeleteConversationDialog 3/3, showDialog 14/14, showModalBottomSheet 14/14, service calls 117/117, context.push 35/35, context.go 13/13, context.pop 6/6, FadeTransition 0/0. (showErrorSnack 103→102: the duplicated "Enter a campaign type" check now lives once in the shared `MarketingOptionsSheet`.)

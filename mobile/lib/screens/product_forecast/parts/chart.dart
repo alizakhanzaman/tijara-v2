@@ -144,7 +144,8 @@ extension _ForecastChart on _ProductForecastScreenState {
                       curveSmoothness: 0.2,
                       preventCurveOverShooting: true,
                       color: c.chartPrimary,
-                      barWidth: 2.5,
+                      barWidth: 3,
+                      isStrokeCapRound: true,
                       dotData: FlDotData(
                         show: hist.length <= 16,
                         getDotPainter: (s, p, b, i) => FlDotCirclePainter(
@@ -172,7 +173,8 @@ extension _ForecastChart on _ProductForecastScreenState {
                       curveSmoothness: 0.2,
                       preventCurveOverShooting: true,
                       color: c.chartHighlight,
-                      barWidth: 2.5,
+                      barWidth: 3,
+                      isStrokeCapRound: true,
                       dashArray: const [6, 4],
                       dotData: FlDotData(
                         show: true,

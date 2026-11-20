@@ -141,7 +141,8 @@ extension _AnalyticsChart on _AnalyticsScreenState {
                     curveSmoothness: 0.25,
                     preventCurveOverShooting: true,
                     color: c.chartPrimary,
-                    barWidth: 2.5,
+                    barWidth: 3,
+                    isStrokeCapRound: true,
                     dotData: FlDotData(
                       show: true,
                       getDotPainter: (spot, percent, bar, index) {

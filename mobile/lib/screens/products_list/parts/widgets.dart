@@ -39,6 +39,9 @@ class _CategoryChip extends StatelessWidget {
   }
 }
 
+/// Product card ("Modern Bazaar" / MOYA): a soft image well, the name, SKU,
+/// the price in the display face, a stock / variants pill and a round green
+/// action button. Same data and the same tap as before.
 class _ProductRow extends StatelessWidget {
   const _ProductRow({
     required this.product,
@@ -63,9 +66,24 @@ class _ProductRow extends StatelessWidget {
         ? ''
         : (pct % 1 == 0 ? '${pct.toInt()}%' : '$pct%');
     final imageUrl = p['image_url']?.toString();
+    final priceStyle = AppTypography.numeric(20, color: c.textPrimary);
+
+    Widget stockPill() {
+      if (isVariantParent) {
+        return StatusPill(
+          '$variantCount variant${variantCount == 1 ? '' : 's'}',
+          tone: PillTone.brand,
+          dot: false,
+          dense: true,
+        );
+      }
+      return isLow
+          ? _LowStockChip(qty: qty)
+          : StatusPill('$qty in stock', tone: PillTone.success, dense: true);
+    }
 
     return AppCard(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.sm),
       onTap: onTap,
       child: Row(
         children: [
@@ -75,145 +93,165 @@ class _ProductRow extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  p['product_name']?.toString() ?? '—',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.titleSmall.copyWith(
-                    color: c.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        'SKU ${p['sku']}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.labelSmall.copyWith(
-                          color: c.textTertiary,
-                        ),
-                      ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    p['product_name']?.toString() ?? '—',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.titleSmall.copyWith(
+                      color: c.textPrimary,
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    if (isVariantParent)
-                      Text(
-                        '$variantCount option${variantCount == 1 ? '' : 's'}',
-                        style: AppTypography.titleSmall.copyWith(
-                          color: c.textPrimary,
+                  ),
+                  Text(
+                    'SKU ${p['sku']}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelSmall.copyWith(
+                      color: c.textTertiary,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.end,
+                    spacing: AppSpacing.sm,
+                    children: [
+                      if (isVariantParent)
+                        Text(
+                          '$variantCount option${variantCount == 1 ? '' : 's'}',
+                          style: priceStyle,
+                        )
+                      else if (hasDiscount) ...[
+                        Text(money(p['discounted_price']), style: priceStyle),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 2),
+                          child: Text(
+                            money(p['price']),
+                            style: AppTypography.bodySmall.copyWith(
+                              color: c.textTertiary,
+                              decoration: TextDecoration.lineThrough,
+                            ),
+                          ),
                         ),
-                      )
-                    else if (hasDiscount) ...[
-                      Text(
-                        money(p['price']),
-                        style: AppTypography.bodySmall.copyWith(
-                          color: c.textTertiary,
-                          decoration: TextDecoration.lineThrough,
+                      ] else
+                        Text(money(p['price']), style: priceStyle),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Wrap(
+                    spacing: AppSpacing.xs,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      stockPill(),
+                      if (!isVariantParent && hasDiscount)
+                        StatusPill(
+                          '🏷 $pctLabel OFF',
+                          tone: PillTone.brand,
+                          dot: false,
+                          dense: true,
                         ),
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        money(p['discounted_price']),
-                        style: AppTypography.titleSmall.copyWith(
-                          color: c.textPrimary,
-                        ),
-                      ),
-                    ] else
-                      Text(
-                        money(p['price']),
-                        style: AppTypography.titleSmall.copyWith(
-                          color: c.textPrimary,
-                        ),
-                      ),
-                  ],
-                ),
-                if (!isVariantParent && hasDiscount) ...[
-                  const SizedBox(height: 5),
-                  StatusPill(
-                    '🏷 $pctLabel OFF',
-                    tone: PillTone.brand,
-                    dot: false,
-                    dense: true,
+                    ],
                   ),
                 ],
-              ],
+              ),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
-          isVariantParent
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    StatusPill(
-                      '$variantCount',
-                      tone: PillTone.brand,
-                      dot: false,
-                      dense: true,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'variants',
-                      style: AppTypography.labelSmall.copyWith(
-                        color: c.textTertiary,
-                        fontSize: 10,
-                      ),
-                    ),
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    StatusPill(
-                      '$qty',
-                      tone: isLow ? PillTone.danger : PillTone.success,
-                      dense: true,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      isLow ? 'Low stock' : 'in stock',
-                      style: AppTypography.labelSmall.copyWith(
-                        color: isLow ? c.danger : c.textTertiary,
-                        fontSize: 10,
-                      ),
-                    ),
-                  ],
+          // Round green action (MOYA's "+"): opens the product, like the card.
+          ExcludeSemantics(
+            child: Material(
+              color: c.brand,
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: onTap,
+                child: SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 20,
+                    color: c.onBrand,
+                  ),
                 ),
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.xs),
         ],
       ),
     );
   }
 }
 
-/// Product thumbnail — the real photo when present, else a category-tinted icon.
+/// The one vermillion highlight on a low-stock product.
+class _LowStockChip extends StatelessWidget {
+  const _LowStockChip({required this.qty});
+  final int qty;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: c.accentSurface,
+        borderRadius: AppRadius.pillAll,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.warning_amber_rounded, size: 13, color: c.accent),
+          const SizedBox(width: 4),
+          Text(
+            'Low stock · $qty',
+            style: AppTypography.labelSmall.copyWith(color: c.onAccentSurface),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Image well: the real photo on a soft bone tile, or a line-art placeholder
+/// (a bag for clothing/apparel, a crate of goods otherwise) — never a grey box.
 class _ProductThumb extends StatelessWidget {
   const _ProductThumb({this.imageUrl, this.category});
   final String? imageUrl;
   final String? category;
 
+  BrandArtKind get _placeholder {
+    final cat = (category ?? '').toLowerCase();
+    const soft = ['cloth', 'apparel', 'fashion', 'wear', 'shoe', 'cosmetic'];
+    return soft.any(cat.contains) ? BrandArtKind.bagParcel : BrandArtKind.crate;
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final url = imageUrl?.trim() ?? '';
+    final placeholder = Padding(
+      padding: const EdgeInsets.all(16),
+      child: BrandArt(_placeholder),
+    );
     return Container(
-      width: 48,
-      height: 48,
+      width: 84,
+      height: 84,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: c.brandSurface,
-        borderRadius: AppRadius.mdAll,
+        color: c.surfaceMuted,
+        borderRadius: AppRadius.lgAll,
       ),
       child: url.isNotEmpty
           ? Image.network(
               AppConfig.absoluteUrl(url),
               fit: BoxFit.cover,
-              errorBuilder: (_, _, _) =>
-                  Icon(Icons.inventory_2_outlined, color: c.brand, size: 22),
+              errorBuilder: (_, _, _) => placeholder,
             )
-          : Icon(Icons.inventory_2_outlined, color: c.brand, size: 22),
+          : placeholder,
     );
   }
 }

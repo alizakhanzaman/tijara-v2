@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-import 'app_colors.dart';
 
 /// Tijara design system — spacing, radius, elevation and motion tokens.
 ///
@@ -56,17 +55,20 @@ class AppRadius {
 
 /// Soft, layered shadows — light-touch depth rather than heavy Material
 /// elevation. level1 = cards, level2 = raised/hover, level3 = sheets/modals.
+/// Tinted WARM (an umber, like shade on a ledger page), never grey/black.
 class AppElevation {
   AppElevation._();
 
+  static const Color _warm = Color(0xFF5A4326);
+
   static List<BoxShadow> get level1 => [
     BoxShadow(
-      color: AppColors.shadow.withValues(alpha: 0.05),
-      blurRadius: 10,
-      offset: const Offset(0, 2),
+      color: _warm.withValues(alpha: 0.08),
+      blurRadius: 18,
+      offset: const Offset(0, 6),
     ),
     BoxShadow(
-      color: AppColors.shadow.withValues(alpha: 0.03),
+      color: _warm.withValues(alpha: 0.04),
       blurRadius: 2,
       offset: const Offset(0, 1),
     ),
@@ -74,7 +76,7 @@ class AppElevation {
 
   static List<BoxShadow> get level2 => [
     BoxShadow(
-      color: AppColors.shadow.withValues(alpha: 0.10),
+      color: _warm.withValues(alpha: 0.12),
       blurRadius: 18,
       offset: const Offset(0, 6),
     ),
@@ -82,7 +84,7 @@ class AppElevation {
 
   static List<BoxShadow> get level3 => [
     BoxShadow(
-      color: AppColors.shadow.withValues(alpha: 0.16),
+      color: _warm.withValues(alpha: 0.18),
       blurRadius: 32,
       offset: const Offset(0, 12),
     ),

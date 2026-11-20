@@ -5,6 +5,8 @@ import 'package:lottie/lottie.dart';
 
 import '../../core/haptics.dart';
 import '../../theme/app_colors_x.dart';
+import '../brand/brand_decor.dart';
+import '../brand/tijara_mark.dart';
 import '../../theme/app_dimens.dart';
 import '../../theme/app_typography.dart';
 import 'success_check.dart';
@@ -136,59 +138,77 @@ class _CelebrationOverlayState extends State<_CelebrationOverlay>
           onEnd: () {
             if (_opacity == 0) widget.onDismiss();
           },
+          // Brand card: bottle green + jaali, the animation on a bone disc,
+          // the message in the display face and the Tarazu-T mark.
           child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.xl,
-              vertical: AppSpacing.xl,
-            ),
-            constraints: const BoxConstraints(minWidth: 160, maxWidth: 280),
+            constraints: const BoxConstraints(minWidth: 180, maxWidth: 290),
             decoration: BoxDecoration(
-              color: c.surface,
               borderRadius: AppRadius.xlAll,
               boxShadow: AppElevation.level3,
-              border: Border.all(color: c.border),
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  width: 168,
-                  height: 168,
-                  child: Lottie.asset(
-                    kOrderConfirmedLottie,
-                    controller: _c,
-                    repeat: false,
-                    fit: BoxFit.contain,
-                    onLoaded: (composition) {
-                      if (!mounted) return;
-                      // Compress into the cap (full animation, faster) so it
-                      // feels snappy rather than lingering; short assets keep
-                      // their natural speed.
-                      final natural = composition.duration;
-                      _c
-                        ..duration = natural < kMaxCelebrationPlayback
-                            ? natural
-                            : kMaxCelebrationPlayback
-                        ..forward();
-                    },
-                    // No asset bundled yet → degrade to the drawn checkmark.
-                    errorBuilder: (_, _, _) {
-                      _scheduleFallbackDismiss();
-                      return const Center(child: SuccessCheck(size: 72));
-                    },
-                  ),
-                ),
-                if (widget.message != null) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    widget.message!,
-                    textAlign: TextAlign.center,
-                    style: AppTypography.titleSmall.copyWith(
-                      color: c.textPrimary,
+            child: JaaliBackground(
+              color: c.isDark ? c.brandSurface : c.brand,
+              borderRadius: AppRadius.xlAll,
+              cell: 34,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFF5F0E6),
+                        shape: BoxShape.circle,
+                      ),
+                      padding: const EdgeInsets.all(AppSpacing.sm),
+                      child: SizedBox(
+                        width: 168,
+                        height: 168,
+                        child: Lottie.asset(
+                          kOrderConfirmedLottie,
+                          controller: _c,
+                          repeat: false,
+                          fit: BoxFit.contain,
+                          onLoaded: (composition) {
+                            if (!mounted) return;
+                            // Compress into the cap (full animation, faster) so it
+                            // feels snappy rather than lingering; short assets keep
+                            // their natural speed.
+                            final natural = composition.duration;
+                            _c
+                              ..duration = natural < kMaxCelebrationPlayback
+                                  ? natural
+                                  : kMaxCelebrationPlayback
+                              ..forward();
+                          },
+                          // No asset bundled yet → degrade to the drawn checkmark.
+                          errorBuilder: (_, _, _) {
+                            _scheduleFallbackDismiss();
+                            return const Center(child: SuccessCheck(size: 72));
+                          },
+                        ),
+                      ),
                     ),
-                  ),
-                ],
-              ],
+                    if (widget.message != null) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      Text(
+                        widget.message!,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.display(
+                          22,
+                          color: const Color(0xFFF5F0E6),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacing.md),
+                    const TijaraMark(
+                      size: 26,
+                      color: Color(0xFFF5F0E6),
+                      accent: Color(0xFFF08A72),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),

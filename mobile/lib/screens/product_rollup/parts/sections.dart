@@ -153,12 +153,12 @@ extension _RollupSections on _ProductRollupScreenState {
         ),
         const SizedBox(height: 6),
         ClipRRect(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: AppRadius.pillAll,
           child: LinearProgressIndicator(
             value: frac == 0 ? null : frac,
-            minHeight: 6,
+            minHeight: 9,
             backgroundColor: c.surfaceMuted,
-            color: c.brand,
+            color: c.chartPrimary,
             // A zero-units variant shows an empty track (indeterminate off).
             valueColor: frac == 0
                 ? AlwaysStoppedAnimation(c.surfaceMuted)

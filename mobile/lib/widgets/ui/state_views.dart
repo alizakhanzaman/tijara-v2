@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 import '../../theme/app_colors_x.dart';
 import '../../theme/app_dimens.dart';
 import '../../theme/app_typography.dart';
+import '../brand/brand_decor.dart';
 import '../helpers.dart';
 
-/// A first-class empty state: soft icon medallion + title + message + optional
-/// action. Use for every list that can be empty (no products, no orders, no
-/// notifications, no bundles…). Scrollable so it still works inside a
-/// [RefreshIndicator].
+/// A first-class empty state: a brand line-art illustration (picked from the
+/// [icon] the screen already passes, or [art]) on a soft medallion, a friendly
+/// title + message, and the next-step button. Scrollable so it still works
+/// inside a [RefreshIndicator].
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
@@ -18,7 +19,37 @@ class EmptyState extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.scrollable = true,
+    this.art,
   });
+
+  /// Explicit illustration; null = chosen from [icon] (see [_artFor]).
+  final BrandArtKind? art;
+
+  /// Line art for the icons the screens already use, so every empty list gets
+  /// an illustration without touching each call site.
+  static BrandArtKind _artFor(IconData icon) {
+    if (icon == Icons.inventory_2_outlined) return BrandArtKind.crate;
+    if (icon == Icons.receipt_long_outlined ||
+        icon == Icons.local_shipping_outlined) {
+      return BrandArtKind.parcel;
+    }
+    if (icon == Icons.forum_outlined ||
+        icon == Icons.chat_bubble_outline_rounded ||
+        icon == Icons.auto_awesome_outlined) {
+      return BrandArtKind.aiChat;
+    }
+    if (icon == Icons.insights_outlined || icon == Icons.leaderboard_outlined) {
+      return BrandArtKind.chart;
+    }
+    if (icon == Icons.history_rounded ||
+        icon == Icons.notifications_none_rounded) {
+      return BrandArtKind.ledger;
+    }
+    if (icon == Icons.widgets_outlined || icon == Icons.local_offer_outlined) {
+      return BrandArtKind.bagParcel;
+    }
+    return BrandArtKind.shopfront;
+  }
 
   final IconData icon;
   final String title;
@@ -37,19 +68,20 @@ class EmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 76,
-              height: 76,
+              width: 132,
+              height: 132,
               decoration: BoxDecoration(
                 color: c.brandSurface,
-                borderRadius: BorderRadius.circular(22),
+                shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 34, color: c.brand),
+              padding: const EdgeInsets.all(30),
+              child: BrandArt(art ?? _artFor(icon)),
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: AppTypography.titleLarge.copyWith(color: c.textPrimary),
+              style: AppTypography.display(24, color: c.textPrimary),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
