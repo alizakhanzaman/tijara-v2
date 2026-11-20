@@ -8,6 +8,7 @@ import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
 import '../widgets/helpers.dart';
 import '../widgets/motion.dart';
+import '../widgets/brand.dart';
 import '../widgets/ui.dart';
 import 'conversation_detail_screen.dart' show confirmDeleteConversationDialog;
 
@@ -68,7 +69,7 @@ class _ConversationsListScreenState extends State<ConversationsListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Conversations')),
+      appBar: AppBar(title: const BrandedTitle('Conversations')),
       body: _loading
           ? const SkeletonList(itemCount: 7)
           : _error != null

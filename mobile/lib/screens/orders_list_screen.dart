@@ -7,6 +7,7 @@ import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
 import '../widgets/helpers.dart';
 import '../widgets/motion.dart';
+import '../widgets/brand.dart';
 import '../widgets/ui.dart';
 import 'conversations_list_screen.dart' show PlatformAvatar;
 
@@ -61,7 +62,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Orders'),
+        title: const BrandedTitle('Orders'),
         actions: [
           IconButton(
             tooltip: 'New manual order',

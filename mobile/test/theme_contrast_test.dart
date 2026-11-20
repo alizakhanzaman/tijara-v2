@@ -37,6 +37,8 @@ List<_Pair> _pairs(AppColorsX c) => [
   _Pair('brand / surface', c.brand, c.surface, _text),
   _Pair('onBrand / brand (primary button)', c.onBrand, c.brand, _text),
   _Pair('appBarFg / appBarBg', AppTheme.appBarFg(c), AppTheme.appBarBg(c), _text),
+  _Pair('nav label (selected) / nav bar', AppTheme.navInk, AppTheme.navBg(c), _text),
+  _Pair('nav label (unselected 72%) / nav bar', Color.alphaBlend(AppTheme.navInk.withValues(alpha: .72), AppTheme.navBg(c)), AppTheme.navBg(c), _text),
   _Pair('onBrandSurface / brandSurface', c.onBrandSurface, c.brandSurface, _text),
   _Pair('onAccent / accent (accent button)', c.onAccent, c.accent, _text),
   _Pair('accent / background (highlight)', c.accent, c.background, _large),

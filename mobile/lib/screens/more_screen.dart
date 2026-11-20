@@ -6,6 +6,7 @@ import '../theme/app_colors_x.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
 import '../widgets/motion.dart';
+import '../widgets/brand.dart';
 import '../widgets/ui.dart';
 
 /// The "More" tab — a grouped index of the secondary destinations that don't
@@ -17,7 +18,7 @@ class MoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Scaffold(
-      appBar: AppBar(title: const Text('More')),
+      appBar: AppBar(title: const BrandedTitle('More')),
       body: ListView(
         padding: AppSpacing.screen,
         children: [

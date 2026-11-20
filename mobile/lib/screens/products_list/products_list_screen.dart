@@ -8,6 +8,7 @@ import '../../theme/app_dimens.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/helpers.dart';
 import '../../widgets/motion.dart';
+import '../../widgets/brand.dart';
 import '../../widgets/ui.dart';
 
 part 'parts/widgets.dart';
@@ -81,7 +82,7 @@ class _ProductsListScreenState extends State<ProductsListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Products')),
+      appBar: AppBar(title: const BrandedTitle('Products')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
           await context.push('/products/new');

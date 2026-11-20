@@ -95,8 +95,15 @@ class AppTheme {
 
   /// App-bar background / foreground for a palette — shared with [OnAppBar] so
   /// widgets placed in the bar (spinners, text buttons, switches) match it.
-  static Color appBarBg(AppColorsX c) => c.isDark ? c.brandSurface : c.brand;
-  static Color appBarFg(AppColorsX c) => c.isDark ? c.textPrimary : c.onBrand;
+  /// "Modern Bazaar": detail screens get a clean BONE bar (the green lives in
+  /// heroes, the bottom nav and primary actions instead of heavy bars).
+  static Color appBarBg(AppColorsX c) => c.background;
+  static Color appBarFg(AppColorsX c) => c.textPrimary;
+
+  /// Dark bottle-green bottom navigation (MOYA's grounding dark bar).
+  static Color navBg(AppColorsX c) =>
+      c.isDark ? c.brandSurface : const Color(0xFF00452F);
+  static const Color navInk = Color(0xFFF5F0E6);
 
   static ThemeData _build({
     required Brightness brightness,
@@ -130,21 +137,29 @@ class AppTheme {
       dividerColor: c.divider,
       extensions: [c],
 
-      // Bottle-green app bar (the brand's 30%). Dark mode uses the deep green
-      // container instead of the bright brand so the chrome doesn't glare.
+      // Clean bone app bar; the back button is a soft green circle chip
+      // (see actionIconTheme) — the plant reference.
       appBarTheme: AppBarTheme(
         backgroundColor: appBarBg(c),
         surfaceTintColor: Colors.transparent,
         foregroundColor: appBarFg(c),
         elevation: 0,
-        scrolledUnderElevation: 0,
+        scrolledUnderElevation: 0.6,
+        shadowColor: c.shadow.withValues(alpha: 0.2),
         centerTitle: false,
-        systemOverlayStyle: SystemUiOverlayStyle.light,
+        systemOverlayStyle: c.isDark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
         titleTextStyle: AppTypography.headlineMedium.copyWith(
           color: appBarFg(c),
         ),
-        iconTheme: IconThemeData(color: appBarFg(c)),
-        actionsIconTheme: IconThemeData(color: appBarFg(c)),
+        iconTheme: IconThemeData(color: c.brand),
+        actionsIconTheme: IconThemeData(color: c.brand),
+      ),
+
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (context) => _BackChipIcon(c: c),
+        closeButtonIconBuilder: (context) => _BackChipIcon(c: c, close: true),
       ),
 
       badgeTheme: BadgeThemeData(
@@ -320,21 +335,25 @@ class AppTheme {
       ),
 
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: c.surface,
+        backgroundColor: navBg(c),
         surfaceTintColor: Colors.transparent,
-        indicatorColor: c.brandSurface,
+        indicatorColor: navInk.withValues(alpha: 0.16),
         shadowColor: c.shadow,
         elevation: 0,
-        height: 66,
+        height: 68,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.resolveWith(
           (s) => IconThemeData(
-            color: s.contains(WidgetState.selected) ? c.brand : c.textSecondary,
+            color: s.contains(WidgetState.selected)
+                ? navInk
+                : navInk.withValues(alpha: 0.72),
           ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => AppTypography.labelSmall.copyWith(
-            color: s.contains(WidgetState.selected) ? c.brand : c.textSecondary,
+            color: s.contains(WidgetState.selected)
+                ? navInk
+                : navInk.withValues(alpha: 0.72),
             fontWeight: s.contains(WidgetState.selected)
                 ? FontWeight.w700
                 : FontWeight.w600,
@@ -357,4 +376,24 @@ class AppTheme {
       highlightColor: c.brand.withValues(alpha: 0.04),
     );
   }
+}
+
+/// The back/close button drawn as a soft green circle chip (≥ 40dp visual,
+/// inside the 48dp IconButton target).
+class _BackChipIcon extends StatelessWidget {
+  const _BackChipIcon({required this.c, this.close = false});
+  final AppColorsX c;
+  final bool close;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 38,
+    height: 38,
+    decoration: BoxDecoration(color: c.brandSurface, shape: BoxShape.circle),
+    child: Icon(
+      close ? Icons.close_rounded : Icons.arrow_back_ios_new_rounded,
+      size: 17,
+      color: c.isDark ? c.onBrandSurface : c.brand,
+    ),
+  );
 }

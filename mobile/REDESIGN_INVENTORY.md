@@ -9,6 +9,7 @@ Legend: **A** = action · **F** = field (validation) · **D** = dialog/sheet · 
 ## Shell & navigation
 
 ### app_shell.dart (bottom nav)
+**Brand pass:** dark bottle-green bar, bone icons + labels, soft bone pill on the selected tab. Same 5 tabs, same order. Main tabs (Catalog, Orders, Chats, More) show a branded title (Tarazu-T mark + name); detail screens use a bone app bar whose back button is a soft green circle chip (theme `actionIconTheme`).
 Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.
 - [x] A: 5 tabs in this order: Home `/dashboard` · Catalog `/products` · Orders `/orders` · Chats `/conversations` · More `/more`
 - [x] A: tapping the active tab returns that tab to its root (`goBranch(initialLocation: true)`)
@@ -57,13 +58,15 @@ Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions 
 ## Home tab
 
 ### dashboard_screen.dart
-**Now** `screens/dashboard/` (shell + sections/widgets parts). Order kept: greeting → setup card (dismissible nudge, kept near the top) → KPIs → low-stock banner → quick actions. Notification badge is vermillion (badge theme).
-- [x] S: greeting with the retailer's name · skeleton · error + retry · pull-to-refresh (`AppRefresh`)
-- [x] A: AppBar notifications bell + unread badge → `/notifications` (reloads on return)
-- [x] A: "Finish setting up your shop" card (shown when there's no shop OR the catalog is empty) → `/onboarding`; Dismiss (X)
-- [x] A: KPI cards (`EntranceFx` + `AnimatedCounter`): Products → `/products` · Low stock → `/products` · Unread alerts → `/notifications` · Revenue → `/analytics`
-- [x] S: Low-stock `InfoBanner` (when lowStock > 0) with a View button → `/products`
-- [x] A: Quick actions (legacy `Entrance`, kept for the A/B profiling): Analytics · AI Marketing `/marketing` · Promotions · Forecasting `/forecasting/recommendations`
+**Brand pass:** no app bar; a green jaali **hero** (logo, notifications chip, time-of-day eyebrow, "Assalam-o-Alaikum, {first name}", shop name · weekday) ending in an awning edge.
+- [x] S: greeting (now the hero) · skeleton · error + retry · pull-to-refresh (`AppRefresh`)
+- [x] A: notifications bell + unread badge (vermillion) → `/notifications` (reloads on return) — now a round chip in the hero
+- [x] A: "Finish setting up your shop" card (same condition) → `/onboarding`; Dismiss (X)
+- [x] A: KPI cards (`EntranceFx` + `AnimatedCounter`, big Fraunces figures, small-caps labels): **TOTAL SALES** (wide, revenue + order count) → `/analytics` · PRODUCTS → `/products` · LOW STOCK (vermillion when > 0) → `/products` · UNREAD → `/notifications`
+- [x] S: Low-stock `InfoBanner` (when lowStock > 0) with View → `/products`
+- [x] A: Quick actions (legacy `Entrance`, kept for the A/B) → now **circular line-art tiles**: Analytics · AI Marketing `/marketing` · Promotions · Forecasting `/forecasting/recommendations`
+- NEW (additive): "QUICK ACTIONS · VIEW ALL" → More tab; **TODAY'S AI INSIGHT** card = the top existing restocking recommendation (qty, product, timing, AI justification) → `/forecasting/recommendations`; hidden when there is none (read-only `listRecommendations()`, nothing invented)
+- Label change: "Revenue" → "TOTAL SALES", "Unread alerts" → "UNREAD" (same figures)
 
 ### notifications_screen.dart
 Restyle only via the new tokens (green app bar, bone surfaces). App-bar actions use `OnAppBar` where needed. No layout change.

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../locator.dart';
@@ -7,11 +8,16 @@ import '../../theme/app_dimens.dart';
 import '../../theme/app_typography.dart';
 import '../../widgets/helpers.dart';
 import '../../widgets/motion.dart';
+import '../../widgets/brand.dart';
 import '../../widgets/ui.dart';
 
 part 'parts/sections.dart';
 part 'parts/widgets.dart';
 
+/// Home — "Modern Bazaar": a green jaali hero with a time-based greeting and
+/// an awning edge, then the setup nudge, KPI cards (big Fraunces figures,
+/// vermillion only for low stock), circular quick actions and, when a real
+/// restocking recommendation exists, "Today's AI insight".
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -30,6 +36,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   num _revenue = 0;
   int _orderCount = 0;
   bool _analyticsLoaded = false;
+  // "Today's AI insight": the top existing restocking recommendation
+  // (Module 9). Null → the card is hidden; nothing is ever invented.
+  Map<String, dynamic>? _insight;
   // Onboarding nudge — shown while the shop or first product is missing.
   bool _hasShop = true;
   bool _setupDismissed = false;
@@ -79,7 +88,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
         orders = ((kpis['order_count'] as num?) ?? 0).toInt();
         analyticsOk = true;
       } catch (_) {}
+      Map<String, dynamic>? insight;
+      try {
+        final recs = await forecastingService.listRecommendations();
+        if (recs.isNotEmpty) insight = recs.first;
+      } catch (_) {}
       setState(() {
+        _insight = insight;
         _profile = p;
         _totalProducts = total;
         _lowStock = low;
@@ -103,79 +118,83 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return (profile?['business_name'] as String?) ?? 'Your shop';
   }
 
+  /// The retailer's first name for the greeting (profile → login cache).
+  String get _firstName {
+    final user = _profile?['user'] as Map?;
+    final full = (user?['full_name'] as String?)?.trim();
+    final name = (full == null || full.isEmpty)
+        ? authController.fullName
+        : full;
+    return name.split(RegExp(r'\s+')).first;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Home'),
-        actions: [
-          IconButton(
-            tooltip: 'Notifications',
-            icon: Badge(
-              isLabelVisible: _unread > 0,
-              label: Text('$_unread'),
-              child: const Icon(Icons.notifications_outlined),
-            ),
-            onPressed: () async {
-              await context.push('/notifications');
-              _load();
-            },
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        body: AppRefresh(
+          onRefresh: _load,
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              _hero(context),
+              if (_loading)
+                const _DashboardSkeleton()
+              else if (_error != null)
+                SizedBox(
+                  height: 360,
+                  child: ErrorStateView(error: _error!, onRetry: _load),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.sm,
+                    AppSpacing.lg,
+                    AppSpacing.xxl,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (_setupIncomplete) ...[
+                        _setupCard(context),
+                        const SizedBox(height: AppSpacing.lg),
+                      ],
+                      _kpis(context),
+                      if (_lowStock > 0) ...[
+                        const SizedBox(height: AppSpacing.md),
+                        InfoBanner(
+                          tone: PillTone.warning,
+                          message:
+                              '$_lowStock product${_lowStock == 1 ? '' : 's'} at or below '
+                              'the low-stock threshold — review your catalog.',
+                          trailing: TextButton(
+                            onPressed: () => context.go('/products'),
+                            child: const Text('View'),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: AppSpacing.xl),
+                      _sectionLabel(
+                        'QUICK ACTIONS',
+                        action: 'VIEW ALL',
+                        onAction: () => context.go('/more'),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      _quickActions(context),
+                      if (_insight != null) ...[
+                        const SizedBox(height: AppSpacing.xl),
+                        _sectionLabel("TODAY'S AI INSIGHT"),
+                        const SizedBox(height: AppSpacing.md),
+                        _insightCard(context, _insight!),
+                      ],
+                    ],
+                  ),
+                ),
+            ],
           ),
-        ],
-      ),
-      body: AppRefresh(
-        onRefresh: _load,
-        child: _loading
-            ? const _DashboardSkeleton()
-            : _error != null
-            ? ErrorStateView(error: _error!, onRetry: _load)
-            : ListView(
-                padding: AppSpacing.screen,
-                children: [
-                  Text(
-                    'Welcome back',
-                    style: AppTypography.bodyMedium.copyWith(
-                      color: c.textSecondary,
-                    ),
-                  ),
-                  Text(
-                    _businessName,
-                    style: AppTypography.headlineLarge.copyWith(
-                      color: c.textPrimary,
-                    ),
-                  ),
-                  if (authController.fullName.isNotEmpty)
-                    Text(
-                      authController.fullName,
-                      style: AppTypography.bodySmall.copyWith(
-                        color: c.textTertiary,
-                      ),
-                    ),
-                  const SizedBox(height: AppSpacing.lg),
-                  if (_setupIncomplete) ...[
-                    _setupCard(context),
-                    const SizedBox(height: AppSpacing.md),
-                  ],
-                  _kpiGrid(context),
-                  if (_lowStock > 0) ...[
-                    const SizedBox(height: AppSpacing.md),
-                    InfoBanner(
-                      tone: PillTone.warning,
-                      message:
-                          '$_lowStock product${_lowStock == 1 ? '' : 's'} at or below '
-                          'the low-stock threshold — review your catalog.',
-                      trailing: TextButton(
-                        onPressed: () => context.go('/products'),
-                        child: const Text('View'),
-                      ),
-                    ),
-                  ],
-                  const SectionHeader('Quick actions'),
-                  _quickActions(context),
-                  const SizedBox(height: AppSpacing.lg),
-                ],
-              ),
+        ),
       ),
     );
   }
