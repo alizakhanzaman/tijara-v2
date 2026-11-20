@@ -153,7 +153,7 @@ class _MarketingHistoryScreenState extends State<MarketingHistoryScreen> {
                         child: Icon(
                           Icons.widgets_outlined,
                           size: 15,
-                          color: c.accent,
+                          color: c.brand,
                         ),
                       ),
                     Expanded(

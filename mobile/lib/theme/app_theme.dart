@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
 import 'app_colors_x.dart';
@@ -37,60 +38,65 @@ class AppTheme {
     secondaryContainer: AppColors.accentSurface,
     onSecondaryContainer: AppColors.onAccentSurface,
     tertiary: AppColors.info,
-    onTertiary: Colors.white,
+    onTertiary: AppColors.white,
     error: AppColors.error,
-    onError: Colors.white,
+    onError: AppColors.white,
     errorContainer: AppColors.errorSurface,
     onErrorContainer: AppColors.onErrorSurface,
-    surface: AppColors.white,
-    onSurface: AppColors.neutral900,
-    surfaceContainerLowest: AppColors.white,
-    surfaceContainerLow: AppColors.neutral50,
-    surfaceContainer: AppColors.neutral50,
+    surface: AppColors.surface,
+    onSurface: AppColors.textPrimary,
+    surfaceContainerLowest: AppColors.surface,
+    surfaceContainerLow: AppColors.background,
+    surfaceContainer: AppColors.background,
     surfaceContainerHigh: AppColors.neutral100,
     surfaceContainerHighest: AppColors.neutral100,
-    onSurfaceVariant: AppColors.neutral500,
-    outline: AppColors.neutral200,
+    onSurfaceVariant: AppColors.textSecondary,
+    outline: AppColors.border,
     outlineVariant: AppColors.neutral100,
     shadow: AppColors.shadow,
     scrim: AppColors.shadow,
     inverseSurface: AppColors.neutral900,
-    onInverseSurface: AppColors.white,
+    onInverseSurface: AppColors.neutral50,
     inversePrimary: AppColors.brand200,
   );
 
   static const _darkScheme = ColorScheme(
     brightness: Brightness.dark,
-    primary: AppColors.brand400,
-    onPrimary: Color(0xFF03110D),
-    primaryContainer: Color(0xFF10312B),
+    primary: Color(0xFF5FBF98),
+    onPrimary: Color(0xFF0E1512),
+    primaryContainer: Color(0xFF0F2E23),
     onPrimaryContainer: AppColors.brand200,
-    secondary: AppColors.accent300,
-    onSecondary: AppColors.onAccent,
-    secondaryContainer: Color(0xFF3A2E10),
-    onSecondaryContainer: AppColors.accent200,
-    tertiary: Color(0xFF5B9BE0),
-    onTertiary: Color(0xFF06121F),
-    error: Color(0xFFE5695F),
-    onError: Color(0xFF2A0B09),
-    errorContainer: Color(0xFF341A18),
-    onErrorContainer: Color(0xFFF3B4B0),
-    surface: Color(0xFF141B1E),
-    onSurface: Color(0xFFEAF0F1),
-    surfaceContainerLowest: Color(0xFF0C1113),
-    surfaceContainerLow: Color(0xFF101618),
-    surfaceContainer: Color(0xFF141B1E),
-    surfaceContainerHigh: Color(0xFF1B2427),
-    surfaceContainerHighest: Color(0xFF212B2E),
-    onSurfaceVariant: Color(0xFFAEBABE),
-    outline: Color(0xFF263033),
-    outlineVariant: Color(0xFF1C2427),
-    shadow: Colors.black,
-    scrim: Colors.black,
-    inverseSurface: Color(0xFFEAF0F1),
+    secondary: Color(0xFFF26B4F),
+    onSecondary: Color(0xFF1A0904),
+    secondaryContainer: Color(0xFF3A1A12),
+    onSecondaryContainer: AppColors.accent100,
+    tertiary: Color(0xFF7FAAD0),
+    onTertiary: Color(0xFF0B1722),
+    error: Color(0xFFE8677A),
+    onError: Color(0xFF2A0B10),
+    errorContainer: Color(0xFF36161C),
+    onErrorContainer: Color(0xFFF5B8C1),
+    surface: Color(0xFF16201C),
+    onSurface: Color(0xFFEDE6D8),
+    surfaceContainerLowest: Color(0xFF0E1512),
+    surfaceContainerLow: Color(0xFF121B17),
+    surfaceContainer: Color(0xFF16201C),
+    surfaceContainerHigh: Color(0xFF1C2722),
+    surfaceContainerHighest: Color(0xFF22302A),
+    onSurfaceVariant: Color(0xFFB9B3A6),
+    outline: Color(0xFF26332D),
+    outlineVariant: Color(0xFF1C2722),
+    shadow: Color(0xFF000000),
+    scrim: Color(0xFF000000),
+    inverseSurface: Color(0xFFEDE6D8),
     onInverseSurface: AppColors.neutral900,
     inversePrimary: AppColors.brand600,
   );
+
+  /// App-bar background / foreground for a palette — shared with [OnAppBar] so
+  /// widgets placed in the bar (spinners, text buttons, switches) match it.
+  static Color appBarBg(AppColorsX c) => c.isDark ? c.brandSurface : c.brand;
+  static Color appBarFg(AppColorsX c) => c.isDark ? c.textPrimary : c.onBrand;
 
   static ThemeData _build({
     required Brightness brightness,
@@ -124,17 +130,26 @@ class AppTheme {
       dividerColor: c.divider,
       extensions: [c],
 
+      // Bottle-green app bar (the brand's 30%). Dark mode uses the deep green
+      // container instead of the bright brand so the chrome doesn't glare.
       appBarTheme: AppBarTheme(
-        backgroundColor: c.background,
+        backgroundColor: appBarBg(c),
         surfaceTintColor: Colors.transparent,
-        foregroundColor: c.textPrimary,
+        foregroundColor: appBarFg(c),
         elevation: 0,
-        scrolledUnderElevation: 0.5,
+        scrolledUnderElevation: 0,
         centerTitle: false,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
         titleTextStyle: AppTypography.headlineMedium.copyWith(
-          color: c.textPrimary,
+          color: appBarFg(c),
         ),
-        iconTheme: IconThemeData(color: c.textPrimary),
+        iconTheme: IconThemeData(color: appBarFg(c)),
+        actionsIconTheme: IconThemeData(color: appBarFg(c)),
+      ),
+
+      badgeTheme: BadgeThemeData(
+        backgroundColor: c.accent,
+        textColor: c.onAccent,
       ),
 
       cardTheme: CardThemeData(
@@ -252,17 +267,12 @@ class AppTheme {
 
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: brightness == Brightness.light
-            ? AppColors.neutral800
-            : AppColors.neutral100,
+        // Inverse surface: green-black on light, bone on dark.
+        backgroundColor: c.textPrimary,
         contentTextStyle: AppTypography.bodyMedium.copyWith(
-          color: brightness == Brightness.light
-              ? Colors.white
-              : AppColors.neutral900,
+          color: c.background,
         ),
-        actionTextColor: brightness == Brightness.light
-            ? AppColors.accent300
-            : AppColors.brand600,
+        actionTextColor: c.isDark ? c.brand : AppColors.brand200,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
         insetPadding: const EdgeInsets.all(AppSpacing.lg),
       ),
@@ -306,19 +316,22 @@ class AppTheme {
         backgroundColor: c.surface,
         surfaceTintColor: Colors.transparent,
         indicatorColor: c.brandSurface,
+        shadowColor: c.shadow,
         elevation: 0,
         height: 66,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.resolveWith(
           (s) => IconThemeData(
             color: s.contains(WidgetState.selected)
-                ? c.onBrandSurface
-                : c.textTertiary,
+                ? c.brand
+                : c.textSecondary,
           ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => AppTypography.labelSmall.copyWith(
-            color: s.contains(WidgetState.selected) ? c.brand : c.textTertiary,
+            color: s.contains(WidgetState.selected)
+                ? c.brand
+                : c.textSecondary,
             fontWeight: s.contains(WidgetState.selected)
                 ? FontWeight.w700
                 : FontWeight.w600,

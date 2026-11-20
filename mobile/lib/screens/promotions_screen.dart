@@ -281,7 +281,7 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                 ? const SizedBox(
                     height: 18,
                     width: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+                    child: OnAppBar(child: CircularProgressIndicator(strokeWidth: 2)),
                   )
                 : const Icon(Icons.auto_fix_high_rounded),
           ),

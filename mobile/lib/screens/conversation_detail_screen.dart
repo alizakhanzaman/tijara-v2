@@ -134,7 +134,7 @@ class _ConversationDetailScreenState extends State<ConversationDetailScreen> {
                   ? const SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: OnAppBar(child: CircularProgressIndicator(strokeWidth: 2)),
                     )
                   : const Icon(Icons.delete_outline_rounded),
               onPressed: _deleting ? null : _confirmDelete,

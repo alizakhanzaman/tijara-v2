@@ -307,7 +307,7 @@ class _MarketingContentScreenState extends State<MarketingContentScreen> {
                   ? const SizedBox(
                       height: 18,
                       width: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: OnAppBar(child: CircularProgressIndicator(strokeWidth: 2)),
                     )
                   : const Icon(Icons.delete_outline_rounded),
               onPressed: _deleting ? null : _confirmDelete,
@@ -385,7 +385,7 @@ class _MarketingContentScreenState extends State<MarketingContentScreen> {
                           child: Icon(
                             Icons.widgets_outlined,
                             size: 18,
-                            color: c.accent,
+                            color: c.brand,
                           ),
                         ),
                       Expanded(

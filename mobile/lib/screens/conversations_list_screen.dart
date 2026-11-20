@@ -111,7 +111,9 @@ class _ConversationsListScreenState extends State<ConversationsListScreen> {
                                   SlidableAction(
                                     onPressed: (_) => _swipeDelete(id),
                                     backgroundColor: context.colors.danger,
-                                    foregroundColor: Colors.white,
+                                    foregroundColor: AppColorsX.onColor(
+                                      context.colors.danger,
+                                    ),
                                     icon: Icons.delete_outline_rounded,
                                     label: 'Delete',
                                     borderRadius: AppRadius.lgAll,

@@ -64,7 +64,7 @@ class AppButton extends StatelessWidget {
       AppButtonKind.destructive => FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: c.danger,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColorsX.onColor(c.danger),
         ),
         onPressed: disabled ? null : onPressed,
         child: child,

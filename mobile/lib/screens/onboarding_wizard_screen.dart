@@ -264,9 +264,11 @@ class _OnboardingWizardScreenState extends State<OnboardingWizardScreen> {
         title: const Text('Set up your shop'),
         actions: [
           if (_index > 0 && _index < _lastPage)
-            TextButton(
-              onPressed: _finish,
-              child: const Text('Exit'),
+            OnAppBar(
+              child: TextButton(
+                onPressed: _finish,
+                child: const Text('Exit'),
+              ),
             ),
         ],
       ),
@@ -889,7 +891,11 @@ class _WizardSwatch extends StatelessWidget {
                 ),
               )
             : selected
-            ? const Icon(Icons.check_rounded, color: Colors.white, size: 22)
+            ? Icon(
+                Icons.check_rounded,
+                color: AppColorsX.onColor(color!),
+                size: 22,
+              )
             : null,
       ),
     );

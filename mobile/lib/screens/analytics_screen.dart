@@ -338,7 +338,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                   show: true,
                   drawVerticalLine: false,
                   getDrawingHorizontalLine: (_) =>
-                      FlLine(color: c.divider, strokeWidth: 1),
+                      FlLine(color: c.chartGrid, strokeWidth: 1),
                 ),
                 borderData: FlBorderData(show: false),
                 titlesData: FlTitlesData(
@@ -414,7 +414,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     isCurved: true,
                     curveSmoothness: 0.25,
                     preventCurveOverShooting: true,
-                    color: c.brand,
+                    color: c.chartPrimary,
                     barWidth: 2.5,
                     dotData: FlDotData(
                       show: true,
@@ -423,7 +423,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                         if (isLast) {
                           return FlDotCirclePainter(
                             radius: 4.5,
-                            color: c.brand,
+                            color: c.chartPrimary,
                             strokeColor: c.surface,
                             strokeWidth: 2,
                           );
@@ -431,7 +431,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                         if (spots.length <= 20) {
                           return FlDotCirclePainter(
                             radius: 2.5,
-                            color: c.brand,
+                            color: c.chartPrimary,
                             strokeWidth: 0,
                           );
                         }

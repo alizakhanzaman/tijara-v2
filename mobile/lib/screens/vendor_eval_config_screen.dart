@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../core/api_exception.dart';
 import '../locator.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_colors_x.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
@@ -155,21 +154,21 @@ class _VendorEvalConfigScreenState extends State<VendorEvalConfigScreen> {
                         'Cost weight',
                         _cost,
                         _c,
-                        AppColors.brand500,
+                        c.chartPrimary,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       _weightField(
                         'Quality weight',
                         _quality,
                         _q,
-                        AppColors.accent400,
+                        c.chartHighlight,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       _weightField(
                         'Delivery weight',
                         _delivery,
                         _d,
-                        AppColors.info,
+                        c.chartSecondary,
                       ),
                     ],
                   ),
@@ -190,6 +189,7 @@ class _VendorEvalConfigScreenState extends State<VendorEvalConfigScreen> {
   }
 
   Widget _proportionBar(BuildContext context) {
+    final c = context.colors;
     final cost = _c ?? 0, qual = _q ?? 0, del = _d ?? 0;
     final total = cost + qual + del;
     int flex(double v) =>
@@ -205,15 +205,15 @@ class _VendorEvalConfigScreenState extends State<VendorEvalConfigScreen> {
               children: [
                 Expanded(
                   flex: flex(cost),
-                  child: Container(color: AppColors.brand500),
+                  child: Container(color: c.chartPrimary),
                 ),
                 Expanded(
                   flex: flex(qual),
-                  child: Container(color: AppColors.accent400),
+                  child: Container(color: c.chartHighlight),
                 ),
                 Expanded(
                   flex: flex(del),
-                  child: Container(color: AppColors.info),
+                  child: Container(color: c.chartSecondary),
                 ),
               ],
             ),
@@ -223,9 +223,9 @@ class _VendorEvalConfigScreenState extends State<VendorEvalConfigScreen> {
         Wrap(
           spacing: AppSpacing.lg,
           children: [
-            _legend(context, AppColors.brand500, 'Cost'),
-            _legend(context, AppColors.accent400, 'Quality'),
-            _legend(context, AppColors.info, 'Delivery'),
+            _legend(context, c.chartPrimary, 'Cost'),
+            _legend(context, c.chartHighlight, 'Quality'),
+            _legend(context, c.chartSecondary, 'Delivery'),
           ],
         ),
       ],

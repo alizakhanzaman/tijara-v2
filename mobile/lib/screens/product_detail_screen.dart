@@ -1322,7 +1322,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
             child: Text(
               '🏷 $pctLabel OFF',
-              style: AppTypography.labelMedium.copyWith(color: Colors.white),
+              style: AppTypography.labelMedium.copyWith(
+                color: AppColorsX.onColor(c.success),
+              ),
             ),
           ),
           const SizedBox(width: AppSpacing.md),

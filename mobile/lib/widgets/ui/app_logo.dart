@@ -21,10 +21,13 @@ class AppLogo extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.brand500, AppColors.brand800],
+          colors: [
+            c.brand,
+            Color.lerp(c.brand, AppColors.brand900, c.isDark ? 0.6 : 0.5)!,
+          ],
         ),
         borderRadius: BorderRadius.circular(size * 0.28),
         boxShadow: AppElevation.level2,
@@ -33,7 +36,7 @@ class AppLogo extends StatelessWidget {
       child: Text(
         'ت',
         style: TextStyle(
-          color: Colors.white,
+          color: c.onBrand,
           fontSize: size * 0.5,
           fontWeight: FontWeight.w700,
           height: 1,

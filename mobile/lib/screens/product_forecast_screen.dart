@@ -160,7 +160,7 @@ class _ProductForecastScreenState extends State<ProductForecastScreen> {
                 ? const SizedBox(
                     height: 18,
                     width: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+                    child: OnAppBar(child: CircularProgressIndicator(strokeWidth: 2)),
                   )
                 : const Icon(Icons.refresh_rounded),
           ),
@@ -579,7 +579,7 @@ class _ProductForecastScreenState extends State<ProductForecastScreen> {
                   show: true,
                   drawVerticalLine: false,
                   getDrawingHorizontalLine: (_) =>
-                      FlLine(color: c.divider, strokeWidth: 1),
+                      FlLine(color: c.chartGrid, strokeWidth: 1),
                 ),
                 borderData: FlBorderData(show: false),
                 titlesData: FlTitlesData(
@@ -648,13 +648,13 @@ class _ProductForecastScreenState extends State<ProductForecastScreen> {
                       isCurved: true,
                       curveSmoothness: 0.2,
                       preventCurveOverShooting: true,
-                      color: c.brand,
+                      color: c.chartPrimary,
                       barWidth: 2.5,
                       dotData: FlDotData(
                         show: hist.length <= 16,
                         getDotPainter: (s, p, b, i) => FlDotCirclePainter(
                           radius: 2.5,
-                          color: c.brand,
+                          color: c.chartPrimary,
                           strokeWidth: 0,
                         ),
                       ),
@@ -676,14 +676,14 @@ class _ProductForecastScreenState extends State<ProductForecastScreen> {
                       isCurved: true,
                       curveSmoothness: 0.2,
                       preventCurveOverShooting: true,
-                      color: c.accent,
+                      color: c.chartHighlight,
                       barWidth: 2.5,
                       dashArray: const [6, 4],
                       dotData: FlDotData(
                         show: true,
                         getDotPainter: (s, p, b, i) => FlDotCirclePainter(
                           radius: i == foreSpots.length - 1 ? 4.5 : 2.5,
-                          color: c.accent,
+                          color: c.chartHighlight,
                           strokeColor: c.surface,
                           strokeWidth: i == foreSpots.length - 1 ? 2 : 0,
                         ),
@@ -737,9 +737,9 @@ class _ChartLegend extends StatelessWidget {
       padding: const EdgeInsets.only(top: AppSpacing.sm, left: AppSpacing.xs),
       child: Row(
         children: [
-          item(c.brand, 'History'),
+          item(c.chartPrimary, 'History'),
           const SizedBox(width: AppSpacing.lg),
-          item(c.accent, 'Forecast', dashed: true),
+          item(c.chartHighlight, 'Forecast', dashed: true),
         ],
       ),
     );

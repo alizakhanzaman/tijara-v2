@@ -63,10 +63,10 @@ class AppColorsX extends ThemeExtension<AppColorsX> {
     onBrand: AppColors.white,
     brandSurface: AppColors.brand50,
     onBrandSurface: AppColors.brand800,
-    accent: AppColors.accent400,
+    accent: AppColors.accent600,
     onAccent: AppColors.onAccent,
     accentSurface: AppColors.accent50,
-    onAccentSurface: AppColors.accent600,
+    onAccentSurface: AppColors.accent700,
     success: AppColors.success,
     successSurface: AppColors.successSurface,
     onSuccessSurface: AppColors.onSuccessSurface,
@@ -79,53 +79,53 @@ class AppColorsX extends ThemeExtension<AppColorsX> {
     info: AppColors.info,
     infoSurface: AppColors.infoSurface,
     onInfoSurface: AppColors.onInfoSurface,
-    background: AppColors.neutral50,
-    surface: AppColors.white,
-    surfaceMuted: AppColors.neutral50,
-    border: AppColors.neutral200,
-    borderStrong: AppColors.neutral300,
-    divider: AppColors.neutral200,
-    textPrimary: AppColors.neutral900,
-    textSecondary: AppColors.neutral500,
-    textTertiary: AppColors.neutral400,
+    background: AppColors.background,
+    surface: AppColors.surface,
+    surfaceMuted: AppColors.surfaceMuted,
+    border: AppColors.border,
+    borderStrong: AppColors.borderStrong,
+    divider: AppColors.divider,
+    textPrimary: AppColors.textPrimary,
+    textSecondary: AppColors.textSecondary,
+    textTertiary: AppColors.textTertiary,
     textInverse: AppColors.white,
     skeletonBase: AppColors.neutral100,
     skeletonHighlight: AppColors.neutral200,
     shadow: AppColors.shadow,
   );
 
-  // Dark palette — a cool near-black ground; brand/semantic hues brightened so
-  // they stay legible and keep working as accents on a dark surface.
-  static const _dBg = Color(0xFF0C1113);
-  static const _dSurface = Color(0xFF141B1E);
-  static const _dSurfaceMuted = Color(0xFF101618);
-  static const _dBorder = Color(0xFF263033);
-  static const _dBorderStrong = Color(0xFF34413F);
-  static const _dTextPrimary = Color(0xFFEAF0F1);
-  static const _dTextSecondary = Color(0xFFAEBABE);
-  static const _dTextTertiary = Color(0xFF859599);
+  // Dark palette — a deep green-black ground with bone text; brand/semantic
+  // hues lightened so they stay legible and keep working on a dark surface.
+  static const _dBg = Color(0xFF0E1512);
+  static const _dSurface = Color(0xFF16201C);
+  static const _dSurfaceMuted = Color(0xFF121B17);
+  static const _dBorder = Color(0xFF26332D);
+  static const _dBorderStrong = Color(0xFF33433B);
+  static const _dTextPrimary = Color(0xFFEDE6D8);
+  static const _dTextSecondary = Color(0xFFB9B3A6);
+  static const _dTextTertiary = Color(0xFF8E9087);
 
   static const dark = AppColorsX(
-    brand: AppColors.brand400, // #2FAD94 — brighter on dark
-    onBrand: Color(0xFF03110D),
-    brandSurface: Color(0xFF10312B),
+    brand: Color(0xFF5FBF98),
+    onBrand: Color(0xFF0E1512),
+    brandSurface: Color(0xFF0F2E23),
     onBrandSurface: AppColors.brand200,
-    accent: AppColors.accent300, // #F0BE4E
-    onAccent: AppColors.onAccent,
-    accentSurface: Color(0xFF3A2E10),
-    onAccentSurface: AppColors.accent200,
-    success: Color(0xFF3FBE90),
-    successSurface: Color(0xFF123028),
-    onSuccessSurface: Color(0xFF9FE7CB),
-    warning: Color(0xFFE0913F),
-    warningSurface: Color(0xFF33220F),
-    onWarningSurface: Color(0xFFF3C593),
-    danger: Color(0xFFE5695F),
-    dangerSurface: Color(0xFF341A18),
-    onDangerSurface: Color(0xFFF3B4B0),
-    info: Color(0xFF5B9BE0),
-    infoSurface: Color(0xFF14263B),
-    onInfoSurface: Color(0xFFA9CBEF),
+    accent: Color(0xFFF26B4F),
+    onAccent: Color(0xFF1A0904),
+    accentSurface: Color(0xFF3A1A12),
+    onAccentSurface: AppColors.accent100,
+    success: Color(0xFF5CC48A),
+    successSurface: Color(0xFF12301F),
+    onSuccessSurface: Color(0xFFA9E4C1),
+    warning: Color(0xFFE0A94A),
+    warningSurface: Color(0xFF33260F),
+    onWarningSurface: Color(0xFFF2D49C),
+    danger: Color(0xFFE8677A),
+    dangerSurface: Color(0xFF36161C),
+    onDangerSurface: Color(0xFFF5B8C1),
+    info: Color(0xFF7FAAD0),
+    infoSurface: Color(0xFF142433),
+    onInfoSurface: Color(0xFFB7D1EA),
     background: _dBg,
     surface: _dSurface,
     surfaceMuted: _dSurfaceMuted,
@@ -136,10 +136,39 @@ class AppColorsX extends ThemeExtension<AppColorsX> {
     textSecondary: _dTextSecondary,
     textTertiary: _dTextTertiary,
     textInverse: AppColors.neutral900,
-    skeletonBase: Color(0xFF1B2427),
-    skeletonHighlight: Color(0xFF273234),
+    skeletonBase: Color(0xFF1C2722),
+    skeletonHighlight: Color(0xFF26332D),
     shadow: Color(0xFF000000),
   );
+
+  /// A readable foreground (near-white or green-black) for ANY fill colour —
+  /// semantic fills, swatches, and the retailer's own chosen brand colour.
+  static Color onColor(Color bg) {
+    double ratio(Color a) {
+      final la = a.computeLuminance(), lb = bg.computeLuminance();
+      return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
+    }
+
+    return ratio(AppColors.white) >= ratio(AppColors.neutral900)
+        ? AppColors.white
+        : AppColors.neutral900;
+  }
+
+  // ---- Chart palette (derived; no new tokens) ----------------------------
+  // Charts (analytics, forecast, roll-up, vendor-eval weights) read these so
+  // every series stays on the same palette in light and dark.
+
+  /// Primary series (actual sales / history) — bottle green.
+  Color get chartPrimary => brand;
+
+  /// Highlight series (forecast / emphasis) — vermillion, used sparingly.
+  Color get chartHighlight => accent;
+
+  /// A third, calm series (e.g. delivery weight) — slate blue.
+  Color get chartSecondary => info;
+
+  /// Grid lines — a bone-friendly hairline.
+  Color get chartGrid => border.withValues(alpha: 0.6);
 
   // ---- Dark-mode depth (derived; no new tokens) --------------------------
   // These are computed purely from the existing color fields above, so every

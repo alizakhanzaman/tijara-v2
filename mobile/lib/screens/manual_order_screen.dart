@@ -95,10 +95,12 @@ class _ManualOrderScreenState extends State<ManualOrderScreen> {
           // "Add product" lives in the app bar so it never overlaps the bottom
           // "Create order" bar.
           if (lines.isNotEmpty)
-            TextButton.icon(
-              onPressed: _addProduct,
-              icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add'),
+            OnAppBar(
+              child: TextButton.icon(
+                onPressed: _addProduct,
+                icon: const Icon(Icons.add_rounded, size: 18),
+                label: const Text('Add'),
+              ),
             ),
         ],
       ),

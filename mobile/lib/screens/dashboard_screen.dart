@@ -197,9 +197,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               color: c.brand,
               borderRadius: AppRadius.mdAll,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.rocket_launch_rounded,
-              color: Colors.white,
+              color: c.onBrand,
               size: 20,
             ),
           ),

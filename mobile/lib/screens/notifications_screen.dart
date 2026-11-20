@@ -3,6 +3,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 
 import '../locator.dart';
 import '../theme/app_colors_x.dart';
+import '../theme/app_theme.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
 import '../widgets/helpers.dart';
@@ -71,12 +72,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       appBar: AppBar(
         title: const Text('Notifications'),
         actions: [
-          Row(
+          OnAppBar(
+            child: Row(
             children: [
               Text(
                 'Unread only',
                 style: AppTypography.labelMedium.copyWith(
-                  color: c.textSecondary,
+                  color: AppTheme.appBarFg(c),
                 ),
               ),
               Switch(
@@ -88,6 +90,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ),
               const SizedBox(width: AppSpacing.xs),
             ],
+            ),
           ),
         ],
       ),
@@ -141,7 +144,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                   SlidableAction(
                                     onPressed: (_) => _markRead(id),
                                     backgroundColor: context.colors.success,
-                                    foregroundColor: Colors.white,
+                                    foregroundColor: AppColorsX.onColor(
+                                      context.colors.success,
+                                    ),
                                     icon: Icons.done_all_rounded,
                                     label: 'Mark read',
                                     borderRadius: AppRadius.lgAll,

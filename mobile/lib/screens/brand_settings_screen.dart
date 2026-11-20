@@ -414,7 +414,11 @@ class _Swatch extends StatelessWidget {
                 ),
               )
             : selected
-            ? const Icon(Icons.check_rounded, color: Colors.white, size: 22)
+            ? Icon(
+                Icons.check_rounded,
+                color: AppColorsX.onColor(color!),
+                size: 22,
+              )
             : null,
       ),
     );

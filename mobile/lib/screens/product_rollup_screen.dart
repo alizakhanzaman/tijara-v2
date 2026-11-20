@@ -241,7 +241,7 @@ class _ProductRollupScreenState extends State<ProductRollupScreen> {
               show: true,
               drawVerticalLine: false,
               getDrawingHorizontalLine: (_) =>
-                  FlLine(color: c.divider, strokeWidth: 1),
+                  FlLine(color: c.chartGrid, strokeWidth: 1),
             ),
             borderData: FlBorderData(show: false),
             titlesData: FlTitlesData(
@@ -313,7 +313,7 @@ class _ProductRollupScreenState extends State<ProductRollupScreen> {
                 isCurved: true,
                 curveSmoothness: 0.25,
                 preventCurveOverShooting: true,
-                color: c.brand,
+                color: c.chartPrimary,
                 barWidth: 2.5,
                 dotData: FlDotData(
                   show: true,
@@ -321,7 +321,7 @@ class _ProductRollupScreenState extends State<ProductRollupScreen> {
                     final isLast = index == spots.length - 1;
                     return FlDotCirclePainter(
                       radius: isLast ? 4.5 : (spots.length <= 20 ? 2.5 : 0),
-                      color: isLast ? c.brand : c.brand,
+                      color: c.chartPrimary,
                       strokeColor: c.surface,
                       strokeWidth: isLast ? 2 : 0,
                     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/api_exception.dart';
+import '../theme/app_colors.dart';
 import '../theme/app_colors_x.dart';
 
 /// Turns any thrown error into a readable string (ApiException already is).
@@ -8,16 +9,17 @@ String errorText(Object error) =>
     error is ApiException ? error.message : 'Unexpected error: $error';
 
 void _snack(BuildContext context, String message, Color bg, IconData icon) {
+  final fg = AppColorsX.onColor(bg);
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
         content: Row(
           children: [
-            Icon(icon, color: Colors.white, size: 20),
+            Icon(icon, color: fg, size: 20),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(message, style: const TextStyle(color: Colors.white)),
+              child: Text(message, style: TextStyle(color: fg)),
             ),
           ],
         ),
@@ -46,19 +48,19 @@ Color statusColor(String? status) {
     case 'CONFIRMED':
     case 'COMPLETED':
     case 'ACTIVE':
-      return Colors.green.shade700;
+      return AppColors.success;
     case 'PENDING':
     case 'PROCESSING':
-      return Colors.orange.shade800;
+      return AppColors.warning;
     case 'CANCELLED':
     case 'REJECTED':
     case 'FAILED':
-      return Colors.red.shade700;
+      return AppColors.error;
     case 'EXPIRED':
     case 'ABANDONED':
-      return Colors.grey.shade600;
+      return AppColors.textTertiary;
     default:
-      return Colors.blueGrey.shade600;
+      return AppColors.info;
   }
 }
 
