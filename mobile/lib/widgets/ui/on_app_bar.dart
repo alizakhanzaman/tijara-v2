@@ -46,7 +46,10 @@ class OnAppBar extends StatelessWidget {
       ),
       child: DefaultTextStyle.merge(
         style: TextStyle(color: fg),
-        child: IconTheme.merge(data: IconThemeData(color: fg), child: child),
+        child: IconTheme.merge(
+          data: IconThemeData(color: fg),
+          child: child,
+        ),
       ),
     );
   }

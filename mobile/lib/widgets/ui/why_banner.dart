@@ -98,7 +98,10 @@ class WhyBanner extends StatelessWidget {
         icon: Container(
           width: 52,
           height: 52,
-          decoration: BoxDecoration(color: c.infoSurface, shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: c.infoSurface,
+            shape: BoxShape.circle,
+          ),
           child: Icon(Icons.lightbulb_outline_rounded, color: c.info, size: 26),
         ),
         title: Text(title),
