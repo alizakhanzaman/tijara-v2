@@ -16,7 +16,8 @@ import {
   notifyUnavailableDemand,
   type UnavailableDemandItem,
 } from "../notification/notification.service.ts";
-import { applyStockChangeTx } from "../product/stock.service.ts";
+import { randomUUID } from "node:crypto";
+import { applyStockChangeTx, StockConflictError } from "../product/stock.service.ts";
 import { effectivePrice, isDiscountLive } from "../product/pricing.ts";
 import type { BundleOffer } from "../bundle/offers.service.ts";
 import type { MatchedProduct, MentionMatch } from "./matching.service.ts";
@@ -649,9 +650,20 @@ export interface CreateOrderTxParams {
  * Create a CONFIRMED Order + its OrderItems and deduct each line's stock through
  * the shared ledgered path (SALE / ORDER / order_id), INSIDE the caller's
  * transaction — so the whole thing is atomic and low-stock notifications still
- * fire. Re-reads each product inside the tx and throws InsufficientStockError
- * (rolling everything back) if stock no longer covers the line, which is the
- * authoritative race guard.
+ * fire.
+ *
+ * Race guard (SRS FR-48 / Algorithm 4 / BR-23): stock is deducted FIRST, before
+ * the Order row exists, with applyStockChangeTx's conditional atomic update
+ * (`... WHERE stock_quantity >= q`). If two customers confirm the last unit at
+ * once, the first takes the row's write lock and succeeds; the second's update
+ * matches 0 rows → InsufficientStockError → its whole transaction rolls back
+ * (its draft stays PENDING) and the caller falls back to re-drafting the still-
+ * available items. Deducting before inserting the Order/OrderItems matters: the
+ * OrderItem → Product FK check takes a shared lock on the product row, and two
+ * transactions holding that shared lock and then both requesting the write lock
+ * deadlock (P2034) instead of resolving cleanly. Lines are processed in
+ * product_id order so multi-item orders always lock rows in the same order.
+ * The order_id is pre-generated so the SALE ledger rows can reference it.
  *
  * The single place an Order row is created. Shared by Module 5 Phase D's
  * finalizeDraft (draft-backed order) and Module 4's manual order (customer /
@@ -663,8 +675,30 @@ export async function createConfirmedOrderTx(
   retailerId: string,
   params: CreateOrderTxParams,
 ): Promise<string> {
+  const orderId = randomUUID();
+
+  const byProduct = [...params.items].sort((a, b) => a.product_id.localeCompare(b.product_id));
+  for (const line of byProduct) {
+    const p = await tx.product.findFirst({
+      where: { product_id: line.product_id, retailer_id: retailerId },
+    });
+    if (!p || !p.is_active) throw new InsufficientStockError();
+    try {
+      await applyStockChangeTx(tx, retailerId, p, {
+        change_type: StockChangeType.SALE,
+        quantity_changed: -line.quantity,
+        reference_type: ReferenceType.ORDER,
+        reference_id: orderId,
+      });
+    } catch (err) {
+      if (err instanceof StockConflictError) throw new InsufficientStockError();
+      throw err;
+    }
+  }
+
   const created = await tx.order.create({
     data: {
+      order_id: orderId,
       retailer_id: retailerId,
       customer_id: params.customerId ?? null,
       session_id: params.sessionId ?? null,
@@ -683,21 +717,6 @@ export async function createConfirmedOrderTx(
     },
     select: { order_id: true },
   });
-
-  for (const line of params.items) {
-    const p = await tx.product.findFirst({
-      where: { product_id: line.product_id, retailer_id: retailerId },
-    });
-    if (!p || !p.is_active || p.stock_quantity < line.quantity) {
-      throw new InsufficientStockError();
-    }
-    await applyStockChangeTx(tx, retailerId, p, {
-      change_type: StockChangeType.SALE,
-      quantity_changed: -line.quantity,
-      reference_type: ReferenceType.ORDER,
-      reference_id: created.order_id,
-    });
-  }
   return created.order_id;
 }
 

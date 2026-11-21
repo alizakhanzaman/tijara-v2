@@ -20,12 +20,34 @@ export interface StockChangeInput {
 }
 
 /**
+ * Thrown by applyStockChangeTx when a decrement can't be covered by the stock
+ * that is actually in the row at write time (e.g. another order took the last
+ * unit first). A 400 AppError so a manual adjust surfaces it directly; order
+ * paths translate it into their own race handling.
+ */
+export class StockConflictError extends AppError {
+  constructor(available: number) {
+    super(`Adjustment would make stock negative (only ${available} in stock)`, 400);
+  }
+}
+
+/**
  * The core stock mutation, run INSIDE a caller-supplied transaction so it can be
  * composed atomically with other writes. Updates stock_quantity, writes the
  * StockLedger audit row, and fires an edge-triggered LOW_STOCK notification.
  * Shared by adjustStock (Module 4 manual adjust) and order finalization
  * (Module 5 Phase D) so both deduct through the identical ledgered path.
- * `product` must be the current row already read inside the same tx.
+ *
+ * Concurrency (SRS FR-48 / Algorithm 4 / BR-23): the change is ONE conditional
+ * atomic update —
+ *   UPDATE product SET stock_quantity = stock_quantity + delta
+ *   WHERE product_id = ? AND retailer_id = ? [AND stock_quantity >= -delta]
+ * — never a read-then-write of an absolute value. The guard is evaluated against
+ * the latest committed row under its write lock, so when two transactions race
+ * for the last unit only the first succeeds; the second matches 0 rows and gets
+ * StockConflictError (the caller's transaction rolls back). Stock can never go
+ * negative and no decrement is lost. Old/new quantities for the low-stock edge
+ * are derived from the row as it is AFTER the update, not from `product`.
  *
  * Low-stock de-dup is edge-triggered: a notification fires only when stock moves
  * from above-threshold to at-or-below-threshold (no spam once already low; a new
@@ -42,23 +64,31 @@ export async function applyStockChangeTx(
   },
   input: StockChangeInput,
 ) {
-  const oldQty = product.stock_quantity;
-  const newQty = oldQty + input.quantity_changed;
-  if (newQty < 0) {
-    throw new AppError(
-      `Adjustment would make stock negative (only ${oldQty} in stock)`,
-      400,
-    );
+  const delta = input.quantity_changed;
+  const { count } = await tx.product.updateMany({
+    where: {
+      product_id: product.product_id,
+      retailer_id: retailerId,
+      ...(delta < 0 ? { stock_quantity: { gte: -delta } } : {}),
+    },
+    data: { stock_quantity: { increment: delta } },
+  });
+  if (count === 0) {
+    const current = await tx.product.findUnique({
+      where: { product_id: product.product_id },
+      select: { stock_quantity: true },
+    });
+    throw new StockConflictError(current?.stock_quantity ?? 0);
   }
 
+  const updated = await tx.product.findUniqueOrThrow({
+    where: { product_id: product.product_id },
+  });
+  const newQty = updated.stock_quantity;
+  const oldQty = newQty - delta;
   const threshold = product.low_stock_threshold;
   const crossedIntoLow = oldQty > threshold && newQty <= threshold;
   const referenceType = input.reference_type ?? ReferenceType.MANUAL;
-
-  const updated = await tx.product.update({
-    where: { product_id: product.product_id },
-    data: { stock_quantity: newQty },
-  });
 
   const ledgerEntry = await tx.stockLedger.create({
     data: {
