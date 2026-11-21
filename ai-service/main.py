@@ -208,24 +208,48 @@ def generate_keywords(body: GenerateKeywordsRequest):
             keywords=list(dict.fromkeys(toks)), language="stub"
         )
 
+    # Deliberately NO example product words in this prompt: an earlier version said
+    # "for eggs include 'انڈے'", and the model copied انڈے into unrelated products
+    # (onions, a lawn suit), which made tier-1 match the wrong product (SRS NF-09).
     prompt = (
-        "You generate search keywords for a product in a Pakistani retail shop so "
-        "customers can find it however they phrase it. Return JSON only: "
-        '{"keywords": [string, ...], "language": string}. '
-        "Include synonyms and common alternate spellings in THREE forms: English, "
-        "Urdu (Urdu script), and Roman Urdu (Urdu in Latin letters) — e.g. for eggs "
-        "include 'anday'/'ande'/'انڈے', for milk 'doodh'/'دودھ'. Cover how a customer "
-        "would casually name this item, not just the exact product name. Include a few "
-        "likely misspellings. 8-20 items, lowercase, no duplicates.\n\n"
+        "You generate search keywords for ONE product sold in a Pakistani retail shop, "
+        "so the shop's assistant can recognise the product however a customer names it "
+        "in English, Urdu script or Roman Urdu (Urdu written in Latin letters).\n"
+        "Return JSON only, in this shape:\n"
+        '{"english": [string], "urdu_script": [string], "roman_urdu": [string], '
+        '"misspellings": [string]}\n'
+        "Rules:\n"
+        "1. Every keyword must refer to THIS product only. Never include a word for a "
+        "different item, even a related one.\n"
+        "2. urdu_script: 3-6 entries written in correct, standard Urdu spelling, the way "
+        "a Pakistani shopkeeper writes it on a shopping list. The FIRST entry must be the "
+        "everyday Urdu name of the item. Use the right letters (for example aspirated "
+        "letters with ھ, and ک / گ / خ correctly). Do not invent spellings.\n"
+        "3. roman_urdu: 3-6 common Roman Urdu spellings of the everyday Urdu name.\n"
+        "4. english: 2-5 entries - the name customers use plus close synonyms.\n"
+        "5. misspellings: 2-4 likely typos of the English or Roman Urdu name.\n"
+        "6. Always include the everyday name customers use for exactly this item, in "
+        "all three forms, even if that word is short or common. Apart from that, do "
+        "NOT output a bare category word that would also describe other products in "
+        "the shop (such as a word meaning lentils, clothes, suit, shoes or vegetables "
+        "when this item is one specific kind); keep the word that tells this product "
+        "apart, e.g. its variety, colour, material or who it is for.\n"
+        "7. Lowercase Latin text, no duplicates, no sizes or brand names unless they are "
+        "how customers ask for it.\n\n"
         f"Product name: {body.product_name}\n"
         f"Category: {body.category}\n"
         f"Description: {body.description}"
     )
     data = _gemini_json(prompt)
-    kws = [str(k).strip().lower() for k in (data.get("keywords") or []) if str(k).strip()]
+    raw: list = []
+    for field in ("english", "urdu_script", "roman_urdu", "misspellings", "keywords"):
+        val = data.get(field) or []
+        if isinstance(val, list):
+            raw.extend(val)
+    kws = [str(k).strip().lower() for k in raw if str(k).strip()]
     return GenerateKeywordsResponse(
         keywords=list(dict.fromkeys(kws)),
-        language=str(data.get("language", "mixed")),
+        language="multilingual",
     )
 
 

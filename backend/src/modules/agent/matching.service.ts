@@ -132,6 +132,16 @@ function fuzzyTokens(s: string): string[] {
   return normalizeText(s).split(" ").filter((t) => t.length > 0);
 }
 
+// Urdu-script letters commonly swapped in casual typing (د/ڈ, ت/ٹ, ر/ڑ, ہ/ھ, ی/ے,
+// ک/گ) — treated as one "first letter" for typo correction.
+const URDU_FIRST_LETTER: Record<string, string> = {
+  "ڈ": "د", "ٹ": "ت", "ڑ": "ر", "ھ": "ہ", "ے": "ی", "گ": "ک",
+};
+function sameFirstLetter(a: string, b: string): boolean {
+  const f = (s: string) => URDU_FIRST_LETTER[s[0]] ?? s[0];
+  return f(a) === f(b);
+}
+
 /**
  * Tier-1 FUZZY fallback — typo-tolerant product-name matching, used ONLY when the
  * exact/substring name + keyword matching miss. Corrects small typos in the
@@ -165,7 +175,12 @@ function fuzzyTier1<T extends { product_id: string; product_name: string }>(
     let matched = 0;
     let strong = false;
     for (const mt of mTokens) {
-      if (candList.some((ct) => fuzzyWordMatch(ct, mt) || fuzzyWordMatch(mt, ct))) {
+      // A typo correction keeps the first letter (suger→sugar, basmti→basmati);
+      // without this "jeans" corrected to "beans" and matched a daal (NF-09).
+      // Urdu letters that differ only by a dot / retroflex mark count as the same.
+      const close = (ct: string) =>
+        sameFirstLetter(ct, mt) && (ct === mt || fuzzyWordMatch(ct, mt) || fuzzyWordMatch(mt, ct));
+      if (candList.some(close)) {
         matched += 1;
         if (mt.length >= 4) strong = true;
       }
@@ -183,16 +198,92 @@ function fuzzyTier1<T extends { product_id: string; product_name: string }>(
   return best;
 }
 
+// Connector words that don't identify a product (EN / Roman Urdu / Urdu script).
+const TIER1_FILLER = new Set([
+  "of", "the", "for", "and", "a", "an", "ki", "ka", "ke", "kay", "aur", "or",
+  "wala", "wali", "wale", "کی", "کا", "کے", "اور", "والا", "والی", "والے",
+]);
+/** Drop connector words; keep the original if that would leave nothing. */
+function stripFiller(normalized: string): string {
+  const kept = normalized.split(" ").filter((t) => t && !TIER1_FILLER.has(t));
+  return kept.length ? kept.join(" ") : normalized;
+}
+
+// Descriptive words (colour / size / freshness) that never identify a product on
+// their own, so they may accompany a partial name match ("purple t-shirt",
+// "large kurta"). Anything beyond these must belong to the product.
+const TIER1_DESCRIPTORS = new Set([
+  "red", "blue", "green", "black", "white", "yellow", "pink", "purple", "orange",
+  "brown", "grey", "gray", "maroon", "navy", "golden", "silver",
+  "small", "medium", "large", "xl", "xxl", "s", "m", "l", "big", "fresh", "new",
+  "lal", "laal", "neela", "hara", "kala", "kali", "safaid", "peela", "chota", "bara",
+  "لال", "نیلا", "ہرا", "کالا", "کالی", "سفید", "پیلا", "چھوٹا", "بڑا", "تازہ",
+]);
+
+/**
+ * Score how well one candidate phrase (a product name or one of its keywords,
+ * both already normalizeText'd) fits the customer's mention. Whole-word only —
+ * a phrase never matches INSIDE a word (so "ata" can't hit "tamatar", and "نمک"
+ * can't hit "نمکین"). Bands, best first:
+ *   1000  exact phrase
+ *    500+ the mention contains the phrase as whole words ("chana dal" ⊇ "chana");
+ *         +up to 100 for how much of the mention the phrase covers
+ *    300+ the mention is a whole-word part of a longer phrase ("tea" ⊆ "black tea");
+ *         +up to 100 for how much of the phrase the mention covers
+ * A product-name hit gets +1 over an equal keyword hit (the retailer typed the name).
+ */
+function tier1PhraseScore(
+  m: string,
+  mTokens: number,
+  mContentTokens: string[],
+  productTokens: Set<string> | "any",
+  k: string,
+  viaName: boolean,
+): number {
+  if (!k) return 0;
+  const bonus = viaName ? 1 : 0;
+  if (k === m) return 1000 + bonus;
+  const kTokens = k.split(" ");
+  if (` ${m} `.includes(` ${k} `)) {
+    // A partial phrase only counts if the mention's OTHER meaningful words also
+    // belong to this product. Otherwise a generic keyword decides it wrongly:
+    // "moong ki daal" via chana daal's bare "daal", "کپڑے دھونے کا پاؤڈر"
+    // (washing powder) via a shirt's "کپڑے", "kids shalwar kameez" via the men's
+    // suit. Those leftover words are what identify the product — leave it to the
+    // fuzzy / semantic tiers when they point elsewhere.
+    const inK = new Set(kTokens);
+    const extra = mContentTokens.filter((t) => !inK.has(t) && !TIER1_DESCRIPTORS.has(t));
+    if (productTokens !== "any" && !extra.every((t) => productTokens.has(t))) return 0;
+    return 500 + 100 * (kTokens.length / mTokens) + bonus;
+  }
+  if (m.length >= 3 && ` ${k} `.includes(` ${m} `)) {
+    // The retailer's own product name outranks the same word buried in another
+    // product's longer keyword ("kurta" → Men's Kurta, not a kids' "kurta pajama").
+    return 300 + 100 * (mTokens / kTokens.length) + (viaName ? 60 : 0);
+  }
+  return 0;
+}
+
 /**
  * Tier 1 — deterministic keyword/name match over the retailer's ACTIVE catalog.
- * Product-name match first (exact or substring either direction), then the
- * Gemini-generated keyword mappings, then a typo-tolerant FUZZY fallback. Fast, no
- * embedding, carries most of the Roman-Urdu load. Returns the product or null.
- * Retailer-scoped throughout.
+ * Every product is SCORED against the mention over its name + Gemini-generated
+ * keyword mappings (tier1PhraseScore) and the best one wins — not the first
+ * product whose keyword happens to be a substring (SRS v1.2 NF-09: that picked
+ * e.g. White Chickpeas for "chana dal" via the shared word "chana", and Tomatoes
+ * for "ata" via "tam-ata-r"). If two products tie for the best score the mention
+ * is genuinely ambiguous, so tier-1 returns null and the semantic tier (with its
+ * accept / did-you-mean bands) decides. Only when nothing scores does the
+ * typo-tolerant FUZZY fallback run. Fast, no embedding, carries most of the
+ * Roman-Urdu load. Retailer-scoped throughout.
  */
 async function tier1Match(retailerId: string, mention: string) {
-  const m = norm(mention);
+  // Connector words are dropped on BOTH sides before comparing, so "masoor ki
+  // daal" equals the keyword "masoor daal" and "khana pakane ka tel" contains
+  // "pakane tel"-style keywords (Urdu ki/ka/ke placement varies freely).
+  const m = stripFiller(normalizeText(mention));
   if (!m) return null;
+  const mTokens = m.split(" ").length;
+  const mContent = m.split(" ").filter((t) => t.length > 1);
 
   const products = await prisma.product.findMany({
     // Exclude variant children (parent_product_id != null) — the base noun must
@@ -200,35 +291,48 @@ async function tier1Match(retailerId: string, mention: string) {
     where: { retailer_id: retailerId, is_active: true, parent_product_id: null },
     select: variantAwareSelect,
   });
-
-  for (const p of products) {
-    const name = norm(p.product_name);
-    if (name === m || name.includes(m) || m.includes(name)) return p;
-  }
-
   const mappings = await prisma.productKeywordMapping.findMany({
     where: { retailer_id: retailerId },
     select: { product_id: true, keywords: true },
   });
-  const byId = new Map(products.map((p) => [p.product_id, p]));
-  for (const mapping of mappings) {
-    const kws = Array.isArray(mapping.keywords)
-      ? (mapping.keywords as unknown[]).map((k) => norm(String(k)))
-      : [];
-    if (kws.some((k) => k !== "" && (k === m || m.includes(k) || k.includes(m)))) {
-      const p = byId.get(mapping.product_id); // only active products are in byId
-      if (p) return p;
-    }
+  const keywordsById = new Map(
+    mappings.map((mp) => [
+      mp.product_id,
+      Array.isArray(mp.keywords) ? (mp.keywords as unknown[]).map(String) : [],
+    ]),
+  );
+
+  const scored = products
+    .map((p) => {
+      const phrases = [p.product_name, ...(keywordsById.get(p.product_id) ?? [])].map((s) =>
+        stripFiller(normalizeText(s)),
+      );
+      // A variant parent's own resolver interprets the extra words (colour, size,
+      // even an undeclared value → "not available in purple"), so any are allowed.
+      const productTokens = p.is_variant_parent
+        ? ("any" as const)
+        : new Set(phrases.flatMap((ph) => ph.split(" ")));
+      let score = tier1PhraseScore(m, mTokens, mContent, productTokens, phrases[0], true);
+      for (const kw of phrases.slice(1)) {
+        score = Math.max(score, tier1PhraseScore(m, mTokens, mContent, productTokens, kw, false));
+      }
+      return { p, score };
+    })
+    .filter((s) => s.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  if (scored.length > 0) {
+    const tie = scored.length > 1 && Math.abs(scored[0].score - scored[1].score) < 1e-9;
+    return tie ? null : scored[0].p;
   }
 
   // Typo-tolerant fallback (only active products, keyed to their keyword tokens).
   const kwTokensByProduct = new Map<string, string[]>();
-  for (const mapping of mappings) {
-    if (!byId.has(mapping.product_id)) continue;
-    const kws = Array.isArray(mapping.keywords)
-      ? (mapping.keywords as unknown[]).map(String)
-      : [];
-    kwTokensByProduct.set(mapping.product_id, kws.flatMap((k) => fuzzyTokens(k)));
+  for (const p of products) {
+    kwTokensByProduct.set(
+      p.product_id,
+      (keywordsById.get(p.product_id) ?? []).flatMap((k) => fuzzyTokens(k)),
+    );
   }
   return fuzzyTier1(products, kwTokensByProduct, mention);
 }

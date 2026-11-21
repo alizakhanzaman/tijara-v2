@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "test_set": "TS-5",
+    "requirement": "ACC-5 / NF-12 (FR-70): Apriori finds 100% of planted co-purchase pairs; 0 returned rules below the thresholds",
+    "status": "DRAFT - generator parameters need review by a team member before the final run",
+    "drafted": "2026-11-21",
+    "how_it_is_built": "eval-ai-accuracy.ts generates the confirmed-order baskets deterministically from this spec (seeded PRNG, same baskets every run), in the style of seed-module8-bundles-demo.ts, and sends them to the real ai-service /suggest-bundles with the production default thresholds (min_support 0.10, min_confidence 0.30, min_lift 1.0, absolute floor 3 co-occurrences) and max_suggestions raised so ranking can't hide a planted pair.",
+    "pass_rules": [
+      "Planted pair found = a returned bundle containing both products of the pair.",
+      "Below-threshold rule = a returned bundle whose support < effective_min_support, confidence < min_confidence or lift < min_lift (as reported in params).",
+      "The decoy pair is planted below the support threshold on purpose; it must NOT be returned (a returned decoy is counted as a below-threshold rule)."
+    ]
+  },
+  "seed": 20261121,
+  "orders": 60,
+  "products": ["Atta", "Oil", "Tea", "Sugar", "Milk", "Eggs", "Bread", "Rice", "Daal", "Salt", "Ghee", "Soap", "Ketchup", "Biscuits", "Butter", "Yogurt", "Onions", "Potatoes", "Tomatoes", "Shampoo"],
+  "planted": [
+    { "pair": ["Atta", "Oil"], "orders": 12 },
+    { "pair": ["Tea", "Sugar"], "orders": 10 },
+    { "pair": ["Eggs", "Bread"], "orders": 9 },
+    { "pair": ["Rice", "Daal"], "orders": 8 }
+  ],
+  "decoy": { "pair": ["Ghee", "Ketchup"], "orders": 3, "note": "support 3/60 = 0.05, below min_support 0.10 - must not be returned" },
+  "filler": { "background_products": ["Salt", "Soap", "Biscuits", "Butter", "Yogurt", "Onions", "Potatoes", "Tomatoes", "Shampoo", "Milk"], "max_extra_items_per_order": 2, "note": "every order gets 0-2 random background products; planted and decoy products never appear as filler" }
+}

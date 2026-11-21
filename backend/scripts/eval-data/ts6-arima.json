@@ -1,0 +1,24 @@
+{
+  "_meta": {
+    "test_set": "TS-6",
+    "requirement": "ACC-6 / NF-13 (FR-79): ARIMA MAE lower than a naive mean-of-recent-weeks baseline for >= 70% of eligible products (last 4 weeks held out)",
+    "status": "DRAFT - parameters need review by a team member before the final run",
+    "drafted": "2026-11-21",
+    "how_it_is_built": "The Module 9 demo-seed products (seed-module9-forecast-demo.ts), regenerated with the seed's exact weekly formulas and sale-day offsets over 24 weeks, anchored to a fixed end date so the weekly buckets are the same on every run. The last 4 weeks are held out; the first 20 weeks of sale records go to the real ai-service /forecast-demand (weekly, horizon 4).",
+    "pass_rules": [
+      "Eligible product = >= 10 training sale records (the Module 9 training gate) and >= 14 weeks of training history.",
+      "Baseline = mean of the last 4 training weeks (naive mean-of-recent-weeks), repeated for the 4 held-out weeks.",
+      "MAE is computed over the 4 held-out weekly totals. A product passes when ARIMA MAE < baseline MAE."
+    ]
+  },
+  "anchor_end_date": "2026-11-22",
+  "weeks": 24,
+  "holdout_weeks": 4,
+  "baseline_window_weeks": 4,
+  "products": [
+    { "name": "Basmati Rice 5kg", "formula": "round(8 + w*0.42 + sin(w)*1.2), min 1, one sale/week at day offset 1", "note": "rising trend" },
+    { "name": "Sunflower Oil 5L", "formula": "round(6 + sin(w/2)*1.5), min 1, one sale/week at day offset 2", "note": "stable with gentle wave" },
+    { "name": "Sugar 1kg", "formula": "round(15 + cos(w/3)*2), split into two sales at day offsets 3 and 5", "note": "high stable" },
+    { "name": "Chocolate Bar", "formula": "2 units when w % 3 == 2, day offset 4", "note": "sparse - expected to be ineligible (< 10 records)" }
+  ]
+}

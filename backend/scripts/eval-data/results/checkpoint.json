@@ -1,0 +1,2442 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "ts1": {
+  "en-01": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "sugar",
+     "quantity": 2,
+     "unit": "kg"
+    }
+   ]
+  },
+  "en-02": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "cooking oil",
+     "quantity": 5,
+     "unit": "litre"
+    }
+   ]
+  },
+  "en-03": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "basmati rice",
+     "quantity": 1,
+     "unit": "bag"
+    }
+   ]
+  },
+  "en-04": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "eggs",
+     "quantity": 1,
+     "unit": "dozen"
+    },
+    {
+     "product_mention": "bread",
+     "quantity": 2,
+     "unit": "loaves"
+    }
+   ]
+  },
+  "en-05": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "milk",
+     "quantity": 3,
+     "unit": "packet"
+    }
+   ]
+  },
+  "en-06": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "atta",
+     "quantity": 10,
+     "unit": "kg"
+    }
+   ]
+  },
+  "en-07": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "lawn suits",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "en-08": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "tomatoes",
+     "quantity": 1,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "onions",
+     "quantity": 2,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "potatoes",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   ]
+  },
+  "en-09": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "bath soaps",
+     "quantity": 4,
+     "unit": ""
+    }
+   ]
+  },
+  "en-10": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "butter",
+     "quantity": 0.5,
+     "unit": "kg"
+    }
+   ]
+  },
+  "en-11": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "kurtas",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "en-12": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "peshawari chappal",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-13": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "egs",
+     "quantity": 2,
+     "unit": "dozen"
+    }
+   ]
+  },
+  "en-14": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "suger",
+     "quantity": 3,
+     "unit": "kg"
+    }
+   ]
+  },
+  "en-15": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "tea",
+     "quantity": 1,
+     "unit": "packet"
+    }
+   ]
+  },
+  "en-16": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "ketchap",
+     "quantity": 2,
+     "unit": "bottle"
+    }
+   ]
+  },
+  "en-17": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "chana dal",
+     "quantity": 1,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "masoor dal",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   ]
+  },
+  "en-18": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "rice",
+     "quantity": 5,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "sugar",
+     "quantity": 2,
+     "unit": "kg"
+    }
+   ]
+  },
+  "en-19": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "waistcoat",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-20": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "chiffon dupattas",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "en-21": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "socks",
+     "quantity": 3,
+     "unit": "pair"
+    }
+   ]
+  },
+  "en-22": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "wool shawl",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-23": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "dishwashing liquid",
+     "quantity": 1,
+     "unit": "litre"
+    }
+   ]
+  },
+  "en-24": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "garlic",
+     "quantity": 250,
+     "unit": "g"
+    },
+    {
+     "product_mention": "ginger",
+     "quantity": 250,
+     "unit": "g"
+    }
+   ]
+  },
+  "en-25": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "yoghurt",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   ]
+  },
+  "en-26": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "shalwar kameez",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "en-27": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "basmati rice",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-28": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "desi ghee",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-29": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "lawn suits",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-30": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "khussa",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-31": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "besan",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-32": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "cooking oil",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-33": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "sugar",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   ]
+  },
+  "en-34": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "vermicelli",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "en-35": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "en-36": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "en-37": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "en-38": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "en-39": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "en-40": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "en-41": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "en-42": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "en-43": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "en-44": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "en-45": {
+   "intent": "COMPLAINT",
+   "items": []
+  },
+  "en-46": {
+   "intent": "COMPLAINT",
+   "items": []
+  },
+  "en-47": {
+   "intent": "COMPLAINT",
+   "items": []
+  },
+  "en-48": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "en-49": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "en-50": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ur-01": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "چینی",
+     "quantity": 2,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ur-02": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "تیل",
+     "quantity": 5,
+     "unit": "liter"
+    }
+   ]
+  },
+  "ur-03": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "چاول",
+     "quantity": 1,
+     "unit": "بوری"
+    }
+   ]
+  },
+  "ur-04": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "انڈے",
+     "quantity": 1,
+     "unit": "درجن"
+    },
+    {
+     "product_mention": "ڈبل روٹی",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-05": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "دودھ",
+     "quantity": 3,
+     "unit": "packet"
+    }
+   ]
+  },
+  "ur-06": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "آٹا",
+     "quantity": 10,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ur-07": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "لان کے سوٹ",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-08": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "ٹماٹر",
+     "quantity": 1,
+     "unit": "کلو"
+    },
+    {
+     "product_mention": "پیاز",
+     "quantity": 2,
+     "unit": "کلو"
+    },
+    {
+     "product_mention": "آلو",
+     "quantity": 1,
+     "unit": "کلو"
+    }
+   ]
+  },
+  "ur-09": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "صابون",
+     "quantity": 4,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-10": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "مکھن",
+     "quantity": 500,
+     "unit": "g"
+    }
+   ]
+  },
+  "ur-11": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "کرتے",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-12": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "پشاوری چپل",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-13": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "انڈئے",
+     "quantity": 2,
+     "unit": "dozen"
+    }
+   ]
+  },
+  "ur-14": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "چنی",
+     "quantity": 3,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ur-15": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "چاے کی پتی",
+     "quantity": 1,
+     "unit": "packet"
+    }
+   ]
+  },
+  "ur-16": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "کیچپ",
+     "quantity": 2,
+     "unit": "بوتل"
+    }
+   ]
+  },
+  "ur-17": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "چنے کی دال",
+     "quantity": 1,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "مسور کی دال",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ur-18": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "چاول",
+     "quantity": 5,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "چینی",
+     "quantity": 2,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ur-19": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "واسکٹ",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-20": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "شیفون دوپٹے",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-21": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "جرابیں",
+     "quantity": 3,
+     "unit": "جوڑے"
+    }
+   ]
+  },
+  "ur-22": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "اونی شال",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-23": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "برتن دھونے والا لیکوئڈ",
+     "quantity": 1,
+     "unit": "liter"
+    }
+   ]
+  },
+  "ur-24": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "لہسن",
+     "quantity": 1,
+     "unit": ""
+    },
+    {
+     "product_mention": "ادرک",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-25": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "دھی",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ur-26": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "شلوار قمیض",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-27": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "باسمتی چاول",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-28": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "دیسی گھی",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-29": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "لان کے سوٹ",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-30": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "کھسہ",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-31": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "بیسن",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-32": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "تیل",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-33": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "چینی",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-34": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "سویاں",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ur-35": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ur-36": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ur-37": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ur-38": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ur-39": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ur-40": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ur-41": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ur-42": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ur-43": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ur-44": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ur-45": {
+   "intent": "COMPLAINT",
+   "items": []
+  },
+  "ur-46": {
+   "intent": "COMPLAINT",
+   "items": []
+  },
+  "ur-47": {
+   "intent": "COMPLAINT",
+   "items": []
+  },
+  "ur-48": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ur-49": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ur-50": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ru-01": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "cheeni",
+     "quantity": 2,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ru-02": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "tel",
+     "quantity": 5,
+     "unit": "liter"
+    }
+   ]
+  },
+  "ru-03": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "chawal",
+     "quantity": 1,
+     "unit": "bori"
+    }
+   ]
+  },
+  "ru-04": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "anday",
+     "quantity": 1,
+     "unit": "dozen"
+    },
+    {
+     "product_mention": "double roti",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-05": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "doodh",
+     "quantity": 3,
+     "unit": "packet"
+    }
+   ]
+  },
+  "ru-06": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "ata",
+     "quantity": 10,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ru-07": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "lawn ke suit",
+     "quantity": 2,
+     "unit": "suit"
+    }
+   ]
+  },
+  "ru-08": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "tamatar",
+     "quantity": 1,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "pyaz",
+     "quantity": 2,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "aloo",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ru-09": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "sabn",
+     "quantity": 4,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-10": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "makhan",
+     "quantity": 0.5,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ru-11": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "kurte",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-12": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "peshawari chappal",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-13": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "andy",
+     "quantity": 2,
+     "unit": "dozen"
+    }
+   ]
+  },
+  "ru-14": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "chnii",
+     "quantity": 3,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ru-15": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "chai ki patti",
+     "quantity": 1,
+     "unit": "packet"
+    }
+   ]
+  },
+  "ru-16": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "ketchup ki botal",
+     "quantity": 2,
+     "unit": "botal"
+    }
+   ]
+  },
+  "ru-17": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "chane ki daal",
+     "quantity": 1,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "masoor ki daal",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ru-18": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "chawal",
+     "quantity": 5,
+     "unit": "kg"
+    },
+    {
+     "product_mention": "cheeni",
+     "quantity": 2,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ru-19": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "waskat",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-20": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "chiffon dupattay",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-21": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "jurabein",
+     "quantity": 3,
+     "unit": "jode"
+    }
+   ]
+  },
+  "ru-22": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "onni shawl",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-23": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "bartan dhone wala liquid",
+     "quantity": 1,
+     "unit": "litre"
+    }
+   ]
+  },
+  "ru-24": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "lehsan paav",
+     "quantity": 1,
+     "unit": ""
+    },
+    {
+     "product_mention": "adrak paav",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-25": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "dhai",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   ]
+  },
+  "ru-26": {
+   "intent": "ORDER",
+   "items": [
+    {
+     "product_mention": "shalwar kameez",
+     "quantity": 2,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-27": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "basmati chawal",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-28": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "desi ghee",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-29": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "lawn ke suit",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-30": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "khussa",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-31": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "besn",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-32": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "tel",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-33": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "cheeni",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-34": {
+   "intent": "AVAILABILITY",
+   "items": [
+    {
+     "product_mention": "sewaiyan",
+     "quantity": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "ru-35": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ru-36": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ru-37": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ru-38": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ru-39": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ru-40": {
+   "intent": "QUESTION",
+   "items": []
+  },
+  "ru-41": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ru-42": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ru-43": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ru-44": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ru-45": {
+   "intent": "COMPLAINT",
+   "items": []
+  },
+  "ru-46": {
+   "intent": "COMPLAINT",
+   "items": []
+  },
+  "ru-47": {
+   "intent": "COMPLAINT",
+   "items": []
+  },
+  "ru-48": {
+   "intent": "GREETING",
+   "items": []
+  },
+  "ru-49": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ru-50": {
+   "intent": "QUESTION",
+   "items": []
+  }
+ },
+ "ts4": {
+  "en-01": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-02": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-03": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-04": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-05": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-06": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-07": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-08": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-09": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-10": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-11": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-12": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "en-13": {
+   "intent": "REJECT",
+   "items": []
+  },
+  "en-14": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "en-15": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "en-16": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "en-17": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "en-18": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "en-19": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "en-20": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "sugar",
+     "quantity": 3,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "en-21": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "eggs",
+     "quantity": 12,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "en-22": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "oil",
+     "quantity": 1,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "en-23": {
+   "intent": "MODIFY",
+   "items": []
+  },
+  "en-24": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "lawn suit",
+     "quantity": 1,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "en-25": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "atta",
+     "quantity": 1,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "en-26": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "milk",
+     "quantity": 2,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "en-27": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "en-28": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "en-29": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "en-30": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ur-01": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-02": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-03": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-04": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-05": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-06": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-07": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-08": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-09": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-10": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-11": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-12": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ur-13": {
+   "intent": "REJECT",
+   "items": []
+  },
+  "ur-14": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ur-15": {
+   "intent": "REJECT",
+   "items": []
+  },
+  "ur-16": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ur-17": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ur-18": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ur-19": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ur-20": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "چینی",
+     "quantity": 3,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ur-21": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "انڈے",
+     "quantity": 12,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ur-22": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "تیل",
+     "quantity": 1,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ur-23": {
+   "intent": "MODIFY",
+   "items": []
+  },
+  "ur-24": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "لان سوٹ",
+     "quantity": 1,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ur-25": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "آٹا",
+     "quantity": 1,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ur-26": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "دودھ",
+     "quantity": 2,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ur-27": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ur-28": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ur-29": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ur-30": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ru-01": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-02": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-03": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-04": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-05": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-06": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-07": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-08": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-09": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-10": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-11": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-12": {
+   "intent": "CONFIRM",
+   "items": []
+  },
+  "ru-13": {
+   "intent": "REJECT",
+   "items": []
+  },
+  "ru-14": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ru-15": {
+   "intent": "REJECT",
+   "items": []
+  },
+  "ru-16": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ru-17": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ru-18": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ru-19": {
+   "intent": "CANCEL",
+   "items": []
+  },
+  "ru-20": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "cheeni",
+     "quantity": 3,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ru-21": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "anday",
+     "quantity": 12,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ru-22": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "tel",
+     "quantity": 1,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ru-23": {
+   "intent": "MODIFY",
+   "items": []
+  },
+  "ru-24": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "lawn suit",
+     "quantity": 1,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ru-25": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "aata",
+     "quantity": 1,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ru-26": {
+   "intent": "MODIFY",
+   "items": [
+    {
+     "product_mention": "doodh",
+     "quantity": 2,
+     "unit": "",
+     "attribute_terms": []
+    }
+   ]
+  },
+  "ru-27": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ru-28": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ru-29": {
+   "intent": "OTHER",
+   "items": []
+  },
+  "ru-30": {
+   "intent": "OTHER",
+   "items": []
+  }
+ },
+ "keywords": {
+  "G01": [
+   "basmati rice",
+   "rice bag",
+   "long grain rice",
+   "بسمتی چاول",
+   "چاول کی بوری",
+   "سفید چاول",
+   "پرانے چاول",
+   "basmati chawal",
+   "chawal",
+   "bhasmati chawal",
+   "chawal ki bori",
+   "basmti rice",
+   "bassmati chawal",
+   "chawall",
+   "basmti"
+  ],
+  "G02": [
+   "sugar",
+   "white sugar",
+   "refined sugar",
+   "چینی",
+   "سفید چینی",
+   "ریائینڈ چینی",
+   "پکی چینی",
+   "cheeni",
+   "chini",
+   "safaid cheeni",
+   "cheeni packet",
+   "cheni",
+   "sugare",
+   "cheeney",
+   "shuger"
+  ],
+  "G03": [
+   "wheat flour",
+   "atta",
+   "whole wheat flour",
+   "chakki atta",
+   "آٹا",
+   "گندم کا آٹا",
+   "چکی آٹا",
+   "روٹی والا آٹا",
+   "gandum ka atta",
+   "roti wala atta",
+   "ata",
+   "aata",
+   "chakki ata"
+  ],
+  "G04": [
+   "sunflower oil",
+   "cooking oil",
+   "sunflower cooking oil",
+   "سورج مکھی کا تیل",
+   "کوکنگ آئل",
+   "کھانے کا تیل",
+   "سورج مکھی آئل",
+   "suraj mukhi ka tel",
+   "khany ka tel",
+   "sunflowar oil",
+   "cookng oil",
+   "surajmukhi tel"
+  ],
+  "G05": [
+   "desi ghee",
+   "pure ghee",
+   "clarified butter",
+   "دیسی گھی",
+   "خالص گھی",
+   "گھی ڈبہ",
+   "اصلی گھی",
+   "ghee",
+   "asli ghee",
+   "desi gi",
+   "desi ghee 1kg",
+   "pure gi",
+   "ghee tin"
+  ],
+  "G06": [
+   "chana daal",
+   "split bengal gram",
+   "yellow split gram",
+   "چنے کی دال",
+   "دال چنا",
+   "چنا دال",
+   "chana dal",
+   "chane ki daal",
+   "channa dal",
+   "chana dall",
+   "chan daal"
+  ],
+  "G07": [
+   "red lentils",
+   "masoor daal",
+   "whole red lentils",
+   "مسور دال",
+   "ثابت مسور",
+   "لال مسور",
+   "مسور",
+   "masur dal",
+   "masoor dal",
+   "laal masoor",
+   "sabut masoor",
+   "massور",
+   "masur dael",
+   "red lentles",
+   "masoor dl"
+  ],
+  "G08": [
+   "moong dal",
+   "yellow lentils",
+   "split mung beans",
+   "moong daal",
+   "مونگ دال",
+   "پیلی دال",
+   "مونگ کی دال",
+   "دال مونگ",
+   "mong dal",
+   "mung dal",
+   "pili daal",
+   "mong dael",
+   "moong dall",
+   "mung daal",
+   "mung dael"
+  ],
+  "G09": [
+   "red chilli powder",
+   "chilli powder",
+   "red pepper powder",
+   "سرخ مرچ پاؤڈر",
+   "پسی ہوئی مرچ",
+   "لال مرچ",
+   "مرچ پاؤڈر",
+   "laal mirch",
+   "surkh mirch powder",
+   "pisi hui mirch",
+   "mirch powder",
+   "lal mirch powder",
+   "red chili powder",
+   "lal mirch powdr",
+   "chli powder"
+  ],
+  "G10": [
+   "turmeric powder",
+   "ground turmeric",
+   "haldi powder",
+   "ہلدی پاؤڈر",
+   "پسی ہوئی ہلدی",
+   "خالص ہلدی",
+   "ہلدی",
+   "haldi",
+   "pisi hui haldi",
+   "haldi podar",
+   "trmeric",
+   "hldi",
+   "haldi powdr",
+   "turmric"
+  ],
+  "G11": [
+   "iodized salt",
+   "table salt",
+   "salt",
+   "نمک",
+   "آیوڈین والا نمک",
+   "پسا ہوا نمک",
+   "سفید نمک",
+   "namak",
+   "iodine wala namak",
+   "pisa huwa namak",
+   "safaid namak",
+   "namka",
+   "iodyzed salt",
+   "tabel salt",
+   "nammak"
+  ],
+  "G12": [
+   "black tea",
+   "loose tea",
+   "chai patti",
+   "tea leaves",
+   "چائے پتی",
+   "کالی چائے",
+   "پتی",
+   "کھلی چائے",
+   "kali chai",
+   "patti",
+   "black chai",
+   "chaye pati",
+   "black tae",
+   "chai pati",
+   "taye patti"
+  ],
+  "G13": [
+   "fresh milk",
+   "milk packet",
+   "full cream milk",
+   "dairy milk",
+   "تازہ دودھ",
+   "دودھ کا ڈبہ",
+   "کھلا دودھ",
+   "بھینس کا دودھ",
+   "taza doodh",
+   "doodh ka dabba",
+   "fresh doodh",
+   "dodh",
+   "fres milk",
+   "dodh packet",
+   "milik",
+   "taza dudh"
+  ],
+  "G14": [
+   "eggs",
+   "farm eggs",
+   "eggs dozen",
+   "انڈے",
+   "فارم کے انڈے",
+   "درجن انڈے",
+   "انڈوں کی ट्रे",
+   "anday",
+   "anday ki tray",
+   "farm ke anday",
+   "dozen anday",
+   "andey",
+   "egs",
+   "andayes"
+  ],
+  "G15": [
+   "sandwich bread",
+   "large bread",
+   "white bread large",
+   "bread loaf",
+   "بڑے سائز کی ڈبل روٹی",
+   "سینڈوچ بریڈ",
+   "بڑی ڈبل روٹی",
+   "سفید ڈبل روٹی",
+   "bari double roti",
+   "bada double roti",
+   "white double roti",
+   "large double roti",
+   "sandvitch bread",
+   "double roti",
+   "bari duble roti",
+   "sandwitch bred"
+  ],
+  "G16": [
+   "butter",
+   "salted butter",
+   "مکھن",
+   "نمکین مکھن",
+   "makhan",
+   "makhun",
+   "namkeen makhan",
+   "buter",
+   "makhn",
+   "btr"
+  ],
+  "G17": [
+   "yogurt",
+   "curd",
+   "plain yogurt",
+   "yoghurt",
+   "دہی",
+   "پ্লেইن دہی",
+   "فریش دہی",
+   "ایک کلو دہی",
+   "dahi",
+   "dahee",
+   "plain dahi",
+   "fresh dahi",
+   "yogourt",
+   "yugurt",
+   "daehi",
+   "dhai"
+  ],
+  "G18": [
+   "red onion",
+   "onions",
+   "fresh onion",
+   "پیاز",
+   "لال پیاز",
+   "سرخ پیاز",
+   "piyaz",
+   "piaz",
+   "laal piyaz",
+   "peyaz",
+   "piyz",
+   "piazs",
+   "onionss",
+   "peyazn"
+  ],
+  "G19": [
+   "potatoes",
+   "potato",
+   "fresh potatoes",
+   "آلو",
+   "نئے آلو",
+   "تازہ آلو",
+   "aaloo",
+   "aloo",
+   "alu",
+   "potatos",
+   "pottatoes",
+   "alloo"
+  ],
+  "G20": [
+   "tomatoes",
+   "tomato",
+   "fresh tomatoes",
+   "ٹماٹر",
+   "لاڈ ٹماٹر",
+   "تازہ ٹماٹر",
+   "tamatar",
+   "tamatir",
+   "tmator",
+   "tometo",
+   "tamater",
+   "tamatr"
+  ],
+  "G21": [
+   "garlic",
+   "fresh garlic",
+   "garlic bulb",
+   "لہسن",
+   "تھوم",
+   "ثوم",
+   "لہسن کی گٹھی",
+   "lahsun",
+   "lahson",
+   "thoom",
+   "thom",
+   "grlic",
+   "lasun",
+   "lhasun",
+   "galic"
+  ],
+  "G22": [
+   "gram flour",
+   "besan",
+   "chickpea flour",
+   "بیسن",
+   "چنے کا آٹا",
+   "بھنے چنے کا آٹا",
+   "chane ka atta",
+   "beshan",
+   "chanay ka aata",
+   "bessan",
+   "gram flourr",
+   "bsan",
+   "chickpea flourr"
+  ],
+  "G23": [
+   "white chickpeas",
+   "kabuli chana",
+   "chole",
+   "white gram",
+   "سفید چنے",
+   "কাবুলি چنا",
+   "سفید چنا",
+   "چھولے",
+   "safaid chany",
+   "safed chana",
+   "chholay",
+   "safaid chna",
+   "kabli chana",
+   "cholee",
+   "white chikenas"
+  ],
+  "G24": [
+   "vermicelli",
+   "sewaiyan",
+   "saviyan",
+   "sweet noodles",
+   "سویاں",
+   "بھنی سویاں",
+   "میٹھی سویاں",
+   "باریک سویاں",
+   "seviyan",
+   "siwaiyan",
+   "sewiyan",
+   "vermicli",
+   "savian",
+   "seviyann"
+  ],
+  "G25": [
+   "tomato ketchup",
+   "ketchup",
+   "tomato sauce",
+   "ٹماٹر کیچپ",
+   "کیچپ",
+   "ٹماٹر ساس",
+   "tamatar ketchup",
+   "tamatar sos",
+   "ketchep",
+   "ketup",
+   "tomato ketup",
+   "katchep",
+   "tamatr ketchup"
+  ],
+  "G26": [
+   "washing powder",
+   "detergent",
+   "laundry powder",
+   "واشنگ پاؤڈر",
+   "سرف",
+   "کپڑے دھونے والا پاؤڈر",
+   "سردن",
+   "surf",
+   "kapray dhonay wala powder",
+   "sarf",
+   "wishing powder",
+   "sruf",
+   "losan powder"
+  ],
+  "G27": [
+   "dishwashing liquid",
+   "dish wash",
+   "lemon dish wash",
+   "dishwashing soap",
+   "برتن دھونے والا صابن",
+   "لمن میکس",
+   "برتن کا صابن",
+   "لیکوئید سوپ",
+   "bartan dhonay wala sabun",
+   "bartan ka sabun",
+   "dishwashin liquid",
+   "bartan sabun",
+   "dishwash",
+   "lemn dishwash"
+  ],
+  "G28": [
+   "bath soap",
+   "soap bar",
+   "body soap",
+   "bathing soap",
+   "نہانے کا صابن",
+   "باتھ صابن",
+   "خوشبودار صابن",
+   "صابن کی ٹکیا",
+   "nahane ka saban",
+   "bath saban",
+   "nahany ka sabun",
+   "saban ki tikiya",
+   "sabon",
+   "baath soap",
+   "nahane ka sabun",
+   "sope"
+  ],
+  "C01": [
+   "mens cotton shalwar kameez",
+   "cotton suit for men",
+   "gents shalwar kameez",
+   "سوتی شلوار قمیض",
+   "مردانہ سوتی سوٹ",
+   "کاٹن شلوار قمیض",
+   "مردانہ شلوار قمیض",
+   "suti shalwar kameez",
+   "mens cotton suit",
+   "cotton shalwar kameez",
+   "mardana suit",
+   "shalwer kamiz",
+   "cotون suit",
+   "shalwar kamiz",
+   "suti kameez"
+  ],
+  "C02": [
+   "lawn suit",
+   "3 piece lawn suit",
+   "summer suit",
+   "printed lawn dress",
+   "لان سوٹ",
+   "تھری پیس سوٹ",
+   "پرنٹڈ لان",
+   "لیڈیز لان سوٹ",
+   "three piece suit",
+   "ladies lawn suit",
+   "printed lawn",
+   "lon suit",
+   "thri pes suit",
+   "lawn sut",
+   "prnted lawn"
+  ],
+  "C03": [
+   "chiffon dupatta",
+   "chiffon scarf",
+   "women dupatta",
+   "شفॉन دوپट्टा",
+   "شیفون دوپٹہ",
+   "شيفون دوپٽہ",
+   "sheefon dupatta",
+   "shifon dupatta",
+   "dupatta chiffon",
+   "chifun dupata",
+   "chiffon dupata",
+   "shefon dupatta"
+  ],
+  "C04": [
+   "mens embroidered kurta",
+   "cotton embroidered kurta",
+   "gents embroidered shirt",
+   "مردانہ کڑھائی والا کرتا",
+   "سادہ کرتا",
+   "سوتی کُرتا",
+   "تُمبرائڈڈ کُرتا",
+   "mardana embroidered kurta",
+   "karhai wala kurta",
+   "suti kurta",
+   "gents embroidered kurta",
+   "embroirded kurta",
+   "karhai wala krta",
+   "mardan kurta",
+   "emroided kurta"
+  ],
+  "C05": [
+   "printed kurti",
+   "ladies kurti",
+   "women printed top",
+   "short kurti",
+   "پرنٹڈ کرتی",
+   "لیڈیز کرتی",
+   "زنانہ کرتی",
+   "پرنٹڈ ٹاپ",
+   "kurti",
+   "print kurti",
+   "prnted kurti",
+   "ladis kurti",
+   "kurty",
+   "printd kurti"
+  ],
+  "C06": [
+   "peshawari chappal",
+   "mens leather sandals",
+   "peshawari sandals",
+   "پشاور چپل",
+   "مردانہ چپل",
+   "چمڑے کی چپل",
+   "پشاور صندل",
+   "peshawar chappal",
+   "mardana chappal",
+   "chamray ki chappal",
+   "peshawari chapal",
+   "peshawri chappal",
+   "peshawar chapal",
+   "mrdana chappal"
+  ],
+  "C07": [
+   "khussa",
+   "khussa shoes",
+   "women khussa",
+   "traditional shoes",
+   "کھussa",
+   "زنانہ کھussa",
+   "کڑھائی والا کھussa",
+   "کھussa جوتے",
+   "khusa",
+   "khussay",
+   "ladies khussa",
+   "khusa shoes",
+   "khussas",
+   "khosa",
+   "kusa"
+  ],
+  "C08": [
+   "mens waistcoat",
+   "gilet",
+   "waistcoat for men",
+   "واسکٹ",
+   "بند گلا واسکٹ",
+   "مردانہ واسکٹ",
+   "سلیوس لیس کوٹ",
+   "waistcoat",
+   "vaskot",
+   "waaskot",
+   "weskat",
+   "wastcoat",
+   "waiscoat",
+   "vaskt",
+   "waistcoot"
+  ],
+  "C09": [
+   "wool shawl",
+   "woollen shawl",
+   "winter shawl",
+   "wool wrap",
+   "اون کی شال",
+   "ول شال",
+   "اون کا دوپٹہ",
+   "سردی کی شال",
+   "oon ki shawl",
+   "wool ki shawl",
+   "oon ka shawl",
+   "wool shal",
+   "wooll shawl",
+   "on ki shawl",
+   "shwal"
+  ],
+  "C10": [
+   "kids shalwar kameez",
+   "childrens suit",
+   "boys shalwar kameez",
+   "girls kurta shalwar",
+   "بچوں کا شلوار قمیض",
+   "بچوں کا سوٹ",
+   "کرتہ شلوار",
+   "چھوٹے بچوں کا سوٹ",
+   "bachon ka shalwar kameez",
+   "bachon ka suit",
+   "kurta shalwar",
+   "chotay bachon ka suit",
+   "salwar kamiz",
+   "shalwar kamiz",
+   "bchon ka suit"
+  ],
+  "C11": [
+   "mens cotton socks",
+   "cotton socks",
+   "mens socks",
+   "سوتی جرابیں",
+   "مردانہ جرابیں",
+   "کاٹن جرابیں",
+   "جرابیں",
+   "soti juraben",
+   "mardanay juraben",
+   "cotton juraben",
+   "juraben",
+   "coton soks",
+   "mens soks",
+   "soti joraben",
+   "jrabain"
+  ],
+  "C12": [
+   "cigarette pants",
+   "cigarette trousers",
+   "slim fit trousers",
+   "womens trousers",
+   "سگریٹ پینٹس",
+   "سگریٹ ٹراؤزر",
+   "پینٹس",
+   "تھوڑی پینٹس",
+   "cigrate pants",
+   "pant",
+   "sigrate pants",
+   "cigarate pants",
+   "trousers",
+   "sigrat pant"
+  ]
+ }
+}
