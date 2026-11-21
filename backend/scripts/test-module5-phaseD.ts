@@ -9,7 +9,7 @@
  *   [F] reject, [G] retailer isolation, plus a low-stock-notification crossing.
  *
  *   LOOP + MULTILINGUAL (needs the ai-service at AI_SERVICE_URL) — drives
- *   processMessageEvent end-to-end: [H] confirm, [I] reject, [J] modify re-draft,
+ *   processMessageEvent end-to-end: [H] confirm, [I] reject, [J] modify (merge / explicit replace),
  *   [K] expiry, [L] confirm/reject/modify across English/Urdu/Roman-Urdu. These
  *   are deterministic when the ai-service runs with AI_STUB_MODE=true; against
  *   real Gemini they SKIP (not fail) on 403/429. Skipped entirely if the
@@ -43,7 +43,7 @@ async function main() {
     if (!cond) failures += 1;
   };
   const isGeminiUnavailable = (err: unknown) =>
-    /429|RESOURCE_EXHAUSTED|quota|403|401|PERMISSION_DENIED|API key not valid|API_KEY_INVALID/i.test(
+    /429|RESOURCE_EXHAUSTED|quota|503|UNAVAILABLE|high demand|403|401|PERMISSION_DENIED|API key not valid|API_KEY_INVALID/i.test(
       String((err as Error)?.message ?? err),
     );
 
@@ -305,13 +305,30 @@ async function main() {
         check("reject → draftAction=cancelled", iOut.draftAction === "cancelled", String(iOut.draftAction));
         check("draft CANCELLED, no order", iDraft?.draft_status === "CANCELLED" && (await prisma.order.count({ where: { draft_id: i.draftId } })) === 0);
 
-        // [J] Modify through the loop
-        console.log("\n[J] Loop: modify → old draft CANCELLED, new draft created");
+        // [J] Modify through the loop. Context-aware policy (2026-08-03): naming an
+        // item while a draft is PENDING MERGES into the SAME draft (a non-additive
+        // quantity SETS the line); only an explicit replace ("instead"/"only"/
+        // "sirf"/"start over") supersedes the old draft and re-drafts from scratch.
+        console.log("\n[J] Loop: modify → merge into same draft; explicit replace → supersede");
+        const sugarQty = async (draftId: string) => {
+          const d = await prisma.draftOrder.findUnique({ where: { draft_id: draftId } });
+          const items = (d?.draft_content as { items: { product_id: string; quantity: number }[] } | undefined)?.items ?? [];
+          return { status: d?.draft_status, qty: items.find((i) => i.product_id === sugar.product_id)?.quantity, lines: items.length };
+        };
+        // J1: plain quantity change → same draft, quantity set (1 → 3), still PENDING
         const j = await seedPendingDraft(`loop-modify-${stamp}`, 1);
         const jOut = await fireMessage(R1, j.cust.customer_id, `loop-modify-${stamp}`, "3 kg sugar");
-        const jOld = await prisma.draftOrder.findUnique({ where: { draft_id: j.draftId } });
-        check("modify → old draft superseded (CANCELLED)", jOld?.draft_status === "CANCELLED");
-        check("modify → a new draft exists", jOut.draftAction === "modified" && !!jOut.draftId && jOut.draftId !== j.draftId, String(jOut.draftAction));
+        const jSame = await sugarQty(j.draftId);
+        check("modify → merged into the SAME draft (draftAction=added)", jOut.draftAction === "added" && jOut.draftId === j.draftId, `${jOut.draftAction} ${jOut.draftId === j.draftId ? "same" : "different"} draft`);
+        check("modify → draft still PENDING, one line", jSame.status === "PENDING" && jSame.lines === 1, `${jSame.status} lines=${jSame.lines}`);
+        check("modify → sugar quantity SET to 3 (not bumped to 4)", jSame.qty === 3, String(jSame.qty));
+        // J2: explicit replace → old draft CANCELLED, a new draft created
+        const j2 = await seedPendingDraft(`loop-replace-${stamp}`, 1);
+        const j2Out = await fireMessage(R1, j2.cust.customer_id, `loop-replace-${stamp}`, "5 kg sugar instead");
+        const j2Old = await sugarQty(j2.draftId);
+        check("replace → old draft superseded (CANCELLED)", j2Old.status === "CANCELLED", String(j2Old.status));
+        check("replace → a new draft exists", j2Out.draftAction === "modified" && !!j2Out.draftId && j2Out.draftId !== j2.draftId, String(j2Out.draftAction));
+        if (j2Out.draftId) check("replace → new draft has sugar × 5", (await sugarQty(j2Out.draftId)).qty === 5, String((await sugarQty(j2Out.draftId)).qty));
 
         // [K] Expiry through the loop
         console.log("\n[K] Loop: expired draft → EXPIRED, session closed, restart prompt");
@@ -345,7 +362,7 @@ async function main() {
         }
         check("multilingual draft-reply intents (>=7/8)", ok >= 7, `${ok}/${cases.length}`);
       } catch (err) {
-        if (isGeminiUnavailable(err)) console.log("  SKIP: loop/multilingual (Gemini 403/429) — re-run later or use AI_STUB_MODE=true");
+        if (isGeminiUnavailable(err)) console.log("  SKIP: loop/multilingual (Gemini 403/429/503) — re-run later or use AI_STUB_MODE=true");
         else throw err;
       }
     }
@@ -363,6 +380,10 @@ async function main() {
       await prisma.agentSession.deleteMany({ where: { retailer_id: r.id } });
       await prisma.messageEvent.deleteMany({ where: { retailer_id: r.id } });
       await prisma.customer.deleteMany({ where: { retailer_id: r.id } });
+      // The agent's keyword self-heal (ensureKeywordsBackfilled) creates mappings
+      // during the loop blocks; they FK to Product, so clear them first.
+      await prisma.productKeywordMapping.deleteMany({ where: { retailer_id: r.id } });
+      await prisma.productVectorIndex.deleteMany({ where: { retailer_id: r.id } });
       await prisma.product.deleteMany({ where: { retailer_id: r.id } });
       await prisma.retailer.deleteMany({ where: { retailer_id: r.id } });
       await prisma.user.deleteMany({ where: { user_id: r.userId } });

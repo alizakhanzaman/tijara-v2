@@ -33,10 +33,11 @@ import vendors  # Module 3 FE-6 vendor-recommendation justification (no heavy im
 # Load ai-service/.env regardless of the process's working directory.
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
-# gemini-flash-latest is an alias that always resolves to the current fast Flash
-# model, so it won't get gated/retired the way a pinned version can. Override
-# with GEMINI_MODEL in .env if you need a specific version.
-DEFAULT_MODEL = "gemini-flash-latest"
+# Pinned to a concrete model version (SRS v1.2 OE-6 / CON-4), NOT a "-latest"
+# alias, so behaviour and accuracy figures stay reproducible. gemini-3.5-flash-lite
+# is multimodal (text + vision) and fits the free-tier quota. Override with
+# GEMINI_MODEL / VISION_MODEL in .env.
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 app = FastAPI(title="Tijara AI Service", version="0.1.0")
 
