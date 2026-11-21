@@ -1,18 +1,18 @@
 # AI Prompt Specifications (SRS Appendix H source)
 
-**Project:** Tijara · **Prepared:** 21 November 2026 · **Code state:** commit `643b8d4` (branch `redesign/bottle-green`)
-**Sources:** `ai-service/main.py`, `ai-service/vendors.py`, `backend/src/modules/agent/agent.service.ts`, `backend/src/modules/agent/agent.aiClient.ts`
+**Project:** Tijara · **Prepared:** 21 November 2026 · **Code state:** commit `643b8d4` (branch `redesign/bottle-green`); P-7 added 21 November 2026 (NF-10 fix)
+**Sources:** `ai-service/main.py`, `ai-service/vendors.py`, `backend/src/modules/agent/agent.service.ts`, `backend/src/modules/agent/agent.aiClient.ts`, `backend/src/modules/agent/matching.service.ts`
 
-This file reproduces the **exact** prompt text sent to Gemini for the six Module 1–5 AI calls. Values inserted at run time are shown as `{placeholders}`. Line breaks are shown where the code inserts `\n`; everything else is one continuous line in the code.
+This file reproduces the **exact** prompt text sent to Gemini for the seven Module 1–5 AI calls. Values inserted at run time are shown as `{placeholders}`. Line breaks are shown where the code inserts `\n`; everything else is one continuous line in the code.
 
-## Common to all six calls
+## Common to all seven calls
 
 | Item | Value |
 |---|---|
 | SDK | `google-genai` (`client.models.generate_content`) |
 | Text model | `GEMINI_MODEL` env var, code default `DEFAULT_MODEL = "gemini-3.5-flash-lite"` (pinned version, not a `-latest` alias; SRS OE-6 / CON-4) |
 | Vision model (P-5 only) | `VISION_MODEL` env var, falling back to `GEMINI_MODEL`, then `DEFAULT_MODEL`. Both are set to `gemini-3.5-flash-lite` in `ai-service/.env` |
-| JSON mode | P-1, P-2, P-3, P-5, P-6 call Gemini with `GenerateContentConfig(response_mime_type="application/json")` via `_gemini_json` / `_gemini_json_image`. No `response_schema` is set on any call: the JSON shape is specified in the prompt text and validated in code after parsing. P-4 is plain text (no JSON mode). |
+| JSON mode | P-1, P-2, P-3, P-5, P-6, P-7 call Gemini with `GenerateContentConfig(response_mime_type="application/json")` via `_gemini_json` / `_gemini_json_image`. No `response_schema` is set on any call: the JSON shape is specified in the prompt text and validated in code after parsing. P-4 is plain text (no JSON mode). |
 | Errors | Gemini/network failure → HTTP 502 `"Gemini request failed: …"`; non-JSON or non-object reply → 502; missing `GEMINI_API_KEY` → 503 |
 | Stub mode | With `AI_STUB_MODE=true` none of these prompts is sent; each endpoint returns a deterministic rule-based answer of the same shape (for offline tests). |
 
@@ -26,6 +26,7 @@ Summary:
 | P-4 | `POST /generate-reply` | `GEMINI_MODEL` | No (plain text) | free text | `reply` (string), `model` (string) |
 | P-5 | `POST /extract-order-from-image` | `VISION_MODEL` → `GEMINI_MODEL` | Yes | `intent`, `items[]` {`product_mention`, `quantity`, `unit`, `attribute_terms`} | same shape as P-2 |
 | P-6 | `POST /recommend-vendor` | `GEMINI_MODEL` | Yes | `justification` | `justification` (string), `model` (string) |
+| P-7 | `POST /translate-mention` | `GEMINI_MODEL` | Yes | `english` | `english` (string), `model` (string) |
 
 ---
 
@@ -245,3 +246,36 @@ Retailer instructions: {additional_instructions, or "none"}
 **Post-processing:** `justification` is trimmed; an empty value → HTTP 502 `"Gemini returned no justification."`.
 
 **Endpoint response:** `{"justification": string, "model": string}`. The backend stores it in `VendorRecommendation` (one current recommendation per product; the retailer can override it, FE-7).
+
+---
+
+## P-7 — Product-mention translation for the semantic tier (`POST /translate-mention`)
+
+**Added:** 21 November 2026, to fix NF-10 (FR-42). **Purpose:** the semantic tier's embedding model (`paraphrase-multilingual-MiniLM-L12-v2`, CON-5 / OE-5) gives correct Urdu-script and Roman-Urdu paraphrases low similarity scores. So the customer's product mention is also translated into a short English product name and searched with that.
+
+**When it is called:** only when tier-1 keyword matching finds **no** match for a mention, i.e. on every tier-2 (semantic) lookup (`semanticSearch()` in `matching.service.ts`, used by `matchMention`). The translation request runs in parallel with the FAISS search on the original text. If the English text differs from the mention, a second FAISS search runs on it, and the result with the **higher top score** is kept. The 0.55 accept and 0.40 "did you mean" thresholds are then applied to that score unchanged. The call is best-effort: a Gemini failure (quota, 503) or an English text equal to the mention keeps the original-text result.
+
+**Request fields:** `mention` (required, the product words from NER).
+**Model:** `GEMINI_MODEL` (`gemini-3.5-flash-lite`) · **JSON mode:** yes (`_gemini_json`) · **Response schema:** none (shape in prompt). Prompt constant: `TRANSLATE_MENTION_PROMPT` in `main.py`.
+
+**Prompt (exact):**
+
+```text
+A customer of a small Pakistani shop wrote this product mention, which may be in English, Urdu script or Roman Urdu, and may be misspelled or describe the product instead of naming it.
+Translate it into a short English product name (1 to 5 words) that a shop catalogue would use.
+Rules:
+- Translate only what the customer wrote. Do not add a brand, size or quantity that is not in the mention.
+- Leave out quantities, units and filler words.
+- Keep brand names as they are.
+- If it is already an English product name, return it unchanged.
+Return JSON only: {"english": "<short English product name>"}
+Mention: {mention}
+```
+
+`{mention}` is the request's `mention` with surrounding whitespace removed.
+
+**Gemini output (expected JSON):** `{"english": string}`
+
+**Post-processing:** `english` is converted to a string and trimmed (missing → `""`; the backend then skips the second search).
+
+**Endpoint response:** `{"english": string, "model": string}`. Under `AI_STUB_MODE` the prompt is not sent; the endpoint returns the mention unchanged with `model: "stub"`, so only the original-text search runs.

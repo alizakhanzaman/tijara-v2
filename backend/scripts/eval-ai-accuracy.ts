@@ -8,7 +8,8 @@
  *
  *   TS-1  intent + NER          /extract-order-intent             (Gemini, 150 calls)
  *   TS-2  two-tier matching     matchMention on a seeded catalogue (40 keyword calls, then no Gemini)
- *   TS-3  semantic tier only    /match-product (FAISS)            (no Gemini)
+ *   TS-3  semantic tier only    semanticSearch: FAISS on the mention + on its
+ *                               P-7 English translation, higher score kept
  *   TS-4  reply classification  /extract-order-intent awaiting_confirmation=true (Gemini, 90 calls)
  *   TS-5  Apriori               /suggest-bundles                  (no Gemini)
  *   TS-6  ARIMA                 /forecast-demand                  (no Gemini)
@@ -66,7 +67,7 @@ interface Ts6 { anchor_end_date: string; weeks: number; holdout_weeks: number; b
 
 interface PredItem { product_mention: string; quantity: number; unit?: string }
 interface Pred { intent: string; items: PredItem[]; error?: string }
-interface Checkpoint { model: string | null; ts1: Record<string, Pred>; ts4: Record<string, Pred>; keywords: Record<string, string[]> }
+interface Checkpoint { model: string | null; ts1: Record<string, Pred>; ts4: Record<string, Pred>; keywords: Record<string, string[]>; translations?: Record<string, string> }
 
 // ---------------------------------------------------------------------------
 // Paced, retrying Gemini calls (full error bodies so daily vs per-minute quota
@@ -117,8 +118,7 @@ const FILLER = new Set(["of", "the", "for", "a", "an", "ki", "ka", "ke", "kay", 
 
 async function main() {
   const { prisma } = await import("../src/lib/prisma.ts");
-  const { matchMention, rebuildIndexForRetailer } = await import("../src/modules/agent/matching.service.ts");
-  const { matchProductSemantic } = await import("../src/modules/agent/agent.aiClient.ts");
+  const { matchMention, rebuildIndexForRetailer, semanticSearch, setMentionTranslator } = await import("../src/modules/agent/matching.service.ts");
   const { forecastDemand } = await import("../src/modules/forecasting/forecasting.aiClient.ts");
   const { normalizeText, fuzzyWordMatch } = await import("../src/modules/knowledge/knowledge.matching.ts");
   const { enrichUnitsFromText } = await import("../src/modules/agent/units.ts");
@@ -180,13 +180,34 @@ async function main() {
   }
   if (cp.model && cp.model !== model) {
     console.log(`Checkpoint was made with model "${cp.model}", now "${model}" — discarding it.`);
-    cp = { model, ts1: {}, ts4: {}, keywords: {} };
+    cp = { model, ts1: {}, ts4: {}, keywords: {}, translations: {} };
   }
   cp.model = model;
+  cp.translations ??= {};
   saveCp();
   const runDate = new Date().toISOString().slice(0, 10);
   console.log(`AI accuracy evaluation — ${runDate} — model ${model}${isStub ? " (STUB DRY RUN — NOT VALID RESULTS)" : ""}`);
   console.log(`ai-service ${AI}, Gemini pacing ${DELAY_MS} ms, thresholds accept ${env.MATCH_ACCEPT_THRESHOLD} / clarify ${env.MATCH_CLARIFY_THRESHOLD}`);
+
+  // P-7 translations (NF-10 fix) go through the paced/retrying wrapper and are
+  // checkpointed by mention text. A quota stop inside matching is re-raised after
+  // the item instead of silently falling back to the untranslated search.
+  let translatorStop: QuotaStop | null = null;
+  setMentionTranslator(async (mention: string) => {
+    const key = mention.trim();
+    const hit = cp.translations![key];
+    if (hit !== undefined) return hit;
+    try {
+      const r = await gemini<{ english: string }>(`translate "${key}"`, "/translate-mention", { mention: key });
+      cp.translations![key] = (r.english ?? "").trim();
+      saveCp();
+      return cp.translations![key];
+    } catch (err) {
+      if (err instanceof QuotaStop) translatorStop = err;
+      throw err;
+    }
+  });
+  const checkTranslator = () => { if (translatorStop) throw translatorStop; };
 
   const rows: { nf: string; metric: string; byLang: Record<Lang, string>; overall: string; target: string; pass: boolean | null; note?: string }[] = [];
   const details: Record<string, unknown> = {};
@@ -318,6 +339,7 @@ async function main() {
       const out: { id: string; lang: Lang; mention: string; expected: string; status: string; tier: number | null; score: number | null; got: string | null }[] = [];
       for (const m of ts2.mentions) {
         const r = await matchMention(R, m.mention, 1);
+        checkTranslator();
         out.push({ id: m.id, lang: m.lang, mention: m.mention, expected: m.expected, status: r.status, tier: r.tier, score: r.score, got: r.product ? idToKey.get(r.product.product_id) ?? "?" : null });
       }
       const inCat = out.filter((o) => o.expected !== "none"), none = out.filter((o) => o.expected === "none");
@@ -334,24 +356,25 @@ async function main() {
 
     // ======================= TS-3 semantic tier only ========================
     if (run("ts3")) {
-      console.log("\n[TS-3] semantic tier only (FAISS /match-product)");
+      console.log("\n[TS-3] semantic tier only (FAISS on the mention + its English translation)");
       const ts3 = readJson<Ts3>("ts3-semantic.json");
       const A = env.MATCH_ACCEPT_THRESHOLD, C = env.MATCH_CLARIFY_THRESHOLD;
-      const out: { id: string; lang: Lang; query: string; expected: string; top1: string | null; score: number; band: string; tier1_would_match: boolean }[] = [];
+      const out: { id: string; lang: Lang; query: string; expected: string; top1: string | null; score: number; band: string; via: string; english: string | null; tier1_would_match: boolean }[] = [];
       for (const q of ts3.queries) {
-        const r = await matchProductSemantic(R, q.query, 5);
-        const t = r.matches[0];
+        const r = await semanticSearch(R, q.query, 5);
+        checkTranslator();
+        const t = r.top;
         const score = t?.score ?? 0;
         const band = score >= A ? "accept" : score >= C ? "did-you-mean" : "none";
         const t1 = await matchMention(R, q.query, 1);
-        out.push({ id: q.id, lang: q.lang, query: q.query, expected: q.expected, top1: t ? idToKey.get(t.product_id) ?? "?" : null, score, band, tier1_would_match: t1.tier === 1 });
+        out.push({ id: q.id, lang: q.lang, query: q.query, expected: q.expected, top1: t ? idToKey.get(t.product_id) ?? "?" : null, score, band, via: r.via, english: r.english, tier1_would_match: t1.tier === 1 });
       }
       const prec = (l?: Lang) => { const xs = out.filter((o) => (!l || o.lang === l) && o.band === "accept"); return { v: pct(xs.filter((o) => o.top1 === o.expected).length, xs.length), n: xs.length }; };
       const cov = (l?: Lang) => { const xs = out.filter((o) => !l || o.lang === l); return pct(xs.filter((o) => o.band !== "none" && o.top1 === o.expected).length, xs.length); };
       rows.push({ nf: "NF-10", metric: "Precision of accepted semantic matches (score >= 0.55)", byLang: Object.fromEntries(LANGS.map((l) => { const p = prec(l); return [l, `${fmtPct(p.v)} of ${p.n}`]; })) as Record<Lang, string>, overall: `${fmtPct(prec().v)} of ${prec().n}`, target: ">= 90%", pass: (prec().v ?? 0) >= 0.9 });
       rows.push({ nf: "NF-10", metric: "Correct product accepted or offered as did-you-mean", byLang: Object.fromEntries(LANGS.map((l) => [l, fmtPct(cov(l))])) as Record<Lang, string>, overall: fmtPct(cov()), target: ">= 80%", pass: (cov() ?? 0) >= 0.8 });
       for (const o of out.filter((x) => !(x.band !== "none" && x.top1 === x.expected) || (x.band === "accept" && x.top1 !== x.expected))) {
-        console.log(`   ✗ ${o.id} "${o.query}" expected ${o.expected} → ${o.top1} score ${o.score.toFixed(3)} (${o.band})`);
+        console.log(`   ✗ ${o.id} "${o.query}" [en: ${o.english ?? "-"}] expected ${o.expected} → ${o.top1} score ${o.score.toFixed(3)} (${o.band}, via ${o.via})`);
       }
       const contaminated = out.filter((o) => o.tier1_would_match);
       if (contaminated.length) console.log(`   note: ${contaminated.length}/${out.length} queries would also be caught by tier-1 keywords: ${contaminated.map((c) => c.id).join(", ")}`);

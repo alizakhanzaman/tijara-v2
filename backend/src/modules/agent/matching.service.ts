@@ -2,7 +2,7 @@ import { env } from "../../config/env.ts";
 import { prisma } from "../../lib/prisma.ts";
 import { fuzzyWordMatch, normalizeText } from "../knowledge/knowledge.matching.ts";
 import { effectivePrice, isDiscountLive } from "../product/pricing.ts";
-import { matchProductSemantic, rebuildSemanticIndex } from "./agent.aiClient.ts";
+import { matchProductSemantic, rebuildSemanticIndex, translateMention } from "./agent.aiClient.ts";
 import { normalizeUnit, resolveFulfillment } from "./units.ts";
 
 // "needs_variant" (Module 4) — the mention resolved to a variant PARENT but the
@@ -406,16 +406,79 @@ async function ensureIndexFresh(retailerId: string): Promise<void> {
   }
 }
 
-/** Tier 2 — semantic FAISS match. Returns the top {product_id, score} or null. */
-async function tier2Match(retailerId: string, mention: string) {
-  await ensureIndexFresh(retailerId);
-  let res = await matchProductSemantic(retailerId, mention, 3);
+async function semanticTop(retailerId: string, query: string, topN: number) {
+  let res = await matchProductSemantic(retailerId, query, topN);
   if (!res.exists) {
     // Index file went missing after the freshness check — rebuild once and retry.
     await rebuildIndexForRetailer(retailerId);
-    res = await matchProductSemantic(retailerId, mention, 3);
+    res = await matchProductSemantic(retailerId, query, topN);
   }
-  return res.matches[0] ?? null;
+  return res.matches;
+}
+
+const defaultTranslator = (m: string) => translateMention(m).then((r) => r.english);
+let mentionTranslator: (mention: string) => Promise<string> = defaultTranslator;
+
+/**
+ * Swap the P-7 translator — used only by the accuracy evaluation so translations
+ * go through its paced, retrying, checkpointed Gemini wrapper (a silent
+ * rate-limit fallback would understate NF-10). `null` restores the default.
+ */
+export function setMentionTranslator(fn: ((mention: string) => Promise<string>) | null) {
+  mentionTranslator = fn ?? defaultTranslator;
+}
+
+export interface SemanticSearchResult {
+  top: { product_id: string; score: number } | null;
+  /** Ranked matches of whichever query won (original or English). */
+  matches: { product_id: string; score: number }[];
+  english: string | null;
+  via: "original" | "english";
+}
+
+/**
+ * Tier 2 — semantic FAISS search (NF-10 / FR-42). The multilingual MiniLM model
+ * scores correct Urdu-script and Roman-Urdu paraphrases too low, so the mention
+ * is also translated to a short English product name by Gemini (P-7,
+ * /translate-mention) and searched again; the higher top score wins. The two
+ * thresholds are applied by the caller, unchanged. The translation runs in
+ * parallel with the original search and is best-effort: a Gemini failure (quota,
+ * 503) or an English text equal to the mention just keeps the original result.
+ * Only reached when tier-1 found nothing, so it costs one Gemini call per
+ * tier-2 lookup.
+ */
+export async function semanticSearch(
+  retailerId: string,
+  mention: string,
+  topN = 3,
+): Promise<SemanticSearchResult> {
+  await ensureIndexFresh(retailerId);
+  const [original, english] = await Promise.all([
+    semanticTop(retailerId, mention, topN),
+    mentionTranslator(mention)
+      .then((s) => s.trim())
+      .catch(() => ""),
+  ]);
+  const result: SemanticSearchResult = {
+    top: original[0] ?? null,
+    matches: original,
+    english: english || null,
+    via: "original",
+  };
+  if (english && english.toLowerCase() !== mention.trim().toLowerCase()) {
+    const translated = await semanticTop(retailerId, english, topN).catch(() => []);
+    if (translated[0] && (!result.top || translated[0].score > result.top.score)) {
+      result.top = translated[0];
+      result.matches = translated;
+      result.via = "english";
+    }
+  }
+  return result;
+}
+
+/** Tier 2 — returns the best {product_id, score} over original + English, or null. */
+async function tier2Match(retailerId: string, mention: string) {
+  return (await semanticSearch(retailerId, mention)).top;
 }
 
 // ---------------------------------------------------------------------------

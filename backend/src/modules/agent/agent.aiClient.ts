@@ -187,3 +187,17 @@ export function rebuildSemanticIndex(
     products,
   });
 }
+
+export interface TranslateMentionResult {
+  english: string;
+  model: string;
+}
+
+/**
+ * P-7 (NF-10): translate a product mention (English / Urdu / Roman Urdu) into a
+ * short English product name, so tier-2 can also search in English. Called only
+ * on a tier-1 miss; AI_STUB_MODE returns the mention unchanged.
+ */
+export function translateMention(mention: string): Promise<TranslateMentionResult> {
+  return postJson<TranslateMentionResult>("/translate-mention", { mention });
+}

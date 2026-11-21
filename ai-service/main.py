@@ -605,6 +605,49 @@ def match_product(body: MatchProductRequest):
         raise HTTPException(status_code=502, detail=f"Semantic match failed: {exc}") from exc
 
 
+class TranslateMentionRequest(BaseModel):
+    mention: str = Field(..., min_length=1)
+
+
+class TranslateMentionResponse(BaseModel):
+    english: str
+    model: str
+
+
+# P-7 (NF-10 / FR-42). The multilingual MiniLM embedder scores correct Urdu-script
+# and Roman-Urdu paraphrases too low, so on a tier-1 miss Node also searches with
+# an English rendering of the mention and keeps the higher score.
+TRANSLATE_MENTION_PROMPT = (
+    "A customer of a small Pakistani shop wrote this product mention, which may be "
+    "in English, Urdu script or Roman Urdu, and may be misspelled or describe the "
+    "product instead of naming it.\n"
+    "Translate it into a short English product name (1 to 5 words) that a shop "
+    "catalogue would use.\n"
+    "Rules:\n"
+    "- Translate only what the customer wrote. Do not add a brand, size or quantity "
+    "that is not in the mention.\n"
+    "- Leave out quantities, units and filler words.\n"
+    "- Keep brand names as they are.\n"
+    "- If it is already an English product name, return it unchanged.\n"
+    'Return JSON only: {{"english": "<short English product name>"}}\n'
+    "Mention: {mention}"
+)
+
+
+@app.post("/translate-mention", response_model=TranslateMentionResponse)
+def translate_mention(body: TranslateMentionRequest):
+    """Translate a product mention to a short English product name (P-7).
+    AI_STUB_MODE returns the mention unchanged (Node then skips the second search)."""
+    mention = body.mention.strip()
+    if _stub_enabled():
+        return TranslateMentionResponse(english=mention, model="stub")
+    data = _gemini_json(TRANSLATE_MENTION_PROMPT.format(mention=mention))
+    english = str(data.get("english") or "").strip()
+    return TranslateMentionResponse(
+        english=english, model=os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
+    )
+
+
 class RebuildProduct(BaseModel):
     product_id: str
     text: str
