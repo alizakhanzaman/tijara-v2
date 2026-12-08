@@ -2,8 +2,9 @@
   "_meta": {
     "test_set": "TS-2",
     "requirement": "ACC-2 / NF-09 (FR-34): two-tier matching top-1 correct >= 90% per language; false matches on not-in-catalogue items <= 5%",
-    "status": "DRAFT - labels need review by a team member before the final run",
+    "status": "REVIEWED - every label checked by a team member (TS1-TS4-label-review-REVIEWED.xlsx); 0 label(s) corrected",
     "drafted": "2026-11-21",
+    "reviewed": "2026-11-21",
     "composition": "40-product labelled catalogue (28 grocery, 12 clothing); 150 in-catalogue mentions (50 en, 50 ur, 50 ru) + 30 not-in-catalogue mentions (10 per language) labelled \"none\"",
     "labelling_rules": [
       "expected is the catalogue key of the product the customer means, or \"none\" when the shop does not sell it.",

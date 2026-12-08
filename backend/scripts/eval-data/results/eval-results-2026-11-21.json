@@ -5,50 +5,14 @@
  "stopped": null,
  "rows": [
   {
-   "nf": "NF-12",
-   "metric": "Planted co-purchase pairs found",
-   "byLang": {
-    "en": "n/a",
-    "ur": "n/a",
-    "ru": "n/a"
-   },
-   "overall": "4/4 (100.0%)",
-   "target": "100%",
-   "pass": true
-  },
-  {
-   "nf": "NF-12",
-   "metric": "Returned rules below thresholds",
-   "byLang": {
-    "en": "n/a",
-    "ur": "n/a",
-    "ru": "n/a"
-   },
-   "overall": "0",
-   "target": "0",
-   "pass": true
-  },
-  {
-   "nf": "NF-13",
-   "metric": "Eligible products where ARIMA MAE < baseline",
-   "byLang": {
-    "en": "n/a",
-    "ur": "n/a",
-    "ru": "n/a"
-   },
-   "overall": "3/3 (100.0%)",
-   "target": ">= 70%",
-   "pass": true
-  },
-  {
    "nf": "NF-09",
    "metric": "Top-1 correct (in-catalogue mentions)",
    "byLang": {
     "en": "98.0%",
     "ur": "94.0%",
-    "ru": "92.0%"
+    "ru": "100.0%"
    },
-   "overall": "94.7%",
+   "overall": "97.3%",
    "target": ">= 90% each language",
    "pass": true
   },
@@ -68,11 +32,11 @@
    "nf": "NF-10",
    "metric": "Precision of accepted semantic matches (score >= 0.55)",
    "byLang": {
-    "en": "80.0% of 15",
-    "ur": "85.7% of 7",
-    "ru": "50.0% of 2"
+    "en": "75.0% of 16",
+    "ur": "92.3% of 13",
+    "ru": "85.7% of 14"
    },
-   "overall": "79.2% of 24",
+   "overall": "83.7% of 43",
    "target": ">= 90%",
    "pass": false
   },
@@ -80,11 +44,11 @@
    "nf": "NF-10",
    "metric": "Correct product accepted or offered as did-you-mean",
    "byLang": {
-    "en": "75.0%",
-    "ur": "35.0%",
-    "ru": "10.0%"
+    "en": "70.0%",
+    "ur": "75.0%",
+    "ru": "70.0%"
    },
-   "overall": "40.0%",
+   "overall": "71.7%",
    "target": ">= 80%",
    "pass": false
   },
@@ -138,199 +102,6 @@
   }
  ],
  "details": {
-  "ts5": {
-   "params": {
-    "min_orders": 15,
-    "min_multi_item_orders": 5,
-    "min_support": 0.1,
-    "min_confidence": 0.3,
-    "min_lift": 1,
-    "max_bundle_size": 3,
-    "effective_min_support": 0.1
-   },
-   "baskets": 60,
-   "bundles": [
-    {
-     "product_ids": [
-      "Daal",
-      "Rice"
-     ],
-     "size": 2,
-     "support": 0.1333,
-     "confidence": 1,
-     "lift": 7.5,
-     "order_count": 8
-    },
-    {
-     "product_ids": [
-      "Bread",
-      "Eggs"
-     ],
-     "size": 2,
-     "support": 0.15,
-     "confidence": 1,
-     "lift": 6.6667,
-     "order_count": 9
-    },
-    {
-     "product_ids": [
-      "Sugar",
-      "Tea"
-     ],
-     "size": 2,
-     "support": 0.1667,
-     "confidence": 1,
-     "lift": 6,
-     "order_count": 10
-    },
-    {
-     "product_ids": [
-      "Atta",
-      "Oil"
-     ],
-     "size": 2,
-     "support": 0.2,
-     "confidence": 1,
-     "lift": 5,
-     "order_count": 12
-    }
-   ],
-   "planted": [
-    {
-     "pair": [
-      "Atta",
-      "Oil"
-     ],
-     "found": true
-    },
-    {
-     "pair": [
-      "Tea",
-      "Sugar"
-     ],
-     "found": true
-    },
-    {
-     "pair": [
-      "Eggs",
-      "Bread"
-     ],
-     "found": true
-    },
-    {
-     "pair": [
-      "Rice",
-      "Daal"
-     ],
-     "found": true
-    }
-   ],
-   "below": [],
-   "decoyReturned": false
-  },
-  "ts6": [
-   {
-    "product": "Basmati Rice 5kg",
-    "eligible": true,
-    "training_records": 20,
-    "history_weeks": 20,
-    "model": {
-     "type": "ARIMA",
-     "order": [
-      0,
-      1,
-      1
-     ],
-     "aic": 55.22,
-     "method": "arima_grid_aic"
-    },
-    "actual": [
-     17,
-     18,
-     17,
-     17
-    ],
-    "arima": [
-     16.28,
-     16.28,
-     16.28,
-     16.28
-    ],
-    "baseline": 14.75,
-    "mae_arima": 0.9699999999999989,
-    "mae_baseline": 2.5,
-    "arima_better": true
-   },
-   {
-    "product": "Sunflower Oil 5L",
-    "eligible": true,
-    "training_records": 20,
-    "history_weeks": 20,
-    "model": {
-     "type": "ARIMA",
-     "order": [
-      0,
-      1,
-      0
-     ],
-     "aic": 34.019,
-     "method": "arima_grid_aic"
-    },
-    "actual": [
-     5,
-     5,
-     5,
-     5
-    ],
-    "arima": [
-     6,
-     6,
-     6,
-     6
-    ],
-    "baseline": 6.75,
-    "mae_arima": 1,
-    "mae_baseline": 1.75,
-    "arima_better": true
-   },
-   {
-    "product": "Sugar 1kg",
-    "eligible": true,
-    "training_records": 40,
-    "history_weeks": 20,
-    "model": {
-     "type": "ARIMA",
-     "order": [
-      0,
-      1,
-      2
-     ],
-     "aic": 35.897,
-     "method": "arima_grid_aic"
-    },
-    "actual": [
-     17,
-     17,
-     16,
-     15
-    ],
-    "arima": [
-     17.15,
-     16.8,
-     16.8,
-     16.8
-    ],
-    "baseline": 16.75,
-    "mae_arima": 0.7374999999999998,
-    "mae_baseline": 0.75,
-    "arima_better": true
-   },
-   {
-    "product": "Chocolate Bar",
-    "eligible": false,
-    "training_records": 6
-   }
-  ],
   "ts2": [
    {
     "id": "en-01",
@@ -1139,7 +910,7 @@
     "expected": "G27",
     "status": "matched",
     "tier": 2,
-    "score": 0.6060338020324707,
+    "score": 0.712726354598999,
     "got": "G27"
    },
    {
@@ -1149,7 +920,7 @@
     "expected": "G28",
     "status": "matched",
     "tier": 2,
-    "score": 0.5928229093551636,
+    "score": 0.6437520980834961,
     "got": "G28"
    },
    {
@@ -1199,7 +970,7 @@
     "expected": "C03",
     "status": "none",
     "tier": 2,
-    "score": 0.2850378751754761,
+    "score": 0.37318748235702515,
     "got": null
    },
    {
@@ -1249,7 +1020,7 @@
     "expected": "C07",
     "status": "none",
     "tier": 2,
-    "score": 0.23402857780456543,
+    "score": 0.38859671354293823,
     "got": null
    },
    {
@@ -1317,10 +1088,10 @@
     "lang": "ur",
     "mention": "چنی",
     "expected": "G02",
-    "status": "none",
+    "status": "clarify",
     "tier": 2,
-    "score": 0.32088732719421387,
-    "got": null
+    "score": 0.5113910436630249,
+    "got": "C09"
    },
    {
     "id": "ur-50",
@@ -1407,10 +1178,10 @@
     "lang": "ru",
     "mention": "khana pakane ka tel",
     "expected": "G04",
-    "status": "clarify",
+    "status": "matched",
     "tier": 2,
-    "score": 0.4223518371582031,
-    "got": "G08"
+    "score": 0.6759420037269592,
+    "got": "G04"
    },
    {
     "id": "ru-09",
@@ -1607,10 +1378,10 @@
     "lang": "ru",
     "mention": "lehsan",
     "expected": "G21",
-    "status": "none",
+    "status": "matched",
     "tier": 2,
-    "score": 0.31753650307655334,
-    "got": null
+    "score": 0.7203721404075623,
+    "got": "G21"
    },
    {
     "id": "ru-29",
@@ -1659,8 +1430,8 @@
     "expected": "G26",
     "status": "matched",
     "tier": 2,
-    "score": 0.5833016633987427,
-    "got": "G10"
+    "score": 0.7572749257087708,
+    "got": "G26"
    },
    {
     "id": "ru-34",
@@ -1677,9 +1448,9 @@
     "lang": "ru",
     "mention": "bartan dhone ka liquid",
     "expected": "G27",
-    "status": "clarify",
+    "status": "matched",
     "tier": 2,
-    "score": 0.4041912257671356,
+    "score": 0.712726354598999,
     "got": "G27"
    },
    {
@@ -1699,7 +1470,7 @@
     "expected": "G28",
     "status": "matched",
     "tier": 2,
-    "score": 0.6288942098617554,
+    "score": 0.6437520980834961,
     "got": "G28"
    },
    {
@@ -1939,7 +1710,7 @@
     "expected": "none",
     "status": "none",
     "tier": 2,
-    "score": 0.27420181035995483,
+    "score": 0.35597068071365356,
     "got": null
    },
    {
@@ -1959,7 +1730,7 @@
     "expected": "none",
     "status": "none",
     "tier": 2,
-    "score": 0.17699728906154633,
+    "score": 0.3766641318798065,
     "got": null
    },
    {
@@ -1969,7 +1740,7 @@
     "expected": "none",
     "status": "none",
     "tier": 2,
-    "score": 0.261829137802124,
+    "score": 0.28730857372283936,
     "got": null
    },
    {
@@ -1997,10 +1768,10 @@
     "lang": "ur",
     "mention": "جینز",
     "expected": "none",
-    "status": "none",
+    "status": "clarify",
     "tier": 2,
-    "score": 0.2700141668319702,
-    "got": null
+    "score": 0.4737640917301178,
+    "got": "C12"
    },
    {
     "id": "ur-n08",
@@ -2039,7 +1810,7 @@
     "expected": "none",
     "status": "none",
     "tier": 2,
-    "score": 0.2850552201271057,
+    "score": 0.35597068071365356,
     "got": null
    },
    {
@@ -2059,7 +1830,7 @@
     "expected": "none",
     "status": "none",
     "tier": 2,
-    "score": 0.23664891719818115,
+    "score": 0.3766641318798065,
     "got": null
    },
    {
@@ -2069,7 +1840,7 @@
     "expected": "none",
     "status": "none",
     "tier": 2,
-    "score": 0.28692618012428284,
+    "score": 0.28730857372283936,
     "got": null
    },
    {
@@ -2089,7 +1860,7 @@
     "expected": "none",
     "status": "none",
     "tier": 2,
-    "score": 0.2717518210411072,
+    "score": 0.32229506969451904,
     "got": null
    },
    {
@@ -2099,7 +1870,7 @@
     "expected": "none",
     "status": "clarify",
     "tier": 2,
-    "score": 0.4942781329154968,
+    "score": 0.5279636979103088,
     "got": "C12"
    },
    {
@@ -2140,8 +1911,10 @@
     "query": "long grain rice for biryani",
     "expected": "G01",
     "top1": "G01",
-    "score": 0.6720108985900879,
+    "score": 0.7430090308189392,
     "band": "accept",
+    "via": "english",
+    "english": "Long grain biryani rice",
     "tier1_would_match": false
    },
    {
@@ -2150,8 +1923,10 @@
     "query": "flour for making rotis",
     "expected": "G03",
     "top1": "G22",
-    "score": 0.552972674369812,
+    "score": 0.584540843963623,
     "band": "accept",
+    "via": "english",
+    "english": "Roti flour",
     "tier1_would_match": false
    },
    {
@@ -2160,8 +1935,10 @@
     "query": "oil for frying",
     "expected": "G04",
     "top1": "G04",
-    "score": 0.6340008974075317,
+    "score": 0.641904354095459,
     "band": "accept",
+    "via": "english",
+    "english": "frying oil",
     "tier1_would_match": false
    },
    {
@@ -2172,6 +1949,8 @@
     "top1": "G16",
     "score": 0.6889262199401855,
     "band": "accept",
+    "via": "original",
+    "english": "clarified butter",
     "tier1_would_match": true
    },
    {
@@ -2182,6 +1961,8 @@
     "top1": "G06",
     "score": 0.6203705072402954,
     "band": "accept",
+    "via": "original",
+    "english": "split bengal gram lentils",
     "tier1_would_match": false
    },
    {
@@ -2192,6 +1973,8 @@
     "top1": "G07",
     "score": 0.5100646615028381,
     "band": "did-you-mean",
+    "via": "original",
+    "english": "red lentils",
     "tier1_would_match": true
    },
    {
@@ -2200,8 +1983,10 @@
     "query": "spicy red powder for curry",
     "expected": "G09",
     "top1": "G09",
-    "score": 0.5333093404769897,
-    "band": "did-you-mean",
+    "score": 0.5538423657417297,
+    "band": "accept",
+    "via": "english",
+    "english": "spicy red curry powder",
     "tier1_would_match": false
    },
    {
@@ -2210,8 +1995,10 @@
     "query": "the yellow spice for cooking",
     "expected": "G10",
     "top1": "G04",
-    "score": 0.4936668574810028,
+    "score": 0.4976207911968231,
     "band": "did-you-mean",
+    "via": "english",
+    "english": "yellow cooking spice",
     "tier1_would_match": false
    },
    {
@@ -2222,6 +2009,8 @@
     "top1": "G12",
     "score": 0.6627267003059387,
     "band": "accept",
+    "via": "original",
+    "english": "Loose leaf tea",
     "tier1_would_match": false
    },
    {
@@ -2230,8 +2019,10 @@
     "query": "a carton of fresh milk",
     "expected": "G13",
     "top1": "G13",
-    "score": 0.6238299608230591,
+    "score": 0.6435692310333252,
     "band": "accept",
+    "via": "english",
+    "english": "fresh milk",
     "tier1_would_match": false
    },
    {
@@ -2240,8 +2031,10 @@
     "query": "a tray of eggs",
     "expected": "G14",
     "top1": "G14",
-    "score": 0.6611060500144958,
+    "score": 0.6811287999153137,
     "band": "accept",
+    "via": "english",
+    "english": "tray of eggs",
     "tier1_would_match": true
    },
    {
@@ -2252,6 +2045,8 @@
     "top1": "G15",
     "score": 0.6098887920379639,
     "band": "accept",
+    "via": "original",
+    "english": "sandwich sliced loaf",
     "tier1_would_match": false
    },
    {
@@ -2262,6 +2057,8 @@
     "top1": "G07",
     "score": 0.3051696717739105,
     "band": "none",
+    "via": "original",
+    "english": "Curd",
     "tier1_would_match": true
    },
    {
@@ -2272,6 +2069,8 @@
     "top1": "G22",
     "score": 0.6926738023757935,
     "band": "accept",
+    "via": "original",
+    "english": "Chickpea flour for pakoras",
     "tier1_would_match": false
    },
    {
@@ -2280,8 +2079,10 @@
     "query": "thin noodles for a sweet dish",
     "expected": "G24",
     "top1": "G24",
-    "score": 0.6006180047988892,
+    "score": 0.6183117628097534,
     "band": "accept",
+    "via": "english",
+    "english": "thin noodles for sweet dish",
     "tier1_would_match": false
    },
    {
@@ -2292,6 +2093,8 @@
     "top1": "G26",
     "score": 0.6704897880554199,
     "band": "accept",
+    "via": "original",
+    "english": "laundry detergent",
     "tier1_would_match": true
    },
    {
@@ -2302,6 +2105,8 @@
     "top1": "C08",
     "score": 0.570793628692627,
     "band": "accept",
+    "via": "original",
+    "english": "traditional suit for men",
     "tier1_would_match": false
    },
    {
@@ -2309,9 +2114,11 @@
     "lang": "en",
     "query": "sandals from peshawar",
     "expected": "C06",
-    "top1": "C06",
-    "score": 0.5519002676010132,
+    "top1": "C07",
+    "score": 0.6228042840957642,
     "band": "accept",
+    "via": "english",
+    "english": "Peshawari sandals",
     "tier1_would_match": false
    },
    {
@@ -2322,6 +2129,8 @@
     "top1": "C08",
     "score": 0.6651602983474731,
     "band": "accept",
+    "via": "original",
+    "english": "Sleeveless jacket for kurta",
     "tier1_would_match": false
    },
    {
@@ -2332,6 +2141,8 @@
     "top1": "C09",
     "score": 0.4549568295478821,
     "band": "did-you-mean",
+    "via": "original",
+    "english": "warm winter wrap",
     "tier1_would_match": false
    },
    {
@@ -2340,8 +2151,10 @@
     "query": "بریانی کے لمبے چاول",
     "expected": "G01",
     "top1": "G01",
-    "score": 0.6394826173782349,
+    "score": 0.7113209366798401,
     "band": "accept",
+    "via": "english",
+    "english": "Long Biryani Rice",
     "tier1_would_match": false
    },
    {
@@ -2349,9 +2162,11 @@
     "lang": "ur",
     "query": "روٹی بنانے کا آٹا",
     "expected": "G03",
-    "top1": "G15",
-    "score": 0.5655766725540161,
+    "top1": "G22",
+    "score": 0.584540843963623,
     "band": "accept",
+    "via": "english",
+    "english": "Roti flour",
     "tier1_would_match": false
    },
    {
@@ -2360,8 +2175,10 @@
     "query": "تلنے والا تیل",
     "expected": "G04",
     "top1": "G04",
-    "score": 0.5204682350158691,
-    "band": "did-you-mean",
+    "score": 0.677507221698761,
+    "band": "accept",
+    "via": "english",
+    "english": "Cooking oil",
     "tier1_would_match": false
    },
    {
@@ -2370,8 +2187,10 @@
     "query": "خالص گھی",
     "expected": "G05",
     "top1": "G05",
-    "score": 0.3678922653198242,
-    "band": "none",
+    "score": 0.5195896625518799,
+    "band": "did-you-mean",
+    "via": "english",
+    "english": "Pure Ghee",
     "tier1_would_match": true
    },
    {
@@ -2380,8 +2199,10 @@
     "query": "پیلی دال",
     "expected": "G08",
     "top1": "G08",
-    "score": 0.3584321439266205,
-    "band": "none",
+    "score": 0.5177075266838074,
+    "band": "did-you-mean",
+    "via": "english",
+    "english": "Yellow Lentils",
     "tier1_would_match": true
    },
    {
@@ -2390,8 +2211,10 @@
     "query": "لال دال",
     "expected": "G07",
     "top1": "G07",
-    "score": 0.35859668254852295,
-    "band": "none",
+    "score": 0.5109720230102539,
+    "band": "did-you-mean",
+    "via": "english",
+    "english": "Red lentils",
     "tier1_would_match": false
    },
    {
@@ -2399,9 +2222,11 @@
     "lang": "ur",
     "query": "سالن والی مرچ",
     "expected": "G09",
-    "top1": "G08",
-    "score": 0.3301943838596344,
-    "band": "none",
+    "top1": "G24",
+    "score": 0.42001497745513916,
+    "band": "did-you-mean",
+    "via": "english",
+    "english": "Curry Chili",
     "tier1_would_match": false
    },
    {
@@ -2409,9 +2234,11 @@
     "lang": "ur",
     "query": "پیلا مسالہ",
     "expected": "G10",
-    "top1": "G08",
-    "score": 0.3730314075946808,
-    "band": "none",
+    "top1": "G04",
+    "score": 0.4010820984840393,
+    "band": "did-you-mean",
+    "via": "english",
+    "english": "Yellow spice",
     "tier1_would_match": false
    },
    {
@@ -2420,8 +2247,10 @@
     "query": "چائے کی پتی کا ڈبہ",
     "expected": "G12",
     "top1": "G12",
-    "score": 0.6111167669296265,
+    "score": 0.6311070919036865,
     "band": "accept",
+    "via": "english",
+    "english": "Tea leaves box",
     "tier1_would_match": false
    },
    {
@@ -2430,8 +2259,10 @@
     "query": "تازہ دودھ کا پیکٹ",
     "expected": "G13",
     "top1": "G13",
-    "score": 0.6207500100135803,
+    "score": 0.6685893535614014,
     "band": "accept",
+    "via": "english",
+    "english": "Fresh Milk Packet",
     "tier1_would_match": false
    },
    {
@@ -2442,6 +2273,8 @@
     "top1": "G14",
     "score": 0.6518435478210449,
     "band": "accept",
+    "via": "original",
+    "english": "Egg tray",
     "tier1_would_match": false
    },
    {
@@ -2450,8 +2283,10 @@
     "query": "سینڈوچ والی روٹی",
     "expected": "G15",
     "top1": "G15",
-    "score": 0.6097396612167358,
+    "score": 0.6211450695991516,
     "band": "accept",
+    "via": "english",
+    "english": "Sandwich Bread",
     "tier1_would_match": false
    },
    {
@@ -2459,9 +2294,11 @@
     "lang": "ur",
     "query": "پکوڑوں کا آٹا",
     "expected": "G22",
-    "top1": "G08",
-    "score": 0.38472598791122437,
-    "band": "none",
+    "top1": "G22",
+    "score": 0.5708471536636353,
+    "band": "accept",
+    "via": "english",
+    "english": "Pakora flour",
     "tier1_would_match": false
    },
    {
@@ -2469,9 +2306,11 @@
     "lang": "ur",
     "query": "میٹھی سویاں",
     "expected": "G24",
-    "top1": "G08",
-    "score": 0.463639497756958,
-    "band": "did-you-mean",
+    "top1": "G24",
+    "score": 0.6879479885101318,
+    "band": "accept",
+    "via": "english",
+    "english": "Sweet Vermicelli",
     "tier1_would_match": true
    },
    {
@@ -2480,8 +2319,10 @@
     "query": "کپڑے دھونے والا",
     "expected": "G26",
     "top1": "G26",
-    "score": 0.5902215242385864,
+    "score": 0.7572749257087708,
     "band": "accept",
+    "via": "english",
+    "english": "Washing powder",
     "tier1_would_match": true
    },
    {
@@ -2489,9 +2330,11 @@
     "lang": "ur",
     "query": "برتن دھونے والا",
     "expected": "G27",
-    "top1": "G28",
-    "score": 0.49391892552375793,
-    "band": "did-you-mean",
+    "top1": "G27",
+    "score": 0.6710207462310791,
+    "band": "accept",
+    "via": "english",
+    "english": "Dish washing liquid",
     "tier1_would_match": true
    },
    {
@@ -2502,6 +2345,8 @@
     "top1": "C08",
     "score": 0.5292577743530273,
     "band": "did-you-mean",
+    "via": "original",
+    "english": "Mens Suit",
     "tier1_would_match": true
    },
    {
@@ -2509,9 +2354,11 @@
     "lang": "ur",
     "query": "گرمیوں کا زنانہ سوٹ",
     "expected": "C02",
-    "top1": "C10",
-    "score": 0.4460967183113098,
-    "band": "did-you-mean",
+    "top1": "C02",
+    "score": 0.6438798904418945,
+    "band": "accept",
+    "via": "english",
+    "english": "Women's Summer Suit",
     "tier1_would_match": false
    },
    {
@@ -2519,9 +2366,11 @@
     "lang": "ur",
     "query": "سر ڈھانپنے والی چنری",
     "expected": "C03",
-    "top1": "C04",
-    "score": 0.3044787347316742,
+    "top1": "C08",
+    "score": 0.31994736194610596,
     "band": "none",
+    "via": "english",
+    "english": "Head covering veil",
     "tier1_would_match": false
    },
    {
@@ -2530,8 +2379,10 @@
     "query": "سردیوں کی چادر",
     "expected": "C09",
     "top1": "C09",
-    "score": 0.3785524368286133,
-    "band": "none",
+    "score": 0.6594727635383606,
+    "band": "accept",
+    "via": "english",
+    "english": "Winter Shawl",
     "tier1_would_match": false
    },
    {
@@ -2539,9 +2390,11 @@
     "lang": "ru",
     "query": "biryani wale lambe chawal",
     "expected": "G01",
-    "top1": "G08",
-    "score": 0.4124213457107544,
-    "band": "did-you-mean",
+    "top1": "G01",
+    "score": 0.7430090308189392,
+    "band": "accept",
+    "via": "english",
+    "english": "Long grain biryani rice",
     "tier1_would_match": false
    },
    {
@@ -2549,9 +2402,11 @@
     "lang": "ru",
     "query": "roti banane wala aata",
     "expected": "G03",
-    "top1": "G16",
-    "score": 0.42874547839164734,
-    "band": "did-you-mean",
+    "top1": "G22",
+    "score": 0.5587854981422424,
+    "band": "accept",
+    "via": "english",
+    "english": "flour for making roti",
     "tier1_would_match": false
    },
    {
@@ -2559,9 +2414,11 @@
     "lang": "ru",
     "query": "talne ke liye tel",
     "expected": "G04",
-    "top1": "G07",
-    "score": 0.33077478408813477,
-    "band": "none",
+    "top1": "G04",
+    "score": 0.671453595161438,
+    "band": "accept",
+    "via": "english",
+    "english": "cooking oil",
     "tier1_would_match": false
    },
    {
@@ -2570,8 +2427,10 @@
     "query": "asli ghee",
     "expected": "G05",
     "top1": "G05",
-    "score": 0.3487803637981415,
-    "band": "none",
+    "score": 0.5195896625518799,
+    "band": "did-you-mean",
+    "via": "english",
+    "english": "Pure Ghee",
     "tier1_would_match": true
    },
    {
@@ -2579,9 +2438,11 @@
     "lang": "ru",
     "query": "peeli daal",
     "expected": "G08",
-    "top1": "C03",
-    "score": 0.3514333665370941,
-    "band": "none",
+    "top1": "G08",
+    "score": 0.5177075266838074,
+    "band": "did-you-mean",
+    "via": "english",
+    "english": "Yellow Lentils",
     "tier1_would_match": false
    },
    {
@@ -2592,6 +2453,8 @@
     "top1": "G06",
     "score": 0.5264525413513184,
     "band": "did-you-mean",
+    "via": "original",
+    "english": "Red lentils",
     "tier1_would_match": true
    },
    {
@@ -2599,9 +2462,11 @@
     "lang": "ru",
     "query": "salan wali mirch",
     "expected": "G09",
-    "top1": "C03",
-    "score": 0.341597318649292,
-    "band": "none",
+    "top1": "G24",
+    "score": 0.42001497745513916,
+    "band": "did-you-mean",
+    "via": "english",
+    "english": "Curry Chili",
     "tier1_would_match": false
    },
    {
@@ -2612,6 +2477,8 @@
     "top1": "G16",
     "score": 0.45211827754974365,
     "band": "did-you-mean",
+    "via": "original",
+    "english": "yellow spice",
     "tier1_would_match": false
    },
    {
@@ -2619,9 +2486,11 @@
     "lang": "ru",
     "query": "chai banane wali patti",
     "expected": "G12",
-    "top1": "G08",
-    "score": 0.41818350553512573,
-    "band": "did-you-mean",
+    "top1": "G12",
+    "score": 0.6310502290725708,
+    "band": "accept",
+    "via": "english",
+    "english": "tea leaves",
     "tier1_would_match": false
    },
    {
@@ -2629,9 +2498,11 @@
     "lang": "ru",
     "query": "taaza doodh ka packet",
     "expected": "G13",
-    "top1": "G06",
-    "score": 0.3835908770561218,
-    "band": "none",
+    "top1": "G13",
+    "score": 0.6685893535614014,
+    "band": "accept",
+    "via": "english",
+    "english": "Fresh Milk Packet",
     "tier1_would_match": true
    },
    {
@@ -2640,8 +2511,10 @@
     "query": "anday ki tray",
     "expected": "G14",
     "top1": "G14",
-    "score": 0.4469040632247925,
-    "band": "did-you-mean",
+    "score": 0.607856035232544,
+    "band": "accept",
+    "via": "english",
+    "english": "Egg Tray",
     "tier1_would_match": true
    },
    {
@@ -2652,6 +2525,8 @@
     "top1": "G15",
     "score": 0.6486490964889526,
     "band": "accept",
+    "via": "original",
+    "english": "sandwich bread",
     "tier1_would_match": false
    },
    {
@@ -2659,9 +2534,11 @@
     "lang": "ru",
     "query": "pakoron wala aata",
     "expected": "G22",
-    "top1": "G06",
-    "score": 0.4340771734714508,
-    "band": "did-you-mean",
+    "top1": "G22",
+    "score": 0.5708471536636353,
+    "band": "accept",
+    "via": "english",
+    "english": "Pakora flour",
     "tier1_would_match": false
    },
    {
@@ -2670,8 +2547,10 @@
     "query": "meethi sewaiyan",
     "expected": "G24",
     "top1": "G24",
-    "score": 0.39469921588897705,
-    "band": "none",
+    "score": 0.6879479885101318,
+    "band": "accept",
+    "via": "english",
+    "english": "Sweet Vermicelli",
     "tier1_would_match": false
    },
    {
@@ -2679,9 +2558,11 @@
     "lang": "ru",
     "query": "kapre dhone wala",
     "expected": "G26",
-    "top1": "G07",
-    "score": 0.40591633319854736,
-    "band": "did-you-mean",
+    "top1": "G26",
+    "score": 0.7572749257087708,
+    "band": "accept",
+    "via": "english",
+    "english": "Washing powder",
     "tier1_would_match": false
    },
    {
@@ -2689,9 +2570,11 @@
     "lang": "ru",
     "query": "bartan dhone wala",
     "expected": "G27",
-    "top1": "G07",
-    "score": 0.3451584279537201,
-    "band": "none",
+    "top1": "G27",
+    "score": 0.712726354598999,
+    "band": "accept",
+    "via": "english",
+    "english": "Dishwashing liquid",
     "tier1_would_match": false
    },
    {
@@ -2702,6 +2585,8 @@
     "top1": "C10",
     "score": 0.5041990876197815,
     "band": "did-you-mean",
+    "via": "original",
+    "english": "Mens Suit",
     "tier1_would_match": false
    },
    {
@@ -2709,9 +2594,11 @@
     "lang": "ru",
     "query": "garmiyon ka ladies suit",
     "expected": "C02",
-    "top1": "C07",
-    "score": 0.5414886474609375,
-    "band": "did-you-mean",
+    "top1": "C02",
+    "score": 0.6031944751739502,
+    "band": "accept",
+    "via": "english",
+    "english": "Summer ladies suit",
     "tier1_would_match": false
    },
    {
@@ -2722,6 +2609,8 @@
     "top1": "G06",
     "score": 0.5616596937179565,
     "band": "accept",
+    "via": "original",
+    "english": "head covering scarf",
     "tier1_would_match": false
    },
    {
@@ -2729,9 +2618,11 @@
     "lang": "ru",
     "query": "sardiyon ki chaadar",
     "expected": "C09",
-    "top1": "G10",
-    "score": 0.40797168016433716,
-    "band": "did-you-mean",
+    "top1": "C09",
+    "score": 0.6594727635383606,
+    "band": "accept",
+    "via": "english",
+    "english": "Winter Shawl",
     "tier1_would_match": false
    }
   ],
@@ -4014,7 +3905,7 @@
     ],
     "got_items": [
      {
-      "product_mention": "ketchap",
+      "product_mention": "ketchap bottles",
       "quantity": 2,
       "unit": "bottle"
      }
@@ -4995,8 +4886,8 @@
     "got_items": [
      {
       "product_mention": "مکھن",
-      "quantity": 500,
-      "unit": "g"
+      "quantity": 0.5,
+      "unit": "kg"
      }
     ],
     "score": {
@@ -5164,7 +5055,7 @@
      {
       "product_mention": "کیچپ",
       "quantity": 2,
-      "unit": "بوتل"
+      "unit": "bottle"
      }
     ],
     "score": {
@@ -5350,7 +5241,7 @@
     ],
     "got_items": [
      {
-      "product_mention": "اونی شال",
+      "product_mention": "شال",
       "quantity": 1,
       "unit": ""
      }
@@ -5380,7 +5271,7 @@
      {
       "product_mention": "برتن دھونے والا لیکوئڈ",
       "quantity": 1,
-      "unit": "liter"
+      "unit": "litre"
      }
     ],
     "score": {

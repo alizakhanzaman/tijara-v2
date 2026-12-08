@@ -2,8 +2,9 @@
   "_meta": {
     "test_set": "TS-4",
     "requirement": "ACC-4 / NF-11 (FR-46): reply classification accuracy >= 95% per language; 100% of bare 'yes / haan / ok' -> CONFIRM",
-    "status": "DRAFT - labels need review by a team member before the final run",
+    "status": "REVIEWED - every label checked by a team member (TS1-TS4-label-review-REVIEWED.xlsx); 0 label(s) corrected",
     "drafted": "2026-11-21",
+    "reviewed": "2026-11-21",
     "composition": "90 replies to a pending draft order (30 en, 30 ur, 30 ru); per language 12 CONFIRM (7 of them bare yes/haan/ok variants), 7 REJECT, 7 MODIFY, 4 OTHER",
     "labelling_rules": [
       "Each text is the customer's reply after the agent sent an order summary ending 'Reply YES to confirm'. It is classified with /extract-order-intent awaiting_confirmation=true - the same call handlePendingDraftReply makes.",

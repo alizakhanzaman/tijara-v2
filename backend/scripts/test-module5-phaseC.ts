@@ -58,9 +58,24 @@ async function main() {
   // Skip (don't fail) the Gemini-dependent blocks when Gemini is rate-limited
   // OR the project/key is unavailable (403/401) — those are external account issues.
   const isGeminiUnavailable = (err: unknown) =>
-    /429|RESOURCE_EXHAUSTED|quota|403|401|PERMISSION_DENIED|API key not valid|API_KEY_INVALID/i.test(
+    /429|RESOURCE_EXHAUSTED|quota|403|401|PERMISSION_DENIED|API key not valid|API_KEY_INVALID|500 INTERNAL|503|UNAVAILABLE|high demand/i.test(
       String((err as Error)?.message ?? err),
     );
+  // Per-minute limits and Google-side 500/503s are transient: retry a live call
+  // a few times (20/40/60 s) before treating Gemini as unavailable.
+  const withRetry = async <T>(fn: () => Promise<T>): Promise<T> => {
+    for (const wait of [20, 40, 60, 0]) {
+      try {
+        return await fn();
+      } catch (err) {
+        const msg = String((err as Error)?.message ?? err);
+        if (!wait || /PerDay|401|403|API_KEY/i.test(msg) || !isGeminiUnavailable(err)) throw err;
+        console.log(`   [Gemini transient error, retrying in ${wait}s]`);
+        await new Promise((r) => setTimeout(r, wait * 1000));
+      }
+    }
+    throw new Error("unreachable");
+  };
 
   let retailerId = "";
   let userId = "";
@@ -178,7 +193,7 @@ async function main() {
     let rateLimited = false;
     for (const c of cases) {
       try {
-        const r = await extractOrderIntent(c.msg);
+        const r = await withRetry(() => extractOrderIntent(c.msg));
         const structural = VALID.has(r.intent) && Array.isArray(r.items);
         if (structural) structuralOk += 1;
         const semantic = c.expect.includes(r.intent);
@@ -216,6 +231,9 @@ async function main() {
         },
         select: { event_id: true },
       });
+      // Block C just made ~15 back-to-back Gemini calls; let the free-tier
+      // per-minute window clear so this loop isn't skipped on a 429.
+      await new Promise((r) => setTimeout(r, Number(process.env.PHASEC_LOOP_PAUSE_MS ?? 45000)));
       const outcome = await processMessageEvent(ev.event_id);
       // The loop swallows a Gemini outage (degrades to a SYSTEM fallback) rather
       // than throwing, so detect it here and SKIP the ORDER assertions.

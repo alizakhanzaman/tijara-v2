@@ -145,12 +145,13 @@ async function exportSheet(out: string) {
 const INTENTS = ["ORDER", "AVAILABILITY", "QUESTION", "GREETING", "COMPLAINT", "OTHER"];
 const REPLIES = ["CONFIRM", "REJECT", "MODIFY", "OTHER"];
 
-async function importSheet(file: string, dry: boolean) {
+async function importSheet(file: string, dry: boolean, label?: string) {
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.readFile(file);
   const ts = { ts1: load(FILES.ts1), ts2: load(FILES.ts2), ts3: load(FILES.ts3), ts4: load(FILES.ts4) };
   const keys = new Set<string>(ts.ts2.catalogue.map((c: any) => c.key));
   const counts: Record<string, number> = { ts1: 0, ts2: 0, ts3: 0, ts4: 0 };
+  const changedIds: Record<string, Set<string>> = { ts1: new Set(), ts2: new Set(), ts3: new Set(), ts4: new Set() };
   const notes: string[] = [], errors: string[] = [], unreviewed: Record<string, number> = { ts1: 0, ts2: 0, ts3: 0, ts4: 0 };
   const sheets: [keyof typeof ts, string, string][] = [
     ["ts1", "TS-1", "items"], ["ts2", "TS-2", "mentions"], ["ts3", "TS-3", "queries"], ["ts4", "TS-4", "replies"],
@@ -196,7 +197,7 @@ async function importSheet(file: string, dry: boolean) {
           if (v !== item.expected) { item.expected = v; changed = true; }
         }
       } catch (e: any) { errors.push(`${prefix} ${id}: ${e.message}`); continue; }
-      if (changed) counts[k]++;
+      if (changed) { counts[k]++; changedIds[k].add(id); }
     }
   }
   console.log("labels changed:", counts);
@@ -205,16 +206,45 @@ async function importSheet(file: string, dry: boolean) {
   if (errors.length) { console.log("ERRORS (nothing written):\n  " + errors.join("\n  ")); process.exit(1); }
   if (dry) { console.log("dry run - JSON not written"); return; }
   const today = new Date().toISOString().slice(0, 10);
+  // Patch the files line by line so the diff shows only what changed: the
+  // status/reviewed lines in _meta and each corrected item's own line.
+  const ARR = { ts1: "items", ts2: "mentions", ts3: "queries", ts4: "replies" } as const;
   for (const k of Object.keys(FILES) as (keyof typeof FILES)[]) {
-    const j = ts[k];
-    j._meta.status = `REVIEWED - labels checked by the team (${path.basename(file)}), ${counts[k]} label(s) corrected`;
-    j._meta.reviewed = today;
-    fs.writeFileSync(path.join(DIR, FILES[k]), JSON.stringify(j, null, 2) + "\n");
+    const p = path.join(DIR, FILES[k]);
+    const raw = fs.readFileSync(p, "utf8");
+    const eol = raw.includes("\r\n") ? "\r\n" : "\n";
+    const lines = raw.split(/\r?\n/);
+    const byId = new Map<string, any>(ts[k][ARR[k]].map((x: any) => [x.id, x]));
+    const status = `REVIEWED - every label checked by a team member (${label ?? path.basename(file)}); ${counts[k]} label(s) corrected`;
+    const out: string[] = [];
+    for (const line of lines) {
+      const st = line.match(/^(\s*)"status": .*?(,?)$/);
+      if (st && out.length < 20) { out.push(`${st[1]}"status": ${JSON.stringify(status)}${st[2]}`); continue; }
+      const dr = line.match(/^(\s*)"drafted": (.*?),?$/);
+      if (dr && out.length < 20) { out.push(`${dr[1]}"drafted": ${dr[2]},`, `${dr[1]}"reviewed": ${JSON.stringify(today)},`); continue; }
+      if (/^\s*"reviewed": /.test(line) && out.length < 20) continue; // replaced above on a re-import
+      const it = line.match(/^(\s*)\{ "id": "([^"]+)".*?\}(,?)$/);
+      if (it && changedIds[k].has(it[2])) { out.push(`${it[1]}${inline(byId.get(it[2]))}${it[3]}`); continue; }
+      out.push(line);
+    }
+    const text = out.join(eol);
+    JSON.parse(text); // never write an invalid file
+    fs.writeFileSync(p, text);
   }
   console.log("JSON files updated, DRAFT marking removed");
 }
 
+/** One-line item in the same style as the hand-written files. */
+function inline(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(inline).join(", ")}]`;
+  if (v && typeof v === "object") {
+    const e = Object.entries(v as Record<string, unknown>);
+    return e.length ? `{ ${e.map(([k, x]) => `${JSON.stringify(k)}: ${inline(x)}`).join(", ")} }` : "{}";
+  }
+  return JSON.stringify(v);
+}
+
 const [mode, a, b] = process.argv.slice(2);
 if (mode === "export") exportSheet(a ?? path.join(DIR, "review", "TS1-TS4-label-review.xlsx"));
-else if (mode === "import" && a) importSheet(a, b === "--dry-run");
+else if (mode === "import" && a) importSheet(a, process.argv.includes("--dry-run"), process.argv.find((x) => x.startsWith("--label="))?.slice(8));
 else { console.log("usage: export [out.xlsx] | import <reviewed.xlsx> [--dry-run]"); process.exit(1); }

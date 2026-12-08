@@ -2,8 +2,9 @@
   "_meta": {
     "test_set": "TS-3",
     "requirement": "ACC-3 / NF-10 (FR-42): semantic tier only - precision of accepted matches (score >= 0.55) >= 90%; >= 80% of correct products accepted or offered as 'did you mean' (score >= 0.40)",
-    "status": "DRAFT - labels need review by a team member before the final run",
+    "status": "REVIEWED - every label checked by a team member (TS1-TS4-label-review-REVIEWED.xlsx); 0 label(s) corrected",
     "drafted": "2026-11-21",
+    "reviewed": "2026-11-21",
     "composition": "60 paraphrased / partial product descriptions (20 en, 20 ur, 20 ru) against the TS-2 catalogue, each labelled with the catalogue key",
     "labelling_rules": [
       "Each query describes a TS-2 product without using its name or an obvious synonym, so it tests the FAISS semantic tier rather than keyword matching.",

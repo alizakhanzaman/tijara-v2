@@ -102,7 +102,7 @@ async function gemini<T>(label: string, p: string, body: unknown): Promise<T> {
       if (/PerDay|per day|daily/i.test(msg) && /429|RESOURCE_EXHAUSTED/.test(msg)) {
         throw new QuotaStop(`daily Gemini quota exhausted at ${label}`);
       }
-      const transient = /429|RESOURCE_EXHAUSTED|quota|503|UNAVAILABLE|high demand|overloaded|unreachable|ECONNRESET|fetch failed/i.test(msg);
+      const transient = /429|RESOURCE_EXHAUSTED|quota|500 INTERNAL|Internal error|503|UNAVAILABLE|high demand|overloaded|unreachable|ECONNRESET|fetch failed/i.test(msg);
       if (!transient) throw err; // a real failure for this item — caller records it
       if (attempt >= backoff.length) throw new QuotaStop(`Gemini still rate-limited after ${backoff.length} retries at ${label}: ${msg.slice(0, 160)}`);
       process.stdout.write(`   [rate-limited at ${label}, waiting ${backoff[attempt]}s]\n`);
@@ -492,7 +492,8 @@ async function main() {
     const fullRun = ["ts1", "ts2", "ts3", "ts4", "ts5", "ts6"].every((t) => ONLY.includes(t));
     const base = path.join(RESULTS, `eval-results-${runDate}${fullRun ? "" : `-partial-${ONLY.join("-")}`}`);
     fs.writeFileSync(`${base}.json`, JSON.stringify({ run_date: runDate, model, ai_service: AI, stopped, rows, details }, null, 1));
-    fs.writeFileSync(`${base}.md`, `# ${title}\n\n${lines.join("\n")}\n${stopped ? `\n**Stopped:** ${stopped}\n` : ""}\nTest sets: scripts/eval-data/ts1..ts6 (DRAFT labels — review before the final run). Details: ${path.basename(base)}.json\n`);
+    const labelStatus = readJson<{ _meta: { status: string } }>("ts1-intent-ner.json")._meta.status;
+    fs.writeFileSync(`${base}.md`, `# ${title}\n\n${lines.join("\n")}\n${stopped ? `\n**Stopped:** ${stopped}\n` : ""}\nTest sets: scripts/eval-data/ts1..ts6 (TS-1..TS-4 label status: ${labelStatus}). Details: ${path.basename(base)}.json\n`);
     console.log(`Results written to ${base}.md / .json`);
   }
   await prisma.$disconnect();

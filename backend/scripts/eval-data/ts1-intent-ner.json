@@ -2,8 +2,9 @@
   "_meta": {
     "test_set": "TS-1",
     "requirement": "ACC-1 / NF-08 (FR-41): intent accuracy >= 90%, item/quantity F1 >= 0.85, per language",
-    "status": "DRAFT - labels need review by a team member before the final run",
+    "status": "REVIEWED - every label checked by a team member (TS1-TS4-label-review-REVIEWED.xlsx); 0 label(s) corrected",
     "drafted": "2026-11-21",
+    "reviewed": "2026-11-21",
     "composition": "150 messages: 50 English (en), 50 Urdu script (ur), 50 Roman Urdu (ru); per language 26 ORDER, 8 AVAILABILITY, 6 QUESTION, 4 GREETING, 3 COMPLAINT, 3 OTHER; >= 10 per language (>= 20%) marked misspelled",
     "labelling_rules": [
       "intent is one of ORDER / AVAILABILITY / QUESTION / GREETING / COMPLAINT / OTHER (the labels /extract-order-intent returns). A price or stock question about a product is AVAILABILITY, matching how the agent routes it.",

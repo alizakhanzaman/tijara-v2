@@ -170,7 +170,7 @@
    "intent": "ORDER",
    "items": [
     {
-     "product_mention": "ketchap",
+     "product_mention": "ketchap bottles",
      "quantity": 2,
      "unit": "bottle"
     }
@@ -545,8 +545,8 @@
    "items": [
     {
      "product_mention": "مکھن",
-     "quantity": 500,
-     "unit": "g"
+     "quantity": 0.5,
+     "unit": "kg"
     }
    ]
   },
@@ -606,7 +606,7 @@
     {
      "product_mention": "کیچپ",
      "quantity": 2,
-     "unit": "بوتل"
+     "unit": "bottle"
     }
    ]
   },
@@ -674,7 +674,7 @@
    "intent": "ORDER",
    "items": [
     {
-     "product_mention": "اونی شال",
+     "product_mention": "شال",
      "quantity": 1,
      "unit": ""
     }
@@ -686,7 +686,7 @@
     {
      "product_mention": "برتن دھونے والا لیکوئڈ",
      "quantity": 1,
-     "unit": "liter"
+     "unit": "litre"
     }
    ]
   },
@@ -2438,5 +2438,105 @@
    "trousers",
    "sigrat pant"
   ]
+ },
+ "translations": {
+  "برتن دھونے کا لیکوئڈ": "Dishwashing liquid",
+  "صابن": "Soap",
+  "دوپٹہ": "Dupatta",
+  "کھسہ": "Khussa",
+  "چنی": "Scarf",
+  "khana pakane ka tel": "Cooking Oil",
+  "lehsan": "Garlic",
+  "kapre dhone ka powder": "Washing powder",
+  "bartan dhone ka liquid": "Dishwashing liquid",
+  "sabun": "Soap",
+  "honey": "Honey",
+  "instant coffee": "instant coffee",
+  "cornflakes": "Cornflakes",
+  "olive oil": "olive oil",
+  "mangoes": "mangoes",
+  "jeans": "Jeans",
+  "sneakers": "sneakers",
+  "lipstick": "lipstick",
+  "baby diapers": "Baby Diapers",
+  "chocolate bar": "chocolate bar",
+  "شہد": "Honey",
+  "آم": "Mango",
+  "کیلے": "Bananas",
+  "مچھلی": "Fish",
+  "گوشت": "Meat",
+  "جینز": "Jeans",
+  "لپ اسٹک": "Lipstick",
+  "بچوں کے ڈائپر": "Children's diapers",
+  "چاکلیٹ": "Chocolate",
+  "shehad": "Honey",
+  "coffee": "Coffee",
+  "aam": "Mango",
+  "kele": "Bananas",
+  "machli": "Fish",
+  "gosht": "Meat",
+  "jeans ki pant": "Jeans pants",
+  "bachon ke pampers": "Baby diapers",
+  "chocolate": "chocolate",
+  "long grain rice for biryani": "Long grain biryani rice",
+  "flour for making rotis": "Roti flour",
+  "oil for frying": "frying oil",
+  "clarified butter": "clarified butter",
+  "split bengal gram lentils": "split bengal gram lentils",
+  "red lentils": "red lentils",
+  "spicy red powder for curry": "spicy red curry powder",
+  "the yellow spice for cooking": "yellow cooking spice",
+  "loose leaf tea": "Loose leaf tea",
+  "a carton of fresh milk": "fresh milk",
+  "a tray of eggs": "tray of eggs",
+  "sliced loaf for sandwiches": "sandwich sliced loaf",
+  "curd": "Curd",
+  "chickpea flour for pakoras": "Chickpea flour for pakoras",
+  "thin noodles for a sweet dish": "thin noodles for sweet dish",
+  "laundry detergent": "laundry detergent",
+  "traditional suit for men": "traditional suit for men",
+  "sandals from peshawar": "Peshawari sandals",
+  "sleeveless jacket to wear over a kurta": "Sleeveless jacket for kurta",
+  "warm wrap for winter": "warm winter wrap",
+  "بریانی کے لمبے چاول": "Long Biryani Rice",
+  "روٹی بنانے کا آٹا": "Roti flour",
+  "تلنے والا تیل": "Cooking oil",
+  "خالص گھی": "Pure Ghee",
+  "پیلی دال": "Yellow Lentils",
+  "لال دال": "Red lentils",
+  "سالن والی مرچ": "Curry Chili",
+  "پیلا مسالہ": "Yellow spice",
+  "چائے کی پتی کا ڈبہ": "Tea leaves box",
+  "تازہ دودھ کا پیکٹ": "Fresh Milk Packet",
+  "انڈوں کی ٹرے": "Egg tray",
+  "سینڈوچ والی روٹی": "Sandwich Bread",
+  "پکوڑوں کا آٹا": "Pakora flour",
+  "میٹھی سویاں": "Sweet Vermicelli",
+  "کپڑے دھونے والا": "Washing powder",
+  "برتن دھونے والا": "Dish washing liquid",
+  "مردانہ سوٹ": "Mens Suit",
+  "گرمیوں کا زنانہ سوٹ": "Women's Summer Suit",
+  "سر ڈھانپنے والی چنری": "Head covering veil",
+  "سردیوں کی چادر": "Winter Shawl",
+  "biryani wale lambe chawal": "Long grain biryani rice",
+  "roti banane wala aata": "flour for making roti",
+  "talne ke liye tel": "cooking oil",
+  "asli ghee": "Pure Ghee",
+  "peeli daal": "Yellow Lentils",
+  "laal daal": "Red lentils",
+  "salan wali mirch": "Curry Chili",
+  "peela masala": "yellow spice",
+  "chai banane wali patti": "tea leaves",
+  "taaza doodh ka packet": "Fresh Milk Packet",
+  "anday ki tray": "Egg Tray",
+  "sandwich wali roti": "sandwich bread",
+  "pakoron wala aata": "Pakora flour",
+  "meethi sewaiyan": "Sweet Vermicelli",
+  "kapre dhone wala": "Washing powder",
+  "bartan dhone wala": "Dishwashing liquid",
+  "gents ka suit": "Mens Suit",
+  "garmiyon ka ladies suit": "Summer ladies suit",
+  "sar dhakne wali chunri": "head covering scarf",
+  "sardiyon ki chaadar": "Winter Shawl"
  }
 }
